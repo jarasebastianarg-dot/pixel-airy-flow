@@ -40,24 +40,24 @@ import {
 } from "lucide-react";
 
 // Packaging references from previous portfolio
-import b10kMockup from "@/assets/bway/bway-b10k-mockup.jpg.asset.json";
-import b10kInside from "@/assets/bway/bway-b10k-inside.jpg.asset.json";
-import b10kAccessories from "@/assets/bway/bway-b10k-accessories.jpg.asset.json";
-import urbanDiecut from "@/assets/bway/bway-urban-diecut.jpg.asset.json";
-import urbanBack from "@/assets/bway/bway-urban-back.jpg.asset.json";
-import sonicBlack from "@/assets/bway/bway-sonic-black.jpg.asset.json";
-import sonicInside from "@/assets/bway/bway-sonic-inside.jpg.asset.json";
-import compactFront from "@/assets/bway/bway-compact-front.jpg.asset.json";
-import compactBack from "@/assets/bway/bway-compact-back.jpg.asset.json";
+const b10kMockup = { url: "/media/bway/bway-b10k-mockup.webp" };
+const b10kInside = { url: "/media/bway/bway-b10k-inside.webp" };
+const b10kAccessories = { url: "/media/bway/bway-b10k-accessories.webp" };
+const urbanDiecut = { url: "/media/bway/bway-urban-diecut.webp" };
+const urbanBack = { url: "/media/bway/bway-urban-back.webp" };
+const sonicBlack = { url: "/media/bway/bway-sonic-black.webp" };
+const sonicInside = { url: "/media/bway/bway-sonic-inside.webp" };
+const compactFront = { url: "/media/bway/bway-compact-front.webp" };
+const compactBack = { url: "/media/bway/bway-compact-back.webp" };
 import reel1 from "@/assets/bway/bway-event-reel-1.mp4.asset.json";
 import reel2 from "@/assets/bway/bway-event-reel-2.mp4.asset.json";
 import barberWeekBr from "@/assets/bway/bway-barber-week-br.mp4.asset.json";
 // New high-fidelity packaging + e-commerce screenshots
-import sonicAdentro from "@/assets/bway/bway-sonic-adentro.jpg.asset.json";
-import sonicNegro from "@/assets/bway/bway-sonic-negro.jpg.asset.json";
-import b10kAdentro from "@/assets/bway/bway-b10k-adentro.jpg.asset.json";
-import compactFrente from "@/assets/bway/bway-compact-frente.jpg.asset.json";
-import diecutUrban from "@/assets/bway/bway-diecut-urban.jpg.asset.json";
+const sonicAdentro = { url: "/media/bway/bway-sonic-adentro.webp" };
+const sonicNegro = { url: "/media/bway/bway-sonic-negro.webp" };
+const b10kAdentro = { url: "/media/bway/bway-b10k-adentro.webp" };
+const compactFrente = { url: "/media/bway/bway-compact-frente.webp" };
+const diecutUrban = { url: "/media/bway/bway-diecut-urban.webp" };
 const brandCover = { url: "/media/bway/bway-brand-thumb.webp" };
 const ecomBrHome = { url: "/media/bway/ecom-br-home.webp" };
 const ecomArHome = { url: "/media/bway/ecom-ar-home.webp" };

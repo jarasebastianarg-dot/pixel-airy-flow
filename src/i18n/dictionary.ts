@@ -17,7 +17,7 @@ export const dictionary = {
       langLabel: "Language",
     },
     hero: {
-      badge: "Brand & Design Strategy Lead · Available for freelance branding projects",
+      badge: "Available for freelance branding projects · Remote from Buenos Aires",
       headline: {
         pre: "I lead ",
         em1: "brands",
@@ -28,7 +28,7 @@ export const dictionary = {
       subtitle:
         "I write brand manuals and design campaigns, then build the HubSpot landing pages, emails and Shopify stores myself.",
       ctaPrimary: "See projects",
-      ctaSecondary: "Download CV",
+      ctaSecondary: "Tell me about your project",
     },
     sections: {
       works: "Selected work",
@@ -108,8 +108,11 @@ export const dictionary = {
     },
     contact: {
       heading: { pre: "Let's ", em: "talk", post: "." },
-      body: "I'm open to remote roles in brand, design and marketing, and to freelance projects. The fastest way to reach me is email or LinkedIn.",
-      downloadCv: "Download CV",
+      body: "Tell me what your brand needs and when you need it. Email is the fastest way to reach me, and LinkedIn works too.",
+      cta: "Email me about your project",
+      mailSubject: "Project inquiry from your portfolio",
+      recruiters: "Hiring for a full-time role?",
+      downloadCv: "Download my CV",
       cvNote: "PDF, English",
       email: "Email",
       copy: "Copy email",
@@ -233,7 +236,7 @@ export const dictionary = {
       langLabel: "Idioma",
     },
     hero: {
-      badge: "Brand & Design Strategy Lead · Disponible para proyectos freelance de branding",
+      badge: "Disponible para proyectos freelance de branding · Remoto desde Buenos Aires",
       headline: {
         pre: "Lidero ",
         em1: "marcas",
@@ -244,7 +247,7 @@ export const dictionary = {
       subtitle:
         "Escribo manuales de marca y diseño campañas, y después armo yo mismo las landing pages en HubSpot, los emails y las tiendas en Shopify.",
       ctaPrimary: "Ver proyectos",
-      ctaSecondary: "Descargar CV",
+      ctaSecondary: "Contame tu proyecto",
     },
     sections: {
       works: "Proyectos seleccionados",
@@ -324,8 +327,11 @@ export const dictionary = {
     },
     contact: {
       heading: { pre: "", em: "Hablemos", post: "." },
-      body: "Estoy abierto a puestos remotos de marca, diseño y marketing, y a proyectos freelance. La forma más rápida de contactarme es por email o LinkedIn.",
-      downloadCv: "Descargar CV",
+      body: "Contame qué necesita tu marca y para cuándo. Lo más rápido es por email, y también por LinkedIn.",
+      cta: "Escribime sobre tu proyecto",
+      mailSubject: "Consulta por un proyecto desde tu portfolio",
+      recruiters: "¿Buscás a alguien para un puesto fijo?",
+      downloadCv: "Descargá mi CV",
       cvNote: "PDF, español",
       email: "Email",
       copy: "Copiar email",
