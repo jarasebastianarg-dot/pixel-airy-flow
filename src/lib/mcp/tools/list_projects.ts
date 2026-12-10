@@ -6,7 +6,7 @@ const projects = [
     slug: "xtendo-global",
     client: "Xtendo Global",
     role: "Brand & Design Strategy Lead",
-    headline: "Brand manual, sub-brand and HubSpot funnels for 1,500+ people",
+    headline: "Brand manual, sub-brand and HubSpot funnels for 1,700+ people",
     summary:
       "Supervised the rebrand (logo by an external studio) and built the system around it: a 45-page brand manual, 15+ templates, campaigns and motion across 9 countries.",
     stack: ["Brand Guidelines", "Templates", "Campaigns", "Motion", "Claude", "HubSpot"],
@@ -16,11 +16,11 @@ const projects = [
     slug: "folkways",
     client: "Folkways",
     role: "Lead Designer & AI-Assisted Developer",
-    headline: "A wine store with 2,000+ products, moved to Shopify 2.0",
+    headline: "A wine store with 2,000+ products, rebuilt on Shopify",
     summary:
-      "I migrated the catalog, replaced apps with native Liquid sections and rebuilt the Klaviyo emails.",
-    stack: ["Shopify", "Shopify Liquid", "HTML/CSS", "Klaviyo", "Email Automations"],
-    impact: ["2,000+ SKUs migrated to Shopify 2.0", "Native Liquid storefront", "Klaviyo retention flows rebuilt"],
+      "I migrated the catalog, replaced apps with native Liquid sections and rebuilt the emails in HubSpot.",
+    stack: ["Shopify", "Shopify Liquid", "HTML/CSS", "HubSpot", "Email Automations"],
+    impact: ["2,000+ SKUs moved to a rebuilt Shopify store", "Native Liquid storefront", "Retention email flows rebuilt in HubSpot"],
     url: "/projects/folkways",
   },
   {
@@ -29,8 +29,8 @@ const projects = [
     role: "Lead Developer & Designer",
     headline: "A pet supplement brand, launched from zero",
     summary:
-      "End-to-end creation for a US market launch: brand identity, UI/UX, storefront and Klaviyo integration.",
-    stack: ["Shopify", "Brand Identity", "UI/UX", "Klaviyo"],
+      "End-to-end creation for a US market launch: brand identity, UI/UX, storefront and HubSpot emails.",
+    stack: ["Shopify", "Brand Identity", "UI/UX", "HubSpot"],
   },
   {
     slug: "b-way",

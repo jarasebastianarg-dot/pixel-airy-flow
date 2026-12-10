@@ -15,37 +15,37 @@ const caseMeta: Record<
   "xtendo-global": {
     client: "Xtendo Global",
     year: "2026",
-    about: ["Brand system", "Brand manual", "Sub-brand design", "HubSpot landing pages and email", "AI design workflow", "Gemini Gem"],
+    about: ["Brand system", "Brand manual", "Sub-brand design", "HubSpot landing pages and email", "Templates", "Webinar funnels"],
     en: {
-      title: "Xtendo Global: Brand system, HubSpot landings and AI | Sebastián Jara",
+      title: "Xtendo Global: Brand system, templates and HubSpot landings | Sebastián Jara",
       description:
-        "Case study: Xtendo Global had a new logo and a thin brand guide. I gave it a look, wrote the 45-page brand manual, built a Gemini Gem so anyone can make on-brand pieces, and designed HubSpot landing pages and emails.",
+        "Case study: Xtendo Global had a new logo and a thin brand guide. I expanded it into a 45-page brand manual, turned it into 15+ templates for the whole company, and built HubSpot landing pages and emails for webinars.",
       socialTitle: "Xtendo Global: Brand & Design Strategy case study",
-      socialDescription: "How I turned a logo with no look into a brand system for 1,500+ people in 9 countries, with AI.",
+      socialDescription: "How I turned a logo with no look into a brand system for 1,700+ people in 9 countries.",
     },
     es: {
-      title: "Xtendo Global: manual de marca, landings en HubSpot e IA | Sebastián Jara",
+      title: "Xtendo Global: manual de marca, plantillas y landings en HubSpot | Sebastián Jara",
       description:
-        "Caso de estudio: Xtendo Global tenía un logo nuevo y un manual pobre. Le di una identidad visual, escribí un manual de marca de 45 páginas, armé una gema de Gemini para crear piezas de marca y diseñé landings y emails en HubSpot.",
+        "Caso de estudio: Xtendo Global tenía un logo nuevo y un manual pobre. Lo amplié a un manual de marca de 45 páginas, lo convertí en más de 15 plantillas para toda la empresa y armé landings y emails de webinars en HubSpot.",
       socialTitle: "Xtendo Global: caso de estrategia de marca y diseño",
-      socialDescription: "Cómo convertí un logo sin estética en un sistema de marca para más de 1.500 personas en 9 países, con IA.",
+      socialDescription: "Cómo convertí un logo sin estética en un sistema de marca para más de 1.700 personas en 9 países.",
     },
   },
   "paw-royalty": {
     client: "Paw Royalty",
     year: "2025",
-    about: ["Brand identity", "Shopify store development", "Subscription e-commerce", "B2B wholesale portal", "Klaviyo email design"],
+    about: ["Brand identity", "Shopify store development", "Subscription e-commerce", "B2B wholesale portal", "HubSpot email design"],
     en: {
       title: "Paw Royalty: Launching a pet supplement brand on Shopify | Sebastián Jara",
       description:
-        "Case study: how I launched Paw Royalty from zero for the US market. Brand identity, a Shopify store coded in Liquid, a Subscribe & Save page, a wellness quiz and Klaviyo emails.",
+        "Case study: how I launched Paw Royalty from zero for the US market. Brand identity, a Shopify store coded in Liquid, a Subscribe & Save page, a wellness quiz and HubSpot emails.",
       socialTitle: "Paw Royalty: Shopify launch case study",
       socialDescription: "How I designed a new pet supplement brand and built its Shopify store from zero.",
     },
     es: {
       title: "Paw Royalty: diseño de marca y tienda Shopify desde cero | Sebastián Jara",
       description:
-        "Caso de estudio: cómo lancé Paw Royalty desde cero para Estados Unidos. Identidad de marca, tienda Shopify programada en Liquid, página de Subscribe & Save, quiz de bienestar, portal mayorista B2B y emails en Klaviyo.",
+        "Caso de estudio: cómo lancé Paw Royalty desde cero para Estados Unidos. Identidad de marca, tienda Shopify programada en Liquid, página de Subscribe & Save, quiz de bienestar, portal mayorista B2B y emails en HubSpot.",
       socialTitle: "Paw Royalty: caso de lanzamiento en Shopify",
       socialDescription: "Cómo diseñé una marca nueva de suplementos para mascotas y armé su tienda Shopify desde cero.",
     },
@@ -53,18 +53,18 @@ const caseMeta: Record<
   folkways: {
     client: "Folkways",
     year: "2025",
-    about: ["Shopify store redesign", "Shopify Liquid development", "E-commerce design", "Klaviyo email design"],
+    about: ["Shopify store redesign", "Shopify Liquid development", "E-commerce design", "HubSpot email design"],
     en: {
-      title: "Folkways: Shopify store rebuild and Klaviyo emails | Sebastián Jara",
+      title: "Folkways: Shopify store rebuild and HubSpot emails | Sebastián Jara",
       description:
-        "Case study: how I rebuilt the Shopify store of a wine shop with 2,000+ products in Liquid, replaced its cart, upsell and pop-up apps with native sections, and redid its Klaviyo emails.",
+        "Case study: how I rebuilt the Shopify store of a wine shop with 2,000+ products in Liquid, replaced its cart, upsell and pop-up apps with native sections, and redid its emails in HubSpot.",
       socialTitle: "Folkways: Shopify store rebuild case study",
       socialDescription: "How I rebuilt a 2,000+ product wine store on Shopify and replaced its apps with native Liquid sections.",
     },
     es: {
-      title: "Folkways: rediseño de tienda Shopify y emails en Klaviyo | Sebastián Jara",
+      title: "Folkways: rediseño de tienda Shopify y emails en HubSpot | Sebastián Jara",
       description:
-        "Caso de estudio: cómo rearmé en Liquid la tienda Shopify de una vinoteca con más de 2.000 productos, reemplacé sus apps de carrito, upsell y pop-ups por secciones nativas y rehice sus emails en Klaviyo.",
+        "Caso de estudio: cómo rearmé en Liquid la tienda Shopify de una vinoteca con más de 2.000 productos, reemplacé sus apps de carrito, upsell y pop-ups por secciones nativas y rehice sus emails en HubSpot.",
       socialTitle: "Folkways: caso de rediseño de tienda Shopify",
       socialDescription: "Cómo rearmé una tienda de vinos con más de 2.000 productos en Shopify y reemplacé sus apps por secciones nativas.",
     },

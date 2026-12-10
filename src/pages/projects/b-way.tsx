@@ -1,87 +1,39 @@
 import { LocalLink } from "@/components/LocalLink";
 import { LanguageToggle } from "@/components/LanguageToggle";
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  useScroll,
-  useTransform,
-  type Variants,
-} from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { motion, useInView, type Variants } from "framer-motion";
+import { useRef } from "react";
 import { useTr } from "@/i18n/projectTranslate";
 import { NextProject, useCaseLabel } from "@/components/case/NextProject";
-import {
-  ArrowLeft,
-  Sparkles,
-  Package,
-  Palette,
-  Layers,
-  Globe2,
-  Plus,
-  Users,
-  Megaphone,
-  Calendar,
-  ShoppingBag,
-  UserCheck,
-  Radar,
-  Play,
-  Pause,
-  Volume2,
-  VolumeX,
-  TrendingUp,
-  GraduationCap,
-  Rocket,
-  MousePointerClick,
-  ArrowDown,
-  X,
-  ZoomIn,
-} from "lucide-react";
-
-// Packaging references from previous portfolio
-const b10kMockup = { url: "/media/bway/bway-b10k-mockup.webp" };
-const b10kInside = { url: "/media/bway/bway-b10k-inside.webp" };
-const b10kAccessories = { url: "/media/bway/bway-b10k-accessories.webp" };
-const urbanDiecut = { url: "/media/bway/bway-urban-diecut.webp" };
-const urbanBack = { url: "/media/bway/bway-urban-back.webp" };
-const sonicBlack = { url: "/media/bway/bway-sonic-black.webp" };
-const sonicInside = { url: "/media/bway/bway-sonic-inside.webp" };
-const compactFront = { url: "/media/bway/bway-compact-front.webp" };
-const compactBack = { url: "/media/bway/bway-compact-back.webp" };
+import { LazyVideo } from "@/components/case/LazyVideo";
+import { ArrowLeft } from "lucide-react";
 import reel1 from "@/assets/bway/bway-event-reel-1.mp4.asset.json";
 import reel2 from "@/assets/bway/bway-event-reel-2.mp4.asset.json";
 import barberWeekBr from "@/assets/bway/bway-barber-week-br.mp4.asset.json";
-// New high-fidelity packaging + e-commerce screenshots
-const sonicAdentro = { url: "/media/bway/bway-sonic-adentro.webp" };
-const sonicNegro = { url: "/media/bway/bway-sonic-negro.webp" };
-const b10kAdentro = { url: "/media/bway/bway-b10k-adentro.webp" };
-const compactFrente = { url: "/media/bway/bway-compact-frente.webp" };
-const diecutUrban = { url: "/media/bway/bway-diecut-urban.webp" };
-const brandCover = { url: "/media/bway/bway-brand-thumb.webp" };
-const ecomBrHome = { url: "/media/bway/ecom-br-home.webp" };
-const ecomArHome = { url: "/media/bway/ecom-ar-home.webp" };
-const ecomUsHome = { url: "/media/bway/ecom-us-home.webp" };
 
+const brandCover = "/media/bway/bway-brand-thumb.webp";
+
+// Packaging: one image per product, plus the back of a box and the accessories pack
+const packaging = [
+  { url: "/media/bway/bway-b10k-adentro.webp", w: 1600, h: 1600, caption: "B10K clipper box, with the print inside the lid and tray." },
+  { url: "/media/bway/bway-sonic-negro.webp", w: 1600, h: 1200, caption: "Sonic hair dryer box, open." },
+  { url: "/media/bway/bway-compact-frente.webp", w: 1600, h: 1200, caption: "Compact hair dryer box." },
+  { url: "/media/bway/bway-diecut-urban.webp", w: 1600, h: 1200, caption: "Urban clipper box, front." },
+  { url: "/media/bway/bway-urban-back.webp", w: 1600, h: 1200, caption: "Urban clipper box, back, with specs and product info." },
+  { url: "/media/bway/bway-b10k-accessories.webp", w: 1600, h: 1280, caption: "B10K accessories boxes." },
+];
+
+const stores = [
+  { url: "/media/bway/ecom-ar-home.webp", w: 1200, h: 5124, market: "Argentina", caption: "Argentina store homepage, in Spanish." },
+  { url: "/media/bway/ecom-br-home.webp", w: 1200, h: 4182, market: "Brazil", caption: "Brazil store homepage, in Portuguese." },
+  { url: "/media/bway/ecom-us-home.webp", w: 1200, h: 3812, market: "United States", caption: "US store homepage, in English with a Spanish option." },
+];
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
-  },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-function Reveal({
-  children,
-  className,
-  stagger = 0.1,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  stagger?: number;
-}) {
+function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   return (
@@ -89,7 +41,7 @@ function Reveal({
       ref={ref}
       initial="hidden"
       animate={inView ? "show" : "hidden"}
-      variants={{ show: { transition: { staggerChildren: stagger } } }}
+      variants={fadeUp}
       className={className}
     >
       {children}
@@ -108,471 +60,44 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-const stack = [
-  "Packaging Design",
-  "Product Design",
-  "Social Media Design",
-  "Shopify",
-  "Meta Ads",
-  "Email Marketing",
-  "Event Design",
-  "Team Leadership",
-  "Brand Education",
-];
-
-const focus = ["Product Designer → Brand Manager", "3 Markets · US / BR / AR", "5-person team"];
-
-// The Growth Story — 4 chapters covering the promotion arc
-const chapters = [
-  {
-    n: "01",
-    icon: Package,
-    kicker: "Where I Started",
-    title: "Packaging & Social Media",
-    body: "I started with the packaging for the full product line and the brand's social media posts. I worked directly with the factory in China, from die-cut approval to the final print.",
-    tags: ["Packaging", "Social Media", "China Production"],
-  },
-  {
-    n: "02",
-    icon: ShoppingBag,
-    kicker: "Going Digital",
-    title: "E-Commerce",
-    body: "Then I took over e-commerce. I built and ran the Shopify stores for Brazil, Argentina and the US.",
-    tags: ["Shopify BR", "Shopify AR", "Shopify US"],
-  },
-  {
-    n: "03",
-    icon: Megaphone,
-    kicker: "Growing the Brand",
-    title: "Marketing Campaigns",
-    body: "I ran the marketing in all three markets: Meta Ads, email and content for each product launch.",
-    tags: ["Meta Ads", "Email", "Launches"],
-  },
-  {
-    n: "04",
-    icon: Calendar,
-    kicker: "At the Events",
-    title: "Events & Trade Shows",
-    body: "I designed and organized our stands at Barber Week in Buenos Aires and in Brazil, and trained the brand educators who worked them.",
-    tags: ["Stand Design", "AR · BR", "Educators"],
-  },
-];
-
-// Kept for TS compat in original grid — mapped to chapters visually below
-const executionCards = chapters.map((c) => ({
-  icon: c.icon,
-  kicker: c.kicker,
-  title: c.title,
-  body: c.body,
-}));
-
-const packaging = [
-  { url: brandCover.url, label: "B-WAY · Full Product Line System", kicker: "Line-up" },
-  { url: diecutUrban.url, label: "Urban · Retail Packaging", kicker: "Urban" },
-  { url: b10kAdentro.url, label: "B10K · Box & Interior Print", kicker: "B10K" },
-  { url: sonicNegro.url, label: "Sonic · Black Edition Packaging", kicker: "Sonic" },
-  { url: sonicAdentro.url, label: "Sonic · Interior Layout", kicker: "Interior" },
-  { url: compactFrente.url, label: "Compact · Retail Packaging", kicker: "Compact" },
-  { url: b10kMockup.url, label: "B10K · Product Mockup", kicker: "Mockup" },
-  { url: urbanDiecut.url, label: "Urban · Die-cut Technical Drawing", kicker: "Die-cut" },
-  { url: urbanBack.url, label: "Urban · Back Packaging Details", kicker: "Urban" },
-  { url: b10kAccessories.url, label: "B10K · Accessories Packaging", kicker: "Accessories" },
-  { url: sonicBlack.url, label: "Sonic · Alt Edition", kicker: "Sonic" },
-  { url: sonicInside.url, label: "Sonic · Interior Detail", kicker: "Interior" },
-  { url: compactFront.url, label: "Compact · Front View", kicker: "Compact" },
-  { url: compactBack.url, label: "Compact · Back Packaging", kicker: "Compact" },
-];
-
-const reels = [
-  {
-    url: reel1.url,
-    country: "Argentina",
-    title: "Barber Week · Buenos Aires",
-    body: "Our stand, with live product demos run by the brand educators.",
-  },
-  {
-    url: barberWeekBr.url,
-    country: "Brasil",
-    title: "Barber Week · Brasil",
-    body: "I traveled to Brazil to design the stand, make the graphics, sort out the logistics and build it on site. Then I worked the stand for the brand.",
-  },
-];
-
-const ecomShots = [
-  { url: ecomUsHome.url, label: "Shopify USA · Homepage", country: "US" },
-  { url: ecomBrHome.url, label: "Shopify Brasil · Homepage", country: "BR" },
-  { url: ecomArHome.url, label: "Shopify Argentina · Homepage", country: "AR" },
-];
-
-// Packaging spotlight — curated mockups for the dedicated section
-const packagingSpotlight = [
-  { url: brandCover.url, label: "B-WAY · Full Product Line System", kicker: "Line-up" },
-  { url: b10kAdentro.url, label: "B10K · Retail Box", kicker: "B10K" },
-  { url: b10kAccessories.url, label: "B10K · Accessories", kicker: "Accessories" },
-  { url: sonicBlack.url, label: "Sonic · Black Edition", kicker: "Sonic" },
-  { url: diecutUrban.url, label: "Urban · Retail Box", kicker: "Urban" },
-  { url: compactFrente.url, label: "Compact · Retail Box", kicker: "Compact" },
-];
-
-// Lightbox — clickable image zoom with spring animation
-function Lightbox({
-  open,
-  src,
-  label,
-  onClose,
-}: {
-  open: boolean;
-  src: string | null;
-  label?: string;
-  onClose: () => void;
-}) {
-  const { tr } = useTr();
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [open, onClose]);
-
-  return (
-    <AnimatePresence>
-      {open && src ? (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-foreground/85 p-4 backdrop-blur-md md:p-10"
-          onClick={onClose}
-          role="dialog"
-          aria-modal="true"
-          aria-label={label ?? tr("Image preview")}
-        >
-          <motion.button
-            type="button"
-            onClick={onClose}
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-background/90 text-foreground shadow-[var(--shadow-card)] transition-colors hover:bg-background md:right-6 md:top-6"
-            aria-label={tr("Close preview")}
-          >
-            <X className="h-5 w-5" />
-          </motion.button>
-          {label ? (
-            <div className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-background/90 px-4 py-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-foreground shadow-[var(--shadow-card)] md:top-6">
-              {label}
-            </div>
-          ) : null}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ type: "spring", stiffness: 240, damping: 26 }}
-            className="relative w-[95vw] max-w-7xl max-h-[90vh] overflow-y-auto overflow-x-hidden bg-white rounded-3xl shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={src}
-              alt={label ?? ""}
-              className="w-full h-auto block"
-              decoding="async"
-              style={{ transform: "translateZ(0)" }}
-              draggable={false}
-            />
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
-  );
+function Caption({ children }: { children: React.ReactNode }) {
+  return <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">{children}</figcaption>;
 }
 
-const metrics = [
-  { icon: TrendingUp, value: "9", label: "Months to go from Product Designer to Brand Manager. Promoted in August 2024." },
-  { icon: Globe2, value: "3", label: "Markets: Argentina, Brazil and the US, each with its own Shopify store and campaigns." },
-  { icon: Layers, value: "5", label: "Areas in one role: packaging, social media, e-commerce, campaigns and events." },
-  { icon: GraduationCap, value: "5", label: "People on the marketing team I led, plus the brand educators I trained." },
-];
-
-function MediaPlaceholder({
-  label,
-  aspect,
-  icon: Icon,
+function Chapter({
+  n,
+  title,
+  children,
 }: {
-  label: string;
-  aspect: string;
-  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  n: string;
+  title: string;
+  children: React.ReactNode;
 }) {
   return (
-    <div
-      className={`relative w-full ${aspect} overflow-hidden rounded-[calc(var(--radius)+18px)] border border-border bg-card shadow-[var(--shadow-card)]`}
-    >
-      <span
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,oklch(0.72_0.18_45_/_0.18),transparent_55%),radial-gradient(circle_at_85%_80%,oklch(0.7_0.19_25_/_0.14),transparent_60%)]"
-      />
-      <span
-        aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(135deg,transparent_0,transparent_49.5%,oklch(0.85_0.02_60_/_0.6)_49.5%,oklch(0.85_0.02_60_/_0.6)_50.5%,transparent_50.5%)]"
-      />
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary text-accent-1 ring-1 ring-inset ring-border">
-          <Icon className="h-6 w-6" strokeWidth={1.6} />
-        </span>
-        <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
-          {label}
-        </span>
+    <Reveal className="grid gap-4 md:grid-cols-12 md:gap-12">
+      <div className="md:col-span-4">
+        <span className="font-mono text-xs font-semibold tracking-[0.24em] text-accent-1">{n}</span>
+        <h3 className="mt-3 text-2xl font-bold leading-tight tracking-tight md:text-3xl">{title}</h3>
       </div>
-    </div>
-  );
-}
-
-type ExecutionCardData = (typeof executionCards)[number];
-
-function ExecutionCard({ card, index }: { card: ExecutionCardData; index: number }) {
-  const { tr } = useTr();
-  const Icon = card.icon;
-  const isMobile = useIsMobile();
-  const [hovered, setHovered] = useState(false);
-  const showBody = true; // always visible (no hover needed, works on touch)
-  const active = hovered && !isMobile;
-  return (
-    <motion.article
-      variants={fadeUp}
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
-      onBlur={() => setHovered(false)}
-      whileHover={{ y: -6 }}
-      transition={{ type: "spring", stiffness: 260, damping: 24 }}
-      tabIndex={0}
-      className="group relative isolate flex flex-col overflow-hidden rounded-[calc(var(--radius)+14px)] border border-border bg-card p-6 shadow-[var(--shadow-card)] outline-none transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)] focus-visible:ring-2 focus-visible:ring-accent-1/60"
-    >
-      <motion.span
-        aria-hidden
-        initial={false}
-        animate={{ scaleX: active ? 1 : 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-accent"
-      />
-      <motion.span
-        aria-hidden
-        initial={false}
-        animate={{ opacity: active ? 1 : 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,oklch(0.72_0.18_45_/_0.22),transparent_65%)]"
-      />
-
-      <div className="relative flex items-start justify-between gap-4">
-        <motion.span
-          initial={false}
-          animate={{
-            backgroundColor: active
-              ? "oklch(0.72 0.18 45)"
-              : "oklch(0.96 0.01 60)",
-            color: active ? "oklch(1 0 0)" : "oklch(0.72 0.18 45)",
-            scale: active ? 1.05 : 1,
-          }}
-          transition={{ type: "spring", stiffness: 220, damping: 20 }}
-          className="grid h-11 w-11 place-items-center rounded-2xl ring-1 ring-inset ring-border"
-        >
-          <Icon className="h-5 w-5" strokeWidth={1.6} />
-        </motion.span>
-        <div className="text-right">
-          <span className="font-mono text-[0.65rem] font-semibold tracking-widest text-muted-foreground">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <div className="mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-accent-1">
-            {tr(card.kicker)}
-          </div>
-        </div>
+      <div className="max-w-[60ch] space-y-4 text-base leading-relaxed text-foreground/85 md:col-span-8 md:text-lg">
+        {children}
       </div>
-
-      <h3 className="relative mt-8 text-lg font-bold leading-tight tracking-tight md:text-[1.05rem] lg:text-lg">
-        {tr(card.title)}
-      </h3>
-
-      <div className="relative mt-3 min-h-[3.75rem]">
-        <AnimatePresence mode="wait" initial={false}>
-          {showBody ? (
-            <motion.p
-              key="body"
-              initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -6, filter: "blur(4px)" }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[0.78rem] leading-relaxed text-muted-foreground"
-            >
-              {tr(card.body)}
-            </motion.p>
-          ) : (
-            <motion.div
-              key="hint"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 top-0 inline-flex items-center gap-1.5 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground"
-            >
-              <Plus className="h-3 w-3" />
-              {tr("Hover to expand")}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.article>
-  );
-}
-
-const mockups = packaging;
-
-function HorizontalMockups() {
-  const { tr } = useTr();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [trackWidth, setTrackWidth] = useState(0);
-  const [viewportWidth, setViewportWidth] = useState(0);
-  const isMobile = useIsMobile();
-
-  useEffect(() => {
-    if (isMobile) return;
-    const measure = () => {
-      if (trackRef.current && containerRef.current) {
-        setTrackWidth(trackRef.current.scrollWidth);
-        setViewportWidth(containerRef.current.clientWidth);
-      }
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [isMobile]);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const maxTranslate = Math.max(0, trackWidth - viewportWidth);
-  const x = useTransform(scrollYProgress, (value) => -maxTranslate * value);
-
-  if (isMobile) {
-    return (
-      <div className="relative">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <h3 className="mt-4 text-3xl font-bold leading-[1.05] tracking-tight">
-                {tr("Brand Guidelines & Logo Variations")}{" "}
-                <span className="">
-                  {tr("Overlap")}
-                </span>
-              </h3>
-            </div>
-          </div>
-          <div className="mt-2 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-            {tr("Swipe to explore →")}
-          </div>
-        </div>
-        <div
-          className="mt-10 flex gap-4 overflow-x-auto scroll-smooth px-6 pb-6 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          style={{ scrollSnapType: "x mandatory", WebkitOverflowScrolling: "touch" }}
-        >
-          {mockups.map((m, i) => (
-            <div
-              key={m.label}
-              className="relative w-[85vw] shrink-0"
-              style={{ scrollSnapAlign: "center" }}
-            >
-              <div className="absolute -top-3 left-4 z-10 inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground shadow-[var(--shadow-card)]">
-                <span className="text-accent-1">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {tr(m.kicker)}
-              </div>
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[calc(var(--radius)+18px)] border border-border bg-card shadow-[var(--shadow-card)]">
-                <img src={m.url} alt={tr(m.label)} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
-                  <div className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-white/85">{tr(m.label)}</div>
-                </div>
-              </div>
-            </div>
-          ))}
-          <div className="w-2 shrink-0" />
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div ref={containerRef} className="relative h-[320vh]">
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-        <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
-          <div className="flex items-end justify-between gap-6">
-            <div>
-              <h3 className="mt-4 text-3xl font-bold leading-[1.05] tracking-tight md:text-5xl">
-                {tr("Brand Guidelines & Logo Variations")}{" "}
-                <span className="">
-                  {tr("Overlap")}
-                </span>
-              </h3>
-            </div>
-            <span className="hidden font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground md:inline">
-              {tr("Scroll to explore →")}
-            </span>
-          </div>
-        </div>
-
-        <motion.div
-          ref={trackRef}
-          style={{ x }}
-          className="mt-10 flex gap-6 pl-6 md:pl-10 will-change-transform"
-        >
-          {mockups.map((m, i) => (
-            <div
-              key={m.label}
-              className="relative w-[78vw] shrink-0 sm:w-[60vw] md:w-[46vw] lg:w-[40vw]"
-            >
-              <div className="absolute -top-3 left-4 z-10 inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground shadow-[var(--shadow-card)]">
-                <span className="text-accent-1">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {tr(m.kicker)}
-              </div>
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius)+18px)] border border-border bg-card shadow-[var(--shadow-card)]">
-                <img src={m.url} alt={tr(m.label)} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
-                  <div className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-white/85">{tr(m.label)}</div>
-                </div>
-              </div>
-            </div>
-          ))}
-          <div className="w-20 shrink-0" />
-        </motion.div>
-      </div>
-    </div>
+    </Reveal>
   );
 }
 
 export function BWayProject() {
   const { tr } = useTr();
   const caseLabel = useCaseLabel("b-way");
-  const [lightbox, setLightbox] = useState<{ src: string; label?: string } | null>(null);
-  const openLightbox = (src: string, label?: string) => setLightbox({ src, label });
+
+  const meta = [
+    { label: "Role", value: "Product Designer, then Brand Manager" },
+    { label: "Year", value: "2023 - 2025" },
+    { label: "Scope", value: "Packaging, e-commerce, events, team lead" },
+  ];
+
   return (
     <main className="min-h-screen w-full overflow-x-hidden bg-background text-foreground">
-      <Lightbox
-        open={lightbox !== null}
-        src={lightbox?.src ?? null}
-        label={lightbox?.label}
-        onClose={() => setLightbox(null)}
-      />
       {/* Top bar */}
       <div className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
@@ -584,168 +109,79 @@ export function BWayProject() {
             {tr("Back to portfolio")}
           </LocalLink>
           <div className="flex items-center gap-3">
-          <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
-            {caseLabel}
-          </span>
+            <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
+              {caseLabel}
+            </span>
             <LanguageToggle />
           </div>
         </div>
       </div>
 
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_-10%,oklch(0.72_0.18_45_/_0.18),transparent_55%),radial-gradient(circle_at_90%_10%,oklch(0.7_0.19_25_/_0.15),transparent_60%)]"
-        />
-        <div className="mx-auto max-w-6xl px-6 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24">
-          <Reveal stagger={0.12}>
-            <motion.div variants={fadeUp}>
-              <SectionLabel>{tr("Packaging · E-commerce · Events")}</SectionLabel>
-            </motion.div>
-            <motion.h1
-              variants={fadeUp}
-              className="mt-6 max-w-5xl text-4xl font-bold leading-[1.02] tracking-tight md:text-6xl lg:text-[4.5rem]"
-            >
-              {tr("From")}{" "}
-              <span className="text-gradient-accent">{tr("Packaging Designer")}</span>{" "}
-              {tr("to")}{" "}
-              <span className="font-serif italic font-normal text-accent-1">
-                {tr("Brand Manager")}
-              </span>
-              . {tr("Two years at B-WAY, in three countries.")}
-            </motion.h1>
-            <motion.p
-              variants={fadeUp}
-              className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
-            >
-              {tr("I joined as a")}{" "}
-              <span className="font-semibold text-foreground">{tr("Product Designer")}</span>{" "}
-              {tr("doing packaging and die-cuts. Nine months later I was Brand Manager, leading a")}{" "}
-              <span className="font-semibold text-foreground">{tr("5-person team")}</span>{" "}
-              {tr("for the US, Brazil and Argentina. I built the Shopify stores, ran Meta Ads and email, trained the brand educators and designed our stands for Barber Week.")}
-            </motion.p>
+      <section>
+        <div className="mx-auto max-w-6xl px-6 pb-16 pt-16 md:px-10 md:pb-20 md:pt-24">
+          <Reveal>
+            <SectionLabel>B-WAY</SectionLabel>
+            <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+              {tr("Putting order into a barber tools brand, and growing into its Brand Manager")}
+            </h1>
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              {tr(
+                "B-WAY makes clippers, trimmers and hair dryers for barbers. I joined when the design area was two people and the company was restructuring. I left two years later as Brand Manager, with a five-person team, standard processes and stores in Argentina, Brazil and the US.",
+              )}
+            </p>
+            <dl className="mt-10 grid max-w-3xl grid-cols-1 gap-6 border-t border-border/60 pt-6 sm:grid-cols-3">
+              {meta.map((m) => (
+                <div key={m.label}>
+                  <dt className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+                    {tr(m.label)}
+                  </dt>
+                  <dd className="mt-2 text-sm font-semibold text-foreground md:text-base">{tr(m.value)}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
-
-          {/* TL;DR bar */}
-          <Reveal className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3" stagger={0.08}>
-            <motion.div
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              transition={{ type: "spring", stiffness: 300, damping: 22 }}
-              className="group rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-accent-1/40 hover:shadow-[var(--shadow-elegant)] md:hover:bg-card"
-            >
-              <div className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-                {tr("Role")}
-              </div>
-              <div className="mt-3 text-base font-semibold text-foreground transition-colors duration-300 md:text-lg md:group-hover:text-accent-1">
-                {tr("Product Designer → Brand Manager")}
-              </div>
-              <div className="mt-1 font-mono text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground">
-                {tr("Nov 2023 - Dec 2025 · Promoted after 9 months")}
-              </div>
-            </motion.div>
-            <motion.div
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              transition={{ type: "spring", stiffness: 300, damping: 22 }}
-              className="group rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-accent-1/40 hover:shadow-[var(--shadow-elegant)]"
-            >
-              <div className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-                {tr("What I worked on")}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {stack.map((t) => (
-                  <motion.span
-                    key={t}
-                    whileHover={{ y: -2, scale: 1.05 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                    className="cursor-default rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold text-foreground/80 transition-colors duration-200 hover:border-accent-1/50 hover:bg-background hover:text-foreground"
-                  >
-                    {tr(t)}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-            <motion.div
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              transition={{ type: "spring", stiffness: 300, damping: 22 }}
-              className="group rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-accent-1/40 hover:shadow-[var(--shadow-elegant)]"
-            >
-              <div className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-                {tr("Focus")}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {focus.map((f) => (
-                  <motion.span
-                    key={f}
-                    whileHover={{ y: -2, scale: 1.06 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                    className="group/tag inline-flex cursor-default items-center gap-1.5 rounded-full bg-gradient-accent px-3 py-1 text-xs font-semibold text-accent-foreground shadow-[0_2px_8px_-2px_oklch(0.7_0.19_25_/_0.3)] transition-shadow duration-200 hover:shadow-[0_6px_18px_-4px_oklch(0.7_0.19_25_/_0.55)]"
-                  >
-                    <Sparkles className="h-3 w-3 transition-transform duration-300 group-hover/tag:rotate-12 group-hover/tag:scale-110" />
-                    {tr(f)}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-          </Reveal>
+        </div>
+        <div className="mx-auto max-w-6xl px-6 pb-20 md:px-10 md:pb-28">
+          <figure>
+            <div className="overflow-hidden rounded-[calc(var(--radius)+18px)] border border-border bg-card shadow-[var(--shadow-card)]">
+              <img
+                src={brandCover}
+                alt={tr("B-WAY packaging for the Urban, B10K, Sonic and Compact lines")}
+                width={1600}
+                height={1067}
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-[3/2] w-full object-cover"
+              />
+            </div>
+            <Caption>{tr("The packaging line: Urban, B10K, Sonic and Compact.")}</Caption>
+          </figure>
         </div>
       </section>
 
-      {/* The problem */}
+      {/* The situation */}
       <section className="border-t border-border/60 bg-secondary/30">
         <div className="mx-auto max-w-6xl px-6 py-20 md:grid md:grid-cols-12 md:gap-12 md:px-10 md:py-28">
-          <Reveal className="md:col-span-4" stagger={0.08}>
-            <motion.div variants={fadeUp}>
-              <h2 className="mt-6 text-3xl font-bold leading-[1.05] tracking-tight md:text-5xl">
-                {tr("The")}{" "}
-                <span className="">
-                  {tr("problem")}
-                </span>
-              </h2>
-            </motion.div>
+          <Reveal className="md:col-span-4">
+            <SectionLabel>{tr("The situation")}</SectionLabel>
           </Reveal>
-          <Reveal className="mt-8 md:col-span-8 md:mt-0" stagger={0.08}>
-            <motion.h3
-              variants={fadeUp}
-              className="mb-6 text-2xl font-bold tracking-tight md:text-3xl"
-            >
-              {tr("One brand, three countries")}
-            </motion.h3>
-            <motion.p
-              variants={fadeUp}
-              className="text-lg leading-relaxed text-foreground/85 md:text-xl"
-            >
-              {tr("B-WAY makes tools for barbers. The brand needed")}{" "}
-              <span className="font-semibold text-foreground">{tr("packaging, online stores, campaigns and events")}</span>.{" "}
-              {tr("And all of it had to work in")}{" "}
-              <span className="font-semibold text-accent-1">{tr("the US, Brazil and Argentina")}</span>.{" "}
-              {tr("I started on the packaging. Every few months I took on something new: social media, e-commerce, campaigns, educators, events. Nine months in, I was promoted to Brand Manager.")}
-            </motion.p>
-          </Reveal>
-        </div>
-
-        {/* Packaging Cover */}
-        <div className="mx-auto max-w-6xl px-6 pb-20 md:px-10 md:pb-28">
-          <Reveal>
-            <motion.div
-              variants={fadeUp}
-              className="relative overflow-hidden rounded-[calc(var(--radius)+18px)] border border-border bg-card shadow-[var(--shadow-card)]"
-            >
-              <img
-                src={brandCover.url}
-                alt={tr("B-WAY full product line")}
-                loading="lazy" decoding="async"
-                className="aspect-[16/9] w-full object-cover"
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-6">
-                <div className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-white/85">
-                  {tr("Where it started: the full B-WAY packaging line")}
-                </div>
-              </div>
-            </motion.div>
+          <Reveal className="mt-6 max-w-[60ch] space-y-5 text-lg leading-relaxed text-foreground/85 md:col-span-8 md:mt-0 md:text-xl">
+            <p>
+              {tr(
+                "When I joined in November 2023, B-WAY was in the middle of a restructuring and the company was disorganized. The design area was two people. My job was to bring order: set up standard processes for the area and produce the graphic pieces the brand needed.",
+              )}
+            </p>
+            <p>
+              {tr(
+                "Little by little I took the lead, and in August 2024 I was named Brand Manager. From then on I supervised and delegated the team's work while keeping the brand's quality and look, designed websites and packaging, and helped open new markets.",
+              )}
+            </p>
+            <p className="text-base text-muted-foreground md:text-lg">
+              {tr(
+                "It was my first in-house role, and the place where I learned to run a brand. It was also my first time working on Shopify and e-commerce.",
+              )}
+            </p>
           </Reveal>
         </div>
       </section>
@@ -753,308 +189,174 @@ export function BWayProject() {
       {/* What I did */}
       <section className="border-t border-border/60">
         <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
-          <Reveal className="flex max-w-3xl flex-col gap-6" stagger={0.1}>
-            <motion.div variants={fadeUp}>
-              <h2 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
-                {tr("What I did")}
-              </h2>
-            </motion.div>
-            <motion.p
-              variants={fadeUp}
-              className="max-w-[65ch] text-base leading-relaxed text-muted-foreground md:text-lg"
-            >
-              {tr("Four stages in two years. Each stage added new work on top of the last one: first packaging, then the online stores, then campaigns, then events and the team.")}
-            </motion.p>
+          <Reveal>
+            <SectionLabel>{tr("What I did")}</SectionLabel>
           </Reveal>
 
-          <Reveal
-            className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-            stagger={0.06}
-          >
-            {executionCards.map((c, i) => (
-              <ExecutionCard key={c.title} card={c} index={i} />
-            ))}
-          </Reveal>
-        </div>
-
-        {/* Packaging Work */}
-        <div className="border-t border-border/60 bg-secondary/30">
-          <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
-            <Reveal className="flex max-w-3xl flex-col gap-6" stagger={0.08}>
-              <motion.div variants={fadeUp} className="">
-                <h2 className="mt-6 text-3xl font-bold leading-[1.05] tracking-tight md:text-5xl">
-                  {tr("Every box the brand")}{" "}
-                  <span className="">
-                    {tr("shipped")}
-                  </span>
-                  .
-                </h2>
-              </motion.div>
-              <motion.p
-                variants={fadeUp}
-                className="text-base leading-relaxed text-muted-foreground max-w-[65ch] md:text-lg"
-              >
-                {tr("I designed the packaging for every B-WAY product line: die-cuts, inside prints and retail boxes.")}{" "}
-                <span className="font-semibold text-foreground">
-                  {tr("I worked directly with the factory in China")}
-                </span>{" "}
-                {tr("from die-cut approval to the final print run.")}{" "}
-                <span className="font-semibold text-foreground">
-                  {tr("I also oversaw every product launch")}
-                </span>{" "}
-                {tr("from my first day until I left at the end of")}{" "}
-                <span className="font-semibold text-accent-1">2025</span>
-                {tr(", so the whole line looked like one brand in all three markets.")}
-              </motion.p>
-            </Reveal>
-
-            <Reveal
-              className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6"
-              stagger={0.06}
-            >
-              {packagingSpotlight.map((p, i) => (
-                <motion.button
-                  key={p.url}
-                  type="button"
-                  onClick={() => openLightbox(p.url, p.label)}
-                  variants={fadeUp}
-                  whileHover={{ y: -4 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                  className="group relative block w-full rounded-[calc(var(--radius)+14px)] border border-border bg-card text-left shadow-[var(--shadow-card)] transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1/60"
-                  aria-label={`${tr("Open")} ${tr(p.label)} ${tr("preview")}`}
-                >
-                  <div className="absolute -top-3 left-3 z-10 inline-flex items-center gap-2 rounded-full border border-border bg-background px-2.5 py-1 font-mono text-[0.55rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground shadow-[var(--shadow-card)]">
-                    <span className="text-accent-1">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    {tr(p.kicker)}
-                  </div>
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius)+14px)] bg-background">
-                    <img
-                      src={p.url}
-                      alt={tr(p.label)}
-                      loading="lazy" decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
-                      draggable={false}
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100" />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3">
-                      <span className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-white/90">
-                        {tr(p.label)}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 font-mono text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-foreground opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100">
-                        <ZoomIn className="h-3 w-3" />
-                        {tr("Zoom")}
-                      </span>
+          {/* 01 Packaging */}
+          <div className="mt-12">
+            <Chapter n="01" title={tr("A packaging system for the whole line")}>
+              <p>
+                {tr(
+                  "I designed the packaging for every product line. Each product has its own color and lettering, and all of them share the B-WAY logo, the bold type and a printed inside, so the boxes read as one brand on a shelf.",
+                )}
+              </p>
+              <p>
+                {tr("I worked directly with the factory in China, from die-cut approval to the final print run.")}
+              </p>
+            </Chapter>
+            <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {packaging.map((p) => (
+                <Reveal key={p.url}>
+                  <figure>
+                    <div className="overflow-hidden rounded-[calc(var(--radius)+14px)] border border-border bg-card shadow-[var(--shadow-card)]">
+                      <img
+                        src={p.url}
+                        alt={tr(p.caption)}
+                        width={p.w}
+                        height={p.h}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[4/3] w-full object-cover"
+                      />
                     </div>
-                  </div>
-                </motion.button>
+                    <Caption>{tr(p.caption)}</Caption>
+                  </figure>
+                </Reveal>
               ))}
-            </Reveal>
-
-            <Reveal className="mt-10 flex flex-wrap gap-2" stagger={0.03}>
-              {[
-                "Die-cuts",
-                "Interior print",
-                "Retail boxes",
-                "Factory coordination · China",
-                "Launch supervision · 2023 - 2025",
-              ].map((t) => (
-                <motion.span
-                  key={t}
-                  variants={fadeUp}
-                  className="rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground/80"
-                >
-                  {tr(t)}
-                </motion.span>
-              ))}
-            </Reveal>
+            </div>
           </div>
-        </div>
 
-        {/* E-Commerce Storefronts */}
-        <div className="border-t border-border/60">
-          <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
-            <Reveal className="flex max-w-3xl flex-col gap-6" stagger={0.08}>
-              <motion.div variants={fadeUp} className="">
-                <h2 className="mt-6 text-3xl font-bold leading-[1.05] tracking-tight md:text-5xl">
-                  {tr("Three Shopify stores,")}{" "}
-                  <span className="">
-                    {tr("one per market")}
-                  </span>
-                  .
-                </h2>
-              </motion.div>
-              <motion.p
-                variants={fadeUp}
-                className="text-base leading-relaxed text-muted-foreground max-w-[65ch] md:text-lg"
-              >
-                {tr("I built and ran the stores for the US, Brazil and Argentina: catalog, checkout, local copy and payments. Hover over a preview to scroll the homepage, or click to zoom in.")}
-              </motion.p>
-            </Reveal>
-            <Reveal className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-              {ecomShots.map((s) => (
-                <motion.button
-                  key={s.url}
-                  type="button"
-                  onClick={() => openLightbox(s.url, s.label)}
-                  variants={fadeUp}
-                  whileHover={{ y: -4 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                  className="group relative block w-full overflow-hidden rounded-[calc(var(--radius)+14px)] border border-border bg-card text-left shadow-[var(--shadow-card)] transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1/60"
-                  aria-label={`${tr("Open")} ${tr(s.label)} ${tr("preview")}`}
-                >
-                  <div className="flex items-center justify-between border-b border-border bg-secondary/60 px-4 py-2.5">
-                    <span className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-                      {tr(s.label)}
-                    </span>
-                    <span className="rounded-full bg-gradient-accent px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-widest text-accent-foreground">
-                      {s.country}
-                    </span>
-                  </div>
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-background">
-                    <img
-                      src={s.url}
-                      alt={tr(s.label)}
-                      loading="lazy" decoding="async"
-                      className="block h-auto w-full select-none transition-transform duration-[7000ms] ease-linear group-hover:-translate-y-[70%]"
-                      draggable={false}
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                    <div className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-foreground/85 px-2.5 py-1 font-mono text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-background opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100">
-                      <ZoomIn className="h-3 w-3" />
-                      {tr("Click to zoom")}
+          {/* 02 E-commerce */}
+          <div className="mt-24 border-t border-border/60 pt-20 md:mt-32 md:pt-28">
+            <Chapter n="02" title={tr("An online store for each market")}>
+              <p>
+                {tr(
+                  "I set up and ran the brand's stores on Tiendanube and Shopify, one for Argentina, one for Brazil and one for the US: catalog, local copy and payments for each country. The Brazil and US stores were part of opening those markets.",
+                )}
+              </p>
+            </Chapter>
+            <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-3">
+              {stores.map((s) => (
+                <Reveal key={s.url}>
+                  <figure>
+                    <div className="overflow-hidden rounded-[calc(var(--radius)+10px)] border border-border bg-card shadow-[var(--shadow-card)]">
+                      <div className="flex items-center gap-3 border-b border-border bg-secondary/60 px-4 py-2.5">
+                        <span className="flex gap-1.5" aria-hidden>
+                          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+                        </span>
+                        <span className="flex-1 truncate rounded-full bg-background px-3 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                          B-WAY · {tr(s.market)}
+                        </span>
+                      </div>
+                      <div
+                        className="h-[26rem] overflow-y-auto overscroll-contain bg-background md:h-[30rem]"
+                        tabIndex={0}
+                        aria-label={tr(s.caption)}
+                      >
+                        <img
+                          src={s.url}
+                          alt={tr(s.caption)}
+                          width={s.w}
+                          height={s.h}
+                          loading="lazy"
+                          decoding="async"
+                          className="block h-auto w-full"
+                        />
+                      </div>
                     </div>
-                  </div>
-                </motion.button>
+                    <Caption>{tr(s.caption)}</Caption>
+                  </figure>
+                </Reveal>
               ))}
-            </Reveal>
+            </div>
+            <p className="mt-6 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+              {tr("Scroll inside each window to see the full page.")}
+            </p>
           </div>
-        </div>
 
-        {/* Events & Reels */}
-        <div className="border-t border-border/60 bg-secondary/30">
-          <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
-            <Reveal className="max-w-4xl" stagger={0.08}>
-              <motion.div variants={fadeUp}>
-                <h2 className="mt-6 text-3xl font-bold leading-[1.05] tracking-tight md:text-5xl">
-                  {tr("Events I")}{" "}
-                  <span className="">
-                    {tr("organized")}
-                  </span>{" "}
-                  {tr("and designed.")}
-                </h2>
-              </motion.div>
-              <motion.p
-                variants={fadeUp}
-                className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg"
-              >
-                {tr("I handled the")}{" "}
-                <span className="font-semibold text-foreground">
-                  {tr("stand design, graphics, logistics and setup")}
-                </span>{" "}
-                {tr("for our events, from Barber Week in Buenos Aires to Barber Week in Brazil.")}{" "}
-                <span className="font-semibold text-accent-1">
-                  {tr("I traveled to Brazil to build the stand and represent the brand")}
-                </span>{" "}
-                {tr("with the educator team.")}
-              </motion.p>
+          {/* 03 Events */}
+          <div className="mt-24 border-t border-border/60 pt-20 md:mt-32 md:pt-28">
+            <Chapter n="03" title={tr("Stands at Barber Week")}>
+              <p>
+                {tr(
+                  "I designed and organized our stands at Barber Week in Buenos Aires and in Brazil: stand design, graphics, logistics and setup. For Brazil I traveled to build the stand on site, then worked it for the brand.",
+                )}
+              </p>
+              <p>{tr("I also trained the brand educators who ran the live demos at the stand.")}</p>
+            </Chapter>
+            <Reveal className="mt-12">
+              <figure>
+                <div className="overflow-hidden rounded-[calc(var(--radius)+18px)] border border-border bg-black shadow-[var(--shadow-card)]">
+                  <LazyVideo
+                    src={barberWeekBr.url}
+                    label={tr("The B-WAY stand at Barber Week Brazil.")}
+                    width={1024}
+                    height={576}
+                    className="aspect-video w-full object-cover"
+                  />
+                </div>
+                <Caption>{tr("The B-WAY stand at Barber Week Brazil.")}</Caption>
+              </figure>
             </Reveal>
-            <Reveal
-              className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:[grid-template-rows:auto_auto_1fr]"
-              stagger={0.1}
-            >
-              {reels.map((r) => (
-                <motion.div
-                  key={r.url}
-                  variants={fadeUp}
-                  whileHover={{ y: -4 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                  className="group relative flex flex-col sm:grid sm:[grid-template-rows:subgrid] sm:row-span-3"
-                >
-                  <div className="mb-4 flex flex-wrap items-center gap-3">
-                    <span className="rounded-full bg-gradient-accent px-3 py-1 font-mono text-[0.65rem] font-bold uppercase tracking-[0.22em] text-accent-foreground shadow-[var(--shadow-accent)]">
-                      {tr("Event")} · {r.country}
-                    </span>
-                    <span className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                      {tr("Stand design · graphics · build · organized by me")}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold tracking-tight md:text-2xl">
-                      {tr(r.title)}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">
-                      {tr(r.body)}
-                    </p>
-                  </div>
-                  <div className="mt-5 self-end overflow-hidden rounded-[calc(var(--radius)+18px)] border border-border bg-black shadow-[var(--shadow-card)]">
-                    <video
-                      src={r.url}
-                      className="pointer-events-none aspect-[9/16] w-full object-cover"
-                      playsInline
-                      muted
-                      loop
-                      autoPlay
-                      preload="metadata"
-                      disablePictureInPicture
-                      disableRemotePlayback
-                      controlsList="nodownload nofullscreen noplaybackrate noremoteplayback"
+            <div className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2">
+              <Reveal>
+                <figure>
+                  <div className="overflow-hidden rounded-[calc(var(--radius)+18px)] border border-border bg-black shadow-[var(--shadow-card)]">
+                    <LazyVideo
+                      src={reel1.url}
+                      label={tr("Barber Week Buenos Aires: talks and live demos by the brand educators.")}
+                      width={360}
+                      height={640}
+                      className="aspect-[9/16] w-full object-cover"
                     />
                   </div>
-                </motion.div>
-              ))}
-            </Reveal>
+                  <Caption>{tr("Barber Week Buenos Aires: talks and live demos by the brand educators.")}</Caption>
+                </figure>
+              </Reveal>
+              <Reveal>
+                <figure>
+                  <div className="overflow-hidden rounded-[calc(var(--radius)+18px)] border border-border bg-black shadow-[var(--shadow-card)]">
+                    <LazyVideo
+                      src={reel2.url}
+                      label={tr("A brand educator doing a live cut at the stand.")}
+                      width={720}
+                      height={1280}
+                      className="aspect-[9/16] w-full object-cover"
+                    />
+                  </div>
+                  <Caption>{tr("A brand educator doing a live cut at the stand.")}</Caption>
+                </figure>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Results */}
-      <section className="relative overflow-hidden border-t border-border/60 bg-foreground text-background">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,oklch(0.72_0.18_45_/_0.25),transparent_55%),radial-gradient(circle_at_10%_90%,oklch(0.7_0.19_25_/_0.2),transparent_60%)]"
-        />
-        <div className="relative mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
-          <Reveal stagger={0.08}>
-            <motion.h2
-              variants={fadeUp}
-              className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl"
-            >
-              {tr("Results")}
-            </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="mt-6 max-w-2xl text-base leading-relaxed text-background/70 md:text-lg"
-            >
-              {tr(
-                "I joined as a Product Designer and left as Brand Manager, in charge of packaging, e-commerce, marketing and events in three countries.",
-              )}
-            </motion.p>
+      {/* What changed */}
+      <section className="border-t border-border/60 bg-secondary/30">
+        <div className="mx-auto max-w-6xl px-6 py-20 md:grid md:grid-cols-12 md:gap-12 md:px-10 md:py-28">
+          <Reveal className="md:col-span-4">
+            <SectionLabel>{tr("What changed")}</SectionLabel>
           </Reveal>
-
-          <Reveal className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
-            {metrics.map((m) => (
-              <motion.div
-                key={m.label}
-                variants={fadeUp}
-                whileHover={{ y: -4 }}
-                transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                className="group relative overflow-hidden rounded-[calc(var(--radius)+16px)] border border-white/10 bg-white/[0.04] p-8 text-center backdrop-blur-sm transition-colors duration-500 hover:border-accent-1/40 sm:text-left"
-              >
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,oklch(0.72_0.18_45_/_0.28),transparent_65%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-                />
-                <m.icon className="mx-auto h-6 w-6 text-accent-1 sm:mx-0" strokeWidth={1.6} />
-                <div className="mt-8 font-display text-4xl font-bold tracking-tight md:text-5xl">
-                  {tr(m.value)}
-                </div>
-                <div className="mt-3 text-sm leading-relaxed text-background/70">
-                  {tr(m.label)}
-                </div>
-              </motion.div>
-            ))}
+          <Reveal className="mt-6 max-w-[60ch] space-y-5 text-lg leading-relaxed text-foreground/85 md:col-span-8 md:mt-0 md:text-xl">
+            <p>
+              {tr(
+                "The design area went from two people to a five-person team that I led as Brand Manager. The work followed standard processes, so I could delegate pieces and review them without the brand losing its look.",
+              )}
+            </p>
+            <p>
+              {tr(
+                "B-WAY sold online in Argentina, Brazil and the US, each market with its own store, and every product launched in packaging from the same system.",
+              )}
+            </p>
+            <p className="text-base text-muted-foreground md:text-lg">
+              {tr(
+                "For me it was where I learned to lead a team and to look after a brand across packaging, stores and events at the same time.",
+              )}
+            </p>
           </Reveal>
         </div>
       </section>
