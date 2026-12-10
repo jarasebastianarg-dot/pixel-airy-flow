@@ -1,58 +1,32 @@
 import { LocalLink } from "@/components/LocalLink";
 import { LanguageToggle } from "@/components/LanguageToggle";
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  type Variants,
-} from "framer-motion";
+import { AnimatePresence, motion, useInView, type Variants } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { useTr } from "@/i18n/projectTranslate";
 import { NextProject, useCaseLabel } from "@/components/case/NextProject";
-import {
-  ArrowLeft,
-  Boxes,
-  Sparkles,
-  Layers,
-  Gauge,
-  ShoppingCart,
-  Mail,
-  MousePointerClick,
-  Plus,
-  X,
-  ZoomIn,
-  MousePointer2,
-} from "lucide-react";
+import { caseStudies } from "@/lib/caseStudies";
+import { ArrowLeft, Maximize2, X } from "lucide-react";
 
-const FW_HOME =
-  "/media/folkways/home.webp";
-const FW_PRODUCT =
-  "/media/folkways/product-page.webp";
-const FW_EMAIL_CLUB =
-  "/media/folkways/email-1.webp";
-const FW_EMAIL_CASHBACK =
-  "/media/folkways/email-2.webp";
-
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
-  },
+/* Images. Store pages are long full-page captures; frames show the top and open full size on click. */
+const IMG = {
+  cover: { src: "/media/folkways/thumbnail.webp", w: 1600, h: 1200 },
+  home: { src: "/media/folkways/home.webp", w: 1200, h: 7468 },
+  product: { src: "/media/folkways/product-page.webp", w: 1200, h: 5521 },
+  emailClub: { src: "/media/folkways/email-1.webp", w: 600, h: 1794 },
+  emailCashback: { src: "/media/folkways/email-2.webp", w: 600, h: 3586 },
 };
 
-function Reveal({
-  children,
-  className,
-  stagger = 0.1,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  stagger?: number;
-}) {
+type Img = (typeof IMG)[keyof typeof IMG];
+type OpenFn = (src: string, label: string) => void;
+
+const YEAR = caseStudies.find((c) => c.slug === "folkways")?.year ?? "2025";
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+};
+
+function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   return (
@@ -60,7 +34,7 @@ function Reveal({
       ref={ref}
       initial="hidden"
       animate={inView ? "show" : "hidden"}
-      variants={{ show: { transition: { staggerChildren: stagger } } }}
+      variants={fadeUp}
       className={className}
     >
       {children}
@@ -79,205 +53,10 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-const stack = [
-  "Shopify",
-  "Shopify Liquid",
-  "HTML / CSS",
-  "Klaviyo",
-  "Email Automations",
-];
-
-const focus = ["Shopify Store Rebuild", "Email Marketing", "Store UX"];
-
-const executionCards = [
-  {
-    icon: ShoppingCart,
-    kicker: "Cart",
-    title: "Native cart and upsells",
-    body: "I replaced the app-based cart blocks with sections I coded in Liquid. The cart suggests related wines (“You may also like”) and shows messages for volume discounts and shipping tiers.",
-  },
-  {
-    icon: Layers,
-    kicker: "Ops",
-    title: "Fewer apps",
-    body: "I went through the installed apps and removed the ones that only did one small job. The cart, upsell and pop-ups now live in the theme, so the team has fewer tools to set up and maintain.",
-  },
-  {
-    icon: Mail,
-    kicker: "Email",
-    title: "Klaviyo flows",
-    body: "I rebuilt the email flows in Klaviyo, including cashback recovery and the wine club campaigns. I designed and coded the templates myself.",
-  },
-  {
-    icon: MousePointerClick,
-    kicker: "PDP",
-    title: "Product page details",
-    body: "Product pages show live stock (“Only 9 left”) pulled from inventory. The image column is sticky, so the “Add to cart” button stays on screen while you scroll.",
-  },
-];
-
-// Scope facts only. Performance and revenue results were tracked by the client.
-const metrics = [
-  { icon: Boxes, value: "2,000+", label: "Products moved to the new store" },
-  { icon: Gauge, value: "2.0", label: "Storefront rebuilt with native Liquid sections" },
-  { icon: MousePointer2, value: "0", label: "Third-party apps left for cart, upsell and pop-ups" },
-  { icon: Mail, value: "Klaviyo", label: "Cashback recovery and wine club flows rebuilt" },
-];
-
-type ExecutionCardData = (typeof executionCards)[number];
-
-function ExecutionCard({ card, index }: { card: ExecutionCardData; index: number }) {
-  const { tr } = useTr();
-  const Icon = card.icon;
-  const isMobile = useIsMobile();
-  const [hovered, setHovered] = useState(false);
-  const showBody = true; // always visible (no hover needed, works on touch)
-  const active = hovered && !isMobile;
-  return (
-    <motion.article
-      variants={fadeUp}
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
-      onBlur={() => setHovered(false)}
-      whileHover={{ y: -6 }}
-      transition={{ type: "spring", stiffness: 260, damping: 24 }}
-      tabIndex={0}
-      className="group relative isolate flex flex-col overflow-hidden rounded-[calc(var(--radius)+14px)] border border-border bg-card p-6 shadow-[var(--shadow-card)] outline-none transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)] focus-visible:ring-2 focus-visible:ring-accent-1/60"
-    >
-      <motion.span
-        aria-hidden
-        initial={false}
-        animate={{ scaleX: active ? 1 : 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-accent"
-      />
-      <motion.span
-        aria-hidden
-        initial={false}
-        animate={{ opacity: active ? 1 : 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,oklch(0.72_0.18_45_/_0.22),transparent_65%)]"
-      />
-
-      <div className="relative flex items-start justify-between gap-4">
-        <motion.span
-          initial={false}
-          animate={{
-            backgroundColor: active
-              ? "oklch(0.72 0.18 45)"
-              : "oklch(0.96 0.01 60)",
-            color: active ? "oklch(1 0 0)" : "oklch(0.72 0.18 45)",
-            scale: active ? 1.05 : 1,
-          }}
-          transition={{ type: "spring", stiffness: 220, damping: 20 }}
-          className="grid h-11 w-11 place-items-center rounded-2xl ring-1 ring-inset ring-border"
-        >
-          <Icon className="h-5 w-5" strokeWidth={1.6} />
-        </motion.span>
-        <div className="text-right">
-          <span className="font-mono text-[0.65rem] font-semibold tracking-widest text-muted-foreground">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <div className="mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-accent-1">
-            {tr(card.kicker)}
-          </div>
-        </div>
-      </div>
-
-      <h3 className="relative mt-8 text-lg font-bold leading-tight tracking-tight md:text-[1.05rem] lg:text-lg">
-        {tr(card.title)}
-      </h3>
-
-      <div className="relative mt-3 min-h-[3.75rem]">
-        <AnimatePresence mode="wait" initial={false}>
-          {showBody ? (
-            <motion.p
-              key="body"
-              initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -6, filter: "blur(4px)" }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[0.78rem] leading-relaxed text-muted-foreground"
-            >
-              {tr(card.body)}
-            </motion.p>
-          ) : (
-            <motion.div
-              key="hint"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 top-0 inline-flex items-center gap-1.5 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground"
-            >
-              <Plus className="h-3 w-3" />
-              {tr("Hover to expand")}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.article>
-  );
-}
-
-const mockups = [
-  {
-    kicker: "Home",
-    title: "Homepage",
-    focus: "Browsing + Wine club",
-    body: "The homepage works like a shop window: staff picks, category rows, curated cases and the wine club offer. All of it is built with native sections, no third-party apps.",
-    image: FW_HOME,
-    sourceImage: FW_HOME,
-    width: "wide" as const,
-  },
-  {
-    kicker: "PDP",
-    title: "Product page",
-    focus: "Product info",
-    body: "Coded in Liquid. It has the live stock count, a sticky add to cart button, a row of related wines and the maker's notes for each bottle.",
-    image: FW_PRODUCT,
-    sourceImage: FW_PRODUCT,
-    width: "wide" as const,
-  },
-];
-
-const emails = [
-  {
-    kicker: "Club",
-    title: "Wine club campaign",
-    focus: "Subscriptions",
-    body: "A campaign for the monthly wine club, built around curated cases. It shows the 10% discount and the two plans side by side: Essential 4-Pack and Voyager 6-Pack.",
-    image: FW_EMAIL_CLUB,
-    sourceImage: FW_EMAIL_CLUB,
-  },
-  {
-    kicker: "Retention",
-    title: "$22.30 cashback reminder",
-    focus: "Repeat purchases",
-    body: "A Klaviyo email that reminds each customer of their cashback balance. It suggests three ways to spend it and has one clear button.",
-    image: FW_EMAIL_CASHBACK,
-    sourceImage: FW_EMAIL_CASHBACK,
-  },
-];
-
-// Lightbox — clickable full-resolution zoom for any preview image
-function Lightbox({
-  open,
-  src,
-  label,
-  width = "standard",
-  onClose,
-}: {
-  open: boolean;
-  src: string | null;
-  label?: string;
-  width?: "standard" | "wide";
-  onClose: () => void;
-}) {
+function Lightbox({ src, label, onClose }: { src: string | null; label?: string; onClose: () => void }) {
   const { tr } = useTr();
   useEffect(() => {
-    if (!open) return;
+    if (!src) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -288,173 +67,173 @@ function Lightbox({
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
-  }, [open, onClose]);
+  }, [src, onClose]);
 
   return (
     <AnimatePresence>
-      {open && src ? (
+      {src ? (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.2 }}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-foreground/85 p-4 backdrop-blur-md md:p-10"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
           aria-label={label ?? tr("Image preview")}
         >
-          <motion.button
+          <button
             type="button"
             onClick={onClose}
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-background/90 text-foreground shadow-[var(--shadow-card)] transition-colors hover:bg-background md:right-6 md:top-6"
+            className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-background/90 text-foreground shadow-[var(--shadow-card)] hover:bg-background md:right-6 md:top-6"
             aria-label={tr("Close preview")}
           >
             <X className="h-5 w-5" />
-          </motion.button>
-          {label ? (
-            <div className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-background/90 px-4 py-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-foreground shadow-[var(--shadow-card)] md:top-6">
-              {label}
-            </div>
-          ) : null}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ type: "spring", stiffness: 240, damping: 26 }}
-            className="relative w-[95vw] max-w-7xl max-h-[90vh] overflow-y-auto overflow-x-hidden bg-white rounded-3xl shadow-2xl"
+          </button>
+          <div
+            className="relative max-h-[90vh] w-[95vw] max-w-5xl overflow-y-auto overflow-x-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={src}
-              alt={label ?? ""}
-              className="w-full h-auto block"
-              decoding="async"
-              style={{ transform: "translateZ(0)" }}
-              draggable={false}
-            />
-          </motion.div>
+            <img src={src} alt={label ?? ""} className="block h-auto w-full" decoding="async" draggable={false} />
+          </div>
         </motion.div>
       ) : null}
     </AnimatePresence>
   );
 }
 
-type GalleryItem = {
-  kicker: string;
-  title: string;
-  focus: string;
-  body: string;
-  image: string;
-  sourceImage?: string;
-  width?: "standard" | "wide";
-};
-
-function ScrollPreviewCard({
-  item,
-  index,
+/** A store page shown inside a simple browser window. Shows the top of the page; click opens the full page. */
+function BrowserFrame({
+  img,
+  label,
+  aspect = "aspect-[16/10]",
   onOpen,
-  scrollDurationMs = 7000,
 }: {
-  item: GalleryItem;
-  index: number;
-  onOpen: (src: string, label: string, width?: "standard" | "wide") => void;
-  scrollDurationMs?: number;
+  img: Img;
+  label: string;
+  aspect?: string;
+  onOpen: OpenFn;
 }) {
   const { tr } = useTr();
-  const title = tr(item.title);
   return (
-    <motion.div
-      variants={fadeUp}
-      className="relative mx-auto flex h-full w-full max-w-[420px] flex-col"
+    <button
+      type="button"
+      onClick={() => onOpen(img.src, label)}
+      aria-label={`${tr("See full page")}: ${label}`}
+      className="group block w-full overflow-hidden rounded-2xl border border-border bg-card text-left shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1/60"
     >
-      <div className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-border bg-background px-3 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground shadow-[var(--shadow-card)]">
-        <span className="text-accent-1">
-          {String(index + 1).padStart(2, "0")}
+      <div className="flex items-center gap-3 border-b border-border bg-secondary/60 px-4 py-2.5">
+        <span className="flex gap-1.5" aria-hidden>
+          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
         </span>
-        {tr(item.kicker)}
+        <span className="truncate rounded-md bg-background px-3 py-1 font-mono text-[0.65rem] text-muted-foreground">
+          {label}
+        </span>
+        <span className="ml-auto hidden items-center gap-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground transition-colors group-hover:text-accent-1 sm:inline-flex">
+          <Maximize2 className="h-3 w-3" />
+          {tr("See full page")}
+        </span>
       </div>
-      <button
-        type="button"
-        onClick={() => onOpen(item.image, title, item.width)}
-        className="group relative block w-full overflow-hidden rounded-[calc(var(--radius)+14px)] border border-border bg-secondary text-left shadow-[var(--shadow-card)] transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1/60"
-        aria-label={`${tr("Open preview")}: ${title}`}
-      >
-        <div className="relative aspect-[4/5] w-full overflow-hidden">
-          <img
-            src={item.image}
-            alt={title}
-            loading="lazy"
-            decoding="async"
-            style={{ transitionDuration: `${scrollDurationMs}ms`, transform: "translateZ(0)" }}
-            className="block h-auto w-full select-none ease-linear group-hover:-translate-y-[70%]"
-            draggable={false}
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-          <div className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-foreground/85 px-2.5 py-1 font-mono text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-background opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100">
-            <ZoomIn className="h-3 w-3" />
-            {tr("Click to zoom")}
-          </div>
-        </div>
-      </button>
-      <div className="mt-5 space-y-2">
-        <div className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-accent-1">
-          {tr(item.focus)}
-        </div>
-        <div className="text-lg font-bold tracking-tight">{title}</div>
-        <p className="text-[0.85rem] leading-relaxed text-muted-foreground">
-          {tr(item.body)}
-        </p>
+      <div className={`relative w-full overflow-hidden bg-white ${aspect}`}>
+        <img
+          src={img.src}
+          alt={label}
+          width={img.w}
+          height={img.h}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="absolute inset-0 h-full w-full object-cover object-top"
+        />
       </div>
-    </motion.div>
+    </button>
   );
 }
 
-function PreviewGallery({
-  items,
-  onOpen,
-  scrollDurationMs,
+/** An email shown on a phone screen. */
+function PhoneFrame({ img, label, onOpen }: { img: Img; label: string; onOpen: OpenFn }) {
+  const { tr } = useTr();
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(img.src, label)}
+      aria-label={`${tr("See full email")}: ${label}`}
+      className="group mx-auto block w-full max-w-[300px] rounded-[2.4rem] border-[10px] border-foreground bg-foreground shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1/60"
+    >
+      <div className="relative aspect-[9/19] w-full overflow-hidden rounded-[1.7rem] bg-white">
+        <span aria-hidden className="absolute left-1/2 top-2 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-foreground" />
+        <img
+          src={img.src}
+          alt={label}
+          width={img.w}
+          height={img.h}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="absolute inset-0 h-full w-full object-cover object-top pt-9"
+        />
+      </div>
+    </button>
+  );
+}
+
+function Figure({ caption, children, className }: { caption: string; children: React.ReactNode; className?: string }) {
+  return (
+    <figure className={className}>
+      {children}
+      <figcaption className="mt-3 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">{caption}</figcaption>
+    </figure>
+  );
+}
+
+function Chapter({
+  index,
+  title,
+  children,
+  body,
 }: {
-  items: GalleryItem[];
-  onOpen: (src: string, label: string, width?: "standard" | "wide") => void;
-  scrollDurationMs?: number;
+  index: number;
+  title: string;
+  body: string;
+  children: React.ReactNode;
 }) {
   return (
-    <Reveal
-      className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-2"
-      stagger={0.08}
-    >
-      {items.map((item, i) => (
-        <ScrollPreviewCard
-          key={item.title}
-          item={item}
-          index={i}
-          onOpen={onOpen}
-          scrollDurationMs={scrollDurationMs}
-        />
-      ))}
-    </Reveal>
+    <div className="border-t border-border/60 pt-12 md:pt-16">
+      <Reveal className="grid gap-4 md:grid-cols-12 md:gap-12">
+        <div className="md:col-span-5">
+          <span className="font-mono text-xs font-semibold tracking-widest text-accent-1">
+            {String(index).padStart(2, "0")}
+          </span>
+          <h3 className="mt-2 text-2xl font-bold leading-tight tracking-tight [text-wrap:balance] md:text-3xl">
+            {title}
+          </h3>
+        </div>
+        <p className="max-w-[60ch] text-base leading-relaxed text-foreground/80 md:col-span-7 md:text-lg">{body}</p>
+      </Reveal>
+      <Reveal className="mt-10">{children}</Reveal>
+    </div>
   );
 }
 
 export function FolkwaysProject() {
   const { tr } = useTr();
   const caseLabel = useCaseLabel("folkways");
-  const [lightbox, setLightbox] = useState<{ src: string; label?: string; width?: "standard" | "wide" } | null>(null);
-  const openLightbox = (src: string, label?: string, width?: "standard" | "wide") =>
-    setLightbox({ src, label, width });
+  const [lightbox, setLightbox] = useState<{ src: string; label: string } | null>(null);
+  const open: OpenFn = (src, label) => setLightbox({ src, label });
+
+  const meta = [
+    { label: tr("Role"), value: tr("UI design and Shopify development") },
+    { label: tr("Year"), value: YEAR },
+    { label: tr("Scope"), value: tr("Store migration, native Liquid sections, product pages, HubSpot email flows") },
+  ];
+
   return (
     <main className="min-h-screen w-full overflow-x-hidden bg-background text-foreground">
-      <Lightbox
-        open={lightbox !== null}
-        src={lightbox?.src ?? null}
-        label={lightbox?.label}
-        width={lightbox?.width}
-        onClose={() => setLightbox(null)}
-      />
+      <Lightbox src={lightbox?.src ?? null} label={lightbox?.label} onClose={() => setLightbox(null)} />
+
       {/* Top bar */}
       <div className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
@@ -466,276 +245,132 @@ export function FolkwaysProject() {
             {tr("Back to portfolio")}
           </LocalLink>
           <div className="flex items-center gap-3">
-          <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
-            {caseLabel}
-          </span>
+            <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
+              {caseLabel}
+            </span>
             <LanguageToggle />
           </div>
         </div>
       </div>
 
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_-10%,oklch(0.72_0.18_45_/_0.18),transparent_55%),radial-gradient(circle_at_90%_10%,oklch(0.7_0.19_25_/_0.15),transparent_60%)]"
-        />
-        <div className="mx-auto max-w-6xl px-6 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24">
-          <Reveal stagger={0.12}>
-            <motion.div variants={fadeUp}>
-              <SectionLabel>{tr("Shopify · E-commerce")}</SectionLabel>
-            </motion.div>
-            <motion.h1
-              variants={fadeUp}
-              className="mt-6 max-w-5xl text-4xl font-bold leading-[1.02] tracking-tight md:text-6xl lg:text-[4.5rem]"
-            >
-              {tr("Folkways: rebuilding a wine store with")}{" "}
-              <span className="text-gradient-accent">{tr("2,000+ products")}</span>{" "}
-              {tr("on")}{" "}
-              <span className="font-serif italic font-normal text-accent-1">
-                Shopify
-              </span>
-              .
-            </motion.h1>
-            <motion.p
-              variants={fadeUp}
-              className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
-            >
+      <section>
+        <div className="mx-auto max-w-6xl px-6 pb-16 pt-16 md:px-10 md:pb-20 md:pt-24">
+          <Reveal>
+            <SectionLabel>{tr("Folkways · Shopify migration and e-commerce")}</SectionLabel>
+            <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight [text-wrap:balance] md:text-6xl">
+              {tr("A wine store with 2,000+ products, moved to a simpler Shopify setup its team can run from one place.")}
+            </h1>
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
               {tr(
-                "I designed and coded the new Folkways store on Shopify. I moved the full catalog, built the cart, upsell and pop-ups as native Liquid sections instead of apps, and rebuilt the Klaviyo email flows. I wrote the code with AI-assisted development.",
+                "Folkways already had a strong identity, but the store behind it ran on many apps and old processes spread across different tools. I kept the look and rebuilt the store on a newer Shopify theme with fewer apps, product pages that adapt to each wine and new email flows in HubSpot.",
               )}
-            </motion.p>
+            </p>
+            <dl className="mt-10 grid max-w-4xl gap-6 border-t border-border/60 pt-6 sm:grid-cols-3">
+              {meta.map((m) => (
+                <div key={m.label}>
+                  <dt className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+                    {m.label}
+                  </dt>
+                  <dd className="mt-2 text-sm font-semibold leading-snug text-foreground md:text-base">{m.value}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
-
-          {/* TL;DR bar */}
-          <Reveal className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3" stagger={0.08}>
-            <motion.div
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              transition={{ type: "spring", stiffness: 300, damping: 22 }}
-              className="group rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-accent-1/40 hover:shadow-[var(--shadow-elegant)] md:hover:bg-card"
-            >
-              <div className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-                {tr("Role")}
-              </div>
-              <div className="mt-3 text-base font-semibold text-foreground transition-colors duration-300 md:text-lg md:group-hover:text-accent-1">
-                {tr("Designer and developer (AI-assisted)")}
-              </div>
-            </motion.div>
-            <motion.div
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              transition={{ type: "spring", stiffness: 300, damping: 22 }}
-              className="group rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-accent-1/40 hover:shadow-[var(--shadow-elegant)]"
-            >
-              <div className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-                {tr("Tech Stack")}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {stack.map((t) => (
-                  <motion.span
-                    key={t}
-                    whileHover={{ y: -2, scale: 1.05 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                    className="cursor-default rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold text-foreground/80 transition-colors duration-200 hover:border-accent-1/50 hover:bg-background hover:text-foreground"
-                  >
-                    {tr(t)}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-            <motion.div
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              transition={{ type: "spring", stiffness: 300, damping: 22 }}
-              className="group rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-accent-1/40 hover:shadow-[var(--shadow-elegant)]"
-            >
-              <div className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-                {tr("Focus")}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {focus.map((f) => (
-                  <motion.span
-                    key={f}
-                    whileHover={{ y: -2, scale: 1.06 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                    className="group/tag inline-flex cursor-default items-center gap-1.5 rounded-full bg-gradient-accent px-3 py-1 text-xs font-semibold text-accent-foreground shadow-[0_2px_8px_-2px_oklch(0.7_0.19_25_/_0.3)] transition-shadow duration-200 hover:shadow-[0_6px_18px_-4px_oklch(0.7_0.19_25_/_0.55)]"
-                  >
-                    <Sparkles className="h-3 w-3 transition-transform duration-300 group-hover/tag:rotate-12 group-hover/tag:scale-110" />
-                    {tr(f)}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
+          <Reveal className="mt-14">
+            <img
+              src={IMG.cover.src}
+              alt={tr("The Folkways store on a laptop")}
+              width={IMG.cover.w}
+              height={IMG.cover.h}
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-[4/3] w-full rounded-[calc(var(--radius)+14px)] border border-border object-cover shadow-[var(--shadow-card)] md:aspect-[16/10]"
+            />
           </Reveal>
         </div>
       </section>
 
-      {/* The problem */}
+      {/* The situation */}
       <section className="border-t border-border/60 bg-secondary/30">
-        <div className="mx-auto max-w-6xl px-6 py-20 md:grid md:grid-cols-12 md:gap-12 md:px-10 md:py-28">
-          <Reveal className="md:col-span-4" stagger={0.08}>
-            <motion.div variants={fadeUp}>
-              <h2 className="mt-6 text-3xl font-bold leading-[1.05] tracking-tight md:text-5xl">
-                {tr("The")}{" "}
-                <span className="">
-                  {tr("problem")}
-                </span>
-              </h2>
-            </motion.div>
-          </Reveal>
-          <Reveal className="mt-8 md:col-span-8 md:mt-0" stagger={0.08}>
-            <motion.p
-              variants={fadeUp}
-              className="text-lg leading-relaxed text-foreground/85 md:text-xl"
-            >
-              {tr(
-                "Folkways had more than 2,000 products on an older Shopify setup. The store used",
-              )}{" "}
-              <span className="font-semibold text-foreground">
-                {tr("separate apps")}
-              </span>{" "}
-              {tr(
-                "for the cart, upsells and pop-ups, and the Klaviyo emails were scattered and out of date.",
-              )}
-            </motion.p>
-            <motion.p
-              variants={fadeUp}
-              className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg"
-            >
-              {tr(
-                "Every app was one more thing for the team to set up and maintain. On the email side, the cashback and wine club flows needed a rebuild.",
-              )}
-            </motion.p>
-          </Reveal>
-        </div>
-
+        <Reveal className="mx-auto grid max-w-6xl gap-6 px-6 py-20 md:grid-cols-12 md:gap-12 md:px-10 md:py-24">
+          <h2 className="text-3xl font-bold tracking-tight md:col-span-4 md:text-4xl">{tr("The situation")}</h2>
+          <p className="max-w-[60ch] text-lg leading-relaxed text-foreground/85 md:col-span-8 md:text-xl">
+            {tr(
+              "Folkways is a wine store with an established brand and more than 2,000 products. The site ran on a long list of apps, and the work behind it was split across different tools and outdated processes. Pages were slow, and every app was one more thing for the team to set up and keep running. They needed a more modern Shopify setup without changing how the brand looks.",
+            )}
+          </p>
+        </Reveal>
       </section>
 
       {/* What I did */}
-      <section className="border-t border-border/60">
-        <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
-          <Reveal className="flex max-w-3xl flex-col gap-6" stagger={0.1}>
-            <motion.div variants={fadeUp} className="">
-              <h2 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
-                {tr("What I")}{" "}
-                <span className="">
-                  {tr("did")}
-                </span>
-              </h2>
-            </motion.div>
-            <motion.p
-              variants={fadeUp}
-              className="text-base leading-relaxed text-muted-foreground max-w-[65ch] md:text-lg"
-            >
-              {tr(
-                "I rebuilt the storefront in Shopify Liquid and redid the email flows in Klaviyo. The goal was one store that looks consistent and is easy for the team to run.",
+      <section>
+        <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-24">
+          <Reveal>
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{tr("What I did")}</h2>
+          </Reveal>
+          <div className="mt-12 flex flex-col gap-20 md:gap-28">
+            <Chapter
+              index={1}
+              title={tr("Same look, fewer apps")}
+              body={tr(
+                "I kept the Folkways identity as it was and moved the catalog to a newer Shopify theme. The cart, the upsell and the pop-ups used to come from separate apps. I coded them as native Liquid sections, with AI-assisted development, so the team edits them in the theme like any other section and the pages load less third-party code.",
               )}
-            </motion.p>
-          </Reveal>
+            >
+              <Figure caption={tr("Homepage. Category rows, staff picks and the wine club offer, all built with native sections.")}>
+                <BrowserFrame img={IMG.home} label={tr("Folkways homepage")} onOpen={open} />
+              </Figure>
+            </Chapter>
 
-          <Reveal
-            className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-            stagger={0.06}
-          >
-            {executionCards.map((c, i) => (
-              <ExecutionCard key={c.title} card={c} index={i} />
-            ))}
-          </Reveal>
+            <Chapter
+              index={2}
+              title={tr("Product pages that change with each wine")}
+              body={tr(
+                "With 2,000+ bottles, one fixed template can't describe them all. I set up Shopify metafields so each product page shows its own details, such as grape, country, region and notes on where the wine comes from. I also added a subscription option next to the one-time purchase. The aim was to give shoppers enough information to trust the bottle and an easy way to keep buying.",
+              )}
+            >
+              <Figure caption={tr("Product page. The details table and the region section change per product through metafields. The subscription sits next to the one-time purchase.")}>
+                <BrowserFrame img={IMG.product} label={tr("Product page")} onOpen={open} />
+              </Figure>
+            </Chapter>
 
-          {/* Storefront preview gallery — scroll on hover, click to zoom */}
-          <div className="mt-20">
-            <Reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between" stagger={0.08}>
-              <motion.div variants={fadeUp}>
-                <h3 className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-                  {tr("Storefront")}{" "}
-                  <span className="">
-                    {tr("in motion")}
-                  </span>
-                </h3>
-              </motion.div>
-              <motion.p
-                variants={fadeUp}
-                className="max-w-md text-sm leading-relaxed text-muted-foreground md:text-base"
-              >
-                {tr(
-                  "Hover a preview to scroll the page. Click to see it full size.",
-                )}
-              </motion.p>
-            </Reveal>
-            <PreviewGallery items={mockups} onOpen={openLightbox} />
+            <Chapter
+              index={3}
+              title={tr("Email flows in HubSpot")}
+              body={tr(
+                "I rebuilt the email flows in HubSpot, including cashback recovery and the wine club campaigns, and designed the templates to match the store. The cashback flow is there to bring one-time buyers back for a second order.",
+              )}
+            >
+              <div className="mx-auto grid max-w-3xl gap-12 sm:grid-cols-2 sm:gap-10">
+                <Figure caption={tr("Cashback reminder. It shows the customer's balance, three ways to spend it and one button.")}>
+                  <PhoneFrame img={IMG.emailCashback} label={tr("Cashback reminder email")} onOpen={open} />
+                </Figure>
+                <Figure caption={tr("Wine club campaign with the 10% discount and the two plans side by side.")}>
+                  <PhoneFrame img={IMG.emailClub} label={tr("Wine club campaign email")} onOpen={open} />
+                </Figure>
+              </div>
+            </Chapter>
           </div>
         </div>
       </section>
 
-      {/* Email Marketing */}
+      {/* What changed */}
       <section className="border-t border-border/60 bg-secondary/30">
-        <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
-          <Reveal className="flex max-w-3xl flex-col gap-6" stagger={0.1}>
-            <motion.div variants={fadeUp} className="">
-              <h2 className="mt-6 text-3xl font-bold leading-[1.05] tracking-tight md:text-5xl">
-                {tr("Emails built in")}{" "}
-                <span className="">
-                  Klaviyo
-                </span>
-                .
-              </h2>
-            </motion.div>
-            <motion.p
-              variants={fadeUp}
-              className="text-base leading-relaxed text-muted-foreground max-w-[65ch] md:text-lg"
-            >
+        <Reveal className="mx-auto grid max-w-6xl gap-6 px-6 py-20 md:grid-cols-12 md:gap-12 md:px-10 md:py-24">
+          <h2 className="text-3xl font-bold tracking-tight md:col-span-4 md:text-4xl">{tr("What changed")}</h2>
+          <div className="max-w-[60ch] space-y-5 text-lg leading-relaxed text-foreground/85 md:col-span-8 md:text-xl">
+            <p>
               {tr(
-                "I redid the Klaviyo setup: cashback recovery flows and wine club campaigns. The goal was to bring one-time buyers back for a second order.",
+                "Folkways runs on fewer apps. The cart, upsell and pop-ups are managed in the Shopify theme, in the same place as the rest of the store, so the team has fewer tools to configure and keep running.",
               )}
-            </motion.p>
-          </Reveal>
-          <PreviewGallery items={emails} onOpen={openLightbox} scrollDurationMs={9000} />
-        </div>
-      </section>
-
-      {/* Results */}
-      <section className="relative overflow-hidden border-t border-border/60 bg-foreground text-background">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,oklch(0.72_0.18_45_/_0.25),transparent_55%),radial-gradient(circle_at_10%_90%,oklch(0.7_0.19_25_/_0.2),transparent_60%)]"
-        />
-        <div className="relative mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
-          <Reveal stagger={0.08}>
-            <motion.h2
-              variants={fadeUp}
-              className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl"
-            >
-              <span className="">
-                {tr("Results")}
-              </span>
-            </motion.h2>
-          </Reveal>
-
-          <Reveal className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
-            {metrics.map((m) => (
-              <motion.div
-                key={m.label}
-                variants={fadeUp}
-                whileHover={{ y: -4 }}
-                transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                className="group relative overflow-hidden rounded-[calc(var(--radius)+16px)] border border-white/10 bg-white/[0.04] p-8 text-center backdrop-blur-sm transition-colors duration-500 hover:border-accent-1/40 sm:text-left"
-              >
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,oklch(0.72_0.18_45_/_0.28),transparent_65%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-                />
-                <m.icon className="mx-auto h-6 w-6 text-accent-1 sm:mx-0" strokeWidth={1.6} />
-                <div className="mt-8 font-display text-4xl font-bold tracking-tight md:text-5xl">
-                  {m.value}
-                </div>
-                <div className="mt-3 text-sm leading-relaxed text-background/70">
-                  {tr(m.label)}
-                </div>
-              </motion.div>
-            ))}
-          </Reveal>
-        </div>
+            </p>
+            <p>
+              {tr(
+                "Each of the 2,000+ product pages shows the details for that bottle, and shoppers can subscribe from the product page. The email flows now live in HubSpot, with templates that match the store.",
+              )}
+            </p>
+          </div>
+        </Reveal>
       </section>
 
       <NextProject current="folkways" />

@@ -6,8 +6,8 @@ export const sharedCaseEs: Record<string, string> = {
   "Get in touch": "Escribime",
   "All projects": "Todos los proyectos",
   "View case study": "Ver caso",
-  "Brand manual, sub-brand, HubSpot landings and AI for a company of 1,500+ people":
-    "Manual de marca, sub-marca, landings en HubSpot e IA para una empresa de más de 1.500 personas",
+  "Brand manual, sub-brand, HubSpot landings and AI for a company of 1,700+ people":
+    "Manual de marca, sub-marca, landings en HubSpot e IA para una empresa de más de 1.700 personas",
   "A pet supplement brand launched from zero in the US": "Una marca de suplementos para mascotas lanzada desde cero en Estados Unidos",
   "A wine store with 2,000+ products, rebuilt on Shopify": "Una tienda de vinos con más de 2.000 productos, rearmada en Shopify",
   "Two years at B-WAY, from packaging designer to brand manager": "Dos años en B-WAY, de diseñador de packaging a brand manager",

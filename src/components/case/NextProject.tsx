@@ -5,7 +5,7 @@ import { useTr } from "@/i18n/projectTranslate";
 
 /** Short one-line pitch per project, shown in the "Next project" card. Keys are English; tr() swaps to Spanish. */
 const pitch: Record<CaseStudy["slug"], string> = {
-  "xtendo-global": "Brand manual, sub-brand, HubSpot landings and AI for a company of 1,500+ people",
+  "xtendo-global": "Brand manual, sub-brand, HubSpot landings and AI for a company of 1,700+ people",
   "paw-royalty": "A pet supplement brand launched from zero in the US",
   folkways: "A wine store with 2,000+ products, rebuilt on Shopify",
   "b-way": "Two years at B-WAY, from packaging designer to brand manager",

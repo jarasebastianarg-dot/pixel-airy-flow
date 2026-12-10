@@ -60,7 +60,7 @@ export const services: Service[] = [
         "Optional: logo animation, sub-brands and team training.",
       ],
       proof:
-        "At Xtendo Global I turned a new logo with no visual direction into a 45-page brand manual and a library of 15+ templates used by 1,500+ people in 9 countries. For Elevate Local I designed a complete identity for a European agency, fully remote.",
+        "At Xtendo Global I turned a new logo with no visual direction into a 45-page brand manual and a library of 15+ templates used by 1,700+ people in 9 countries. For Elevate Local I designed a complete identity for a European agency, fully remote.",
       faq: [
         {
           q: "How long does a brand identity project take?",
@@ -98,7 +98,7 @@ export const services: Service[] = [
         "Opcional: animación del logo, sub-marcas y capacitación del equipo.",
       ],
       proof:
-        "En Xtendo Global convertí un logo nuevo sin dirección estética en un manual de marca de 45 páginas y una biblioteca de más de 15 plantillas que usan más de 1.500 personas en 9 países. Para Elevate Local diseñé la identidad completa de una agencia europea, 100% a distancia.",
+        "En Xtendo Global convertí un logo nuevo sin dirección estética en un manual de marca de 45 páginas y una biblioteca de más de 15 plantillas que usan más de 1.700 personas en 9 países. Para Elevate Local diseñé la identidad completa de una agencia europea, 100% a distancia.",
       faq: [
         {
           q: "¿Cuánto tarda un proyecto de identidad de marca?",

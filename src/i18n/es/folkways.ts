@@ -1,101 +1,60 @@
 export const folkwaysEs: Record<string, string> = {
   // Top bar / microcopy
   "Back to portfolio": "Volver al portfolio",
-  "Hover to expand": "Pasá el mouse para expandir",
-  "Click to zoom": "Click para ampliar",
   "Image preview": "Vista previa de imagen",
   "Close preview": "Cerrar vista previa",
-  "Open preview": "Abrir vista previa",
+  "See full page": "Ver página completa",
+  "See full email": "Ver email completo",
 
   // Hero
-  "Shopify · E-commerce": "Shopify · E-commerce",
-  "Folkways: rebuilding a wine store with": "Folkways: rearmar una tienda de vinos con",
-  "2,000+ products": "más de 2.000 productos",
-  "on": "en",
-  "I designed and coded the new Folkways store on Shopify. I moved the full catalog, built the cart, upsell and pop-ups as native Liquid sections instead of apps, and rebuilt the Klaviyo email flows. I wrote the code with AI-assisted development.":
-    "Diseñé y programé la nueva tienda de Folkways en Shopify. Migré todo el catálogo, armé el carrito, el upsell y los pop-ups como secciones nativas en Liquid en lugar de usar apps, y rearmé los flows de email en Klaviyo. Escribí el código con desarrollo asistido por IA.",
-
-  // TL;DR bar
+  "Folkways · Shopify migration and e-commerce": "Folkways · Migración a Shopify y e-commerce",
+  "A wine store with 2,000+ products, moved to a simpler Shopify setup its team can run from one place.":
+    "Una tienda de vinos con más de 2.000 productos, llevada a un Shopify más simple que el equipo maneja desde un solo lugar.",
+  "Folkways already had a strong identity, but the store behind it ran on many apps and old processes spread across different tools. I kept the look and rebuilt the store on a newer Shopify theme with fewer apps, product pages that adapt to each wine and new email flows in HubSpot.":
+    "Folkways ya tenía una identidad fuerte, pero la tienda funcionaba con muchas apps y procesos viejos repartidos en distintas herramientas. Mantuve la estética y rearmé la tienda sobre un theme de Shopify más nuevo, con menos apps, páginas de producto que se adaptan a cada vino y flows de email nuevos en HubSpot.",
   "Role": "Rol",
-  "Designer and developer (AI-assisted)": "Diseñador y desarrollador (asistido por IA)",
-  "Tech Stack": "Stack Tecnológico",
-  "Focus": "Foco",
-  "Shopify": "Shopify",
-  "Shopify Liquid": "Shopify Liquid",
-  "HTML / CSS": "HTML / CSS",
-  "Klaviyo": "Klaviyo",
-  "Email Automations": "Automatizaciones de email",
-  "Shopify Store Rebuild": "Rediseño de tienda Shopify",
-  "Email Marketing": "Email Marketing",
-  "Store UX": "UX de la tienda",
+  "Year": "Año",
+  "Scope": "Alcance",
+  "UI design and Shopify development": "Diseño UI y desarrollo en Shopify",
+  "Store migration, native Liquid sections, product pages, HubSpot email flows":
+    "Migración de la tienda, secciones nativas en Liquid, páginas de producto, flows de email en HubSpot",
+  "The Folkways store on a laptop": "La tienda de Folkways en una notebook",
 
-  // The problem
-  "The": "El",
-  "problem": "problema",
-  "Folkways had more than 2,000 products on an older Shopify setup. The store used":
-    "Folkways tenía más de 2.000 productos en una versión vieja de Shopify. La tienda usaba",
-  "separate apps": "apps separadas",
-  "for the cart, upsells and pop-ups, and the Klaviyo emails were scattered and out of date.":
-    "para el carrito, los upsells y los pop-ups, y los emails de Klaviyo estaban dispersos y desactualizados.",
-  "Every app was one more thing for the team to set up and maintain. On the email side, the cashback and wine club flows needed a rebuild.":
-    "Cada app era una cosa más que el equipo tenía que configurar y mantener. Del lado del email, los flows de cashback y del club de vinos había que rearmarlos.",
+  // Situation
+  "The situation": "La situación",
+  "Folkways is a wine store with an established brand and more than 2,000 products. The site ran on a long list of apps, and the work behind it was split across different tools and outdated processes. Pages were slow, and every app was one more thing for the team to set up and keep running. They needed a more modern Shopify setup without changing how the brand looks.":
+    "Folkways es una tienda de vinos con una marca establecida y más de 2.000 productos. El sitio funcionaba con una larga lista de apps, y el trabajo detrás estaba repartido entre distintas herramientas y procesos desactualizados. Las páginas cargaban lento, y cada app era una cosa más que el equipo tenía que configurar y mantener. Necesitaban un Shopify más moderno sin cambiar cómo se ve la marca.",
 
   // What I did
-  "What I": "Qué",
-  "did": "hice",
-  "I rebuilt the storefront in Shopify Liquid and redid the email flows in Klaviyo. The goal was one store that looks consistent and is easy for the team to run.":
-    "Rearmé la tienda en Shopify Liquid y rehice los flows de email en Klaviyo. La idea era tener una tienda coherente y fácil de manejar para el equipo.",
-  "Cart": "Carrito",
-  "Native cart and upsells": "Carrito y upsells nativos",
-  "I replaced the app-based cart blocks with sections I coded in Liquid. The cart suggests related wines (“You may also like”) and shows messages for volume discounts and shipping tiers.":
-    "Reemplacé los bloques del carrito que venían de apps por secciones que programé en Liquid. El carrito sugiere vinos relacionados (“También te puede gustar”) y muestra mensajes de descuentos por volumen y niveles de envío.",
-  "Ops": "Operaciones",
-  "Fewer apps": "Menos apps",
-  "I went through the installed apps and removed the ones that only did one small job. The cart, upsell and pop-ups now live in the theme, so the team has fewer tools to set up and maintain.":
-    "Revisé las apps instaladas y saqué las que hacían una sola tarea chica. El carrito, el upsell y los pop-ups ahora están en el theme, así que el equipo tiene menos herramientas para configurar y mantener.",
-  "Email": "Email",
-  "Klaviyo flows": "Flows de Klaviyo",
-  "I rebuilt the email flows in Klaviyo, including cashback recovery and the wine club campaigns. I designed and coded the templates myself.":
-    "Rearmé los flows de email en Klaviyo, incluyendo el recupero con cashback y las campañas del club de vinos. Diseñé y programé los templates yo mismo.",
-  "PDP": "PDP",
-  "Product page details": "Detalles de la página de producto",
-  "Product pages show live stock (“Only 9 left”) pulled from inventory. The image column is sticky, so the “Add to cart” button stays on screen while you scroll.":
-    "Las páginas de producto muestran el stock en vivo (“Quedan solo 9”) tomado del inventario. La columna de imágenes es sticky, así que el botón “Agregar al carrito” queda en pantalla mientras scrolleás.",
+  "What I did": "Qué hice",
+  "Same look, fewer apps": "La misma estética, menos apps",
+  "I kept the Folkways identity as it was and moved the catalog to a newer Shopify theme. The cart, the upsell and the pop-ups used to come from separate apps. I coded them as native Liquid sections, with AI-assisted development, so the team edits them in the theme like any other section and the pages load less third-party code.":
+    "Mantuve la identidad de Folkways tal como estaba y pasé el catálogo a un theme de Shopify más nuevo. El carrito, el upsell y los pop-ups venían de apps separadas. Los programé como secciones nativas en Liquid, con desarrollo asistido por IA, así que el equipo los edita en el theme como cualquier otra sección y las páginas cargan menos código de terceros.",
+  "Homepage. Category rows, staff picks and the wine club offer, all built with native sections.":
+    "Homepage. Filas por categoría, recomendaciones del equipo y la oferta del club de vinos, todo hecho con secciones nativas.",
+  "Folkways homepage": "Homepage de Folkways",
 
-  // Gallery
-  "Storefront": "Storefront",
-  "in motion": "en movimiento",
-  "Hover a preview to scroll the page. Click to see it full size.":
-    "Pasá el mouse sobre una vista previa para recorrer la página. Hacé click para verla en tamaño completo.",
-  "Home": "Home",
-  "Homepage": "Homepage",
-  "Browsing + Wine club": "Navegación + Club de vinos",
-  "The homepage works like a shop window: staff picks, category rows, curated cases and the wine club offer. All of it is built with native sections, no third-party apps.":
-    "La homepage funciona como una vidriera: recomendaciones del equipo, filas por categoría, cajas armadas y la oferta del club de vinos. Todo está hecho con secciones nativas, sin apps de terceros.",
+  "Product pages that change with each wine": "Páginas de producto que cambian con cada vino",
+  "With 2,000+ bottles, one fixed template can't describe them all. I set up Shopify metafields so each product page shows its own details, such as grape, country, region and notes on where the wine comes from. I also added a subscription option next to the one-time purchase. The aim was to give shoppers enough information to trust the bottle and an easy way to keep buying.":
+    "Con más de 2.000 botellas, un template fijo no alcanza para describirlas a todas. Configuré metafields de Shopify para que cada página de producto muestre sus propios datos, como uva, país, región y notas sobre el origen del vino. También sumé una opción de suscripción al lado de la compra única. La idea era darle al cliente información suficiente para confiar en la botella y una forma fácil de seguir comprando.",
   "Product page": "Página de producto",
-  "Product info": "Info de producto",
-  "Coded in Liquid. It has the live stock count, a sticky add to cart button, a row of related wines and the maker's notes for each bottle.":
-    "Programada en Liquid. Tiene el stock en vivo, un botón de agregar al carrito sticky, una fila de vinos relacionados y las notas del productor de cada botella.",
+  "Product page. The details table and the region section change per product through metafields. The subscription sits next to the one-time purchase.":
+    "Página de producto. La tabla de datos y la sección de la región cambian en cada producto gracias a los metafields. La suscripción aparece al lado de la compra única.",
 
-  // Email marketing
-  "Emails built in": "Emails armados en",
-  "I redid the Klaviyo setup: cashback recovery flows and wine club campaigns. The goal was to bring one-time buyers back for a second order.":
-    "Rehice la configuración de Klaviyo: flows de recupero con cashback y campañas del club de vinos. La idea era que quien compró una vez vuelva por un segundo pedido.",
-  "Club": "Club",
-  "Wine club campaign": "Campaña del club de vinos",
-  "Subscriptions": "Suscripciones",
-  "A campaign for the monthly wine club, built around curated cases. It shows the 10% discount and the two plans side by side: Essential 4-Pack and Voyager 6-Pack.":
-    "Una campaña para el club de vinos mensual, armada alrededor de las cajas seleccionadas. Muestra el 10% de descuento y los dos planes uno al lado del otro: Essential 4-Pack y Voyager 6-Pack.",
-  "Retention": "Retención",
-  "$22.30 cashback reminder": "Recordatorio de cashback de $22,30",
-  "Repeat purchases": "Recompra",
-  "A Klaviyo email that reminds each customer of their cashback balance. It suggests three ways to spend it and has one clear button.":
-    "Un email de Klaviyo que le recuerda a cada cliente su saldo de cashback. Sugiere tres formas de usarlo y tiene un solo botón claro.",
+  "Email flows in HubSpot": "Flows de email en HubSpot",
+  "I rebuilt the email flows in HubSpot, including cashback recovery and the wine club campaigns, and designed the templates to match the store. The cashback flow is there to bring one-time buyers back for a second order.":
+    "Rearmé los flows de email en HubSpot, entre ellos el recupero con cashback y las campañas del club de vinos, y diseñé los templates para que coincidan con la tienda. El flow de cashback busca que quien compró una vez vuelva por un segundo pedido.",
+  "Cashback reminder email": "Email de recordatorio de cashback",
+  "Cashback reminder. It shows the customer's balance, three ways to spend it and one button.":
+    "Recordatorio de cashback. Muestra el saldo del cliente, tres formas de usarlo y un solo botón.",
+  "Wine club campaign email": "Email de campaña del club de vinos",
+  "Wine club campaign with the 10% discount and the two plans side by side.":
+    "Campaña del club de vinos con el 10% de descuento y los dos planes uno al lado del otro.",
 
-  // Results
-  "Results": "Resultados",
-  "Products moved to the new store": "Productos pasados a la tienda nueva",
-  "Storefront rebuilt with native Liquid sections": "Tienda rearmada con secciones nativas de Liquid",
-  "Third-party apps left for cart, upsell and pop-ups": "Apps de terceros que quedan para carrito, upsell y pop-ups",
-  "Cashback recovery and wine club flows rebuilt": "Flows de recupero con cashback y del club de vinos rearmados",
+  // What changed
+  "What changed": "Qué cambió",
+  "Folkways runs on fewer apps. The cart, upsell and pop-ups are managed in the Shopify theme, in the same place as the rest of the store, so the team has fewer tools to configure and keep running.":
+    "Folkways funciona con menos apps. El carrito, el upsell y los pop-ups se manejan desde el theme de Shopify, en el mismo lugar que el resto de la tienda, así que el equipo tiene menos herramientas para configurar y mantener.",
+  "Each of the 2,000+ product pages shows the details for that bottle, and shoppers can subscribe from the product page. The email flows now live in HubSpot, with templates that match the store.":
+    "Cada una de las más de 2.000 páginas de producto muestra los datos de esa botella, y los clientes pueden suscribirse desde la página de producto. Los flows de email ahora están en HubSpot, con templates que coinciden con la tienda.",
 };

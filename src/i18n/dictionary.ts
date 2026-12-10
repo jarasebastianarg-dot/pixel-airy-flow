@@ -43,21 +43,21 @@ export const dictionary = {
       items: {
         "xtendo-global": {
           tag: "Brand & Design Strategy Lead",
-          headline: "Brand manual, sub-brand and HubSpot funnels for 1,500+ people",
+          headline: "Brand manual, sub-brand and HubSpot funnels for 1,700+ people",
           body: "After an outside studio designed the new logo, I built everything else: a 45-page manual, a new sub-brand, templates, landing pages, emails and a launch video made with Claude.",
           disciplines: ["Brand system", "HubSpot", "AI"],
         },
         "paw-royalty": {
           tag: "Designer & Shopify developer",
           headline: "A pet supplement brand, launched from zero",
-          body: "Brand identity, the Shopify store coded in Liquid, a Subscribe & Save page, a quiz and the Klaviyo emails for a US launch.",
-          disciplines: ["Branding", "Shopify", "Klaviyo"],
+          body: "Brand identity, the Shopify store coded in Liquid, a Subscribe & Save page, a quiz and the HubSpot emails for a US launch.",
+          disciplines: ["Branding", "Shopify", "HubSpot"],
         },
         folkways: {
           tag: "Designer & Shopify developer",
           headline: "A wine store with 2,000+ products, rebuilt on Shopify",
-          body: "I migrated the catalog, replaced apps with native Liquid sections and rebuilt the Klaviyo emails.",
-          disciplines: ["Shopify", "Liquid", "Klaviyo"],
+          body: "I migrated the catalog, replaced apps with native Liquid sections and rebuilt the emails in HubSpot.",
+          disciplines: ["Shopify", "Liquid", "HubSpot"],
         },
         "b-way": {
           tag: "Packaging designer → Brand Manager",
@@ -86,8 +86,8 @@ export const dictionary = {
         },
         {
           title: "Landing pages & email",
-          desc: "Webinar and campaign landing pages, forms and email flows in HubSpot and Klaviyo, designed and built by me.",
-          tools: ["HubSpot", "Klaviyo", "Meta Ads", "Make"],
+          desc: "Webinar and campaign landing pages, forms and email flows in HubSpot, designed and built by me. I also work in Klaviyo or the tool your team uses.",
+          tools: ["HubSpot", "Meta Ads", "Make"],
         },
         {
           title: "Shopify stores",
@@ -126,7 +126,7 @@ export const dictionary = {
       items: [
         {
           q: "Who is Sebastián Jara?",
-          a: "I'm a brand and design strategist from Buenos Aires, Argentina. I create brand identities, brand manuals and design systems, and I build the HubSpot landing pages, emails and Shopify stores that put them to work. Today I'm Brand & Design Strategy Lead at Xtendo Global, a B2B company with 1,500+ people in 9 countries.",
+          a: "I'm a brand and design strategist from Buenos Aires, Argentina. I create brand identities, brand manuals and design systems, and I build the HubSpot landing pages, emails and Shopify stores that put them to work. Today I'm Brand & Design Strategy Lead at Xtendo Global, a B2B company with 1,700+ people in 9 countries.",
         },
         {
           q: "Can I hire you for a freelance branding project?",
@@ -142,7 +142,7 @@ export const dictionary = {
         },
         {
           q: "How do you use AI in design?",
-          a: "I use Claude and Gemini to write, design and code faster, and I train teams to use them. At Xtendo I automated the way other teams ask marketing for design work. Requests come in on their own, the marketing team spends fewer hours sorting them, and other teams get their pieces sooner. Landing pages now take 1 day instead of 4 or 5.",
+          a: "I use Claude and Gemini to write, design and code faster, and I train teams to use them. At Xtendo, AI is part of how my team designs and builds, and a webinar landing page now takes 1 day instead of 4 or 5. I also set up the HubSpot automations behind those webinars: someone fills in the form, gets the invitation, and gets a follow-up email after the event.",
         },
         {
           q: "How do I start a project with you?",
@@ -156,7 +156,7 @@ export const dictionary = {
         company: "Xtendo Global, remote",
         period: "Aug 2026 - Present",
         highlights: [
-          "Took over the company-wide rebrand halfway through and worked with the CEO on the logo decisions and messaging. B2B BPO and CX company, 1,500+ people, 9 countries.",
+          "Took over the company-wide rebrand halfway through and worked with the CEO on the logo decisions and messaging. B2B BPO and CX company, 1,700+ people, 9 countries.",
           "Wrote and designed the 45-page brand manual and a library of 15+ templates.",
           "Design and build the webinar landing pages and emails in HubSpot. With AI, a landing page now takes 1 day instead of 4 or 5.",
           "Lead and train a team of 2 designers, including how to work with AI.",
@@ -262,21 +262,21 @@ export const dictionary = {
       items: {
         "xtendo-global": {
           tag: "Brand & Design Strategy Lead",
-          headline: "Manual de marca, sub-marca y embudos en HubSpot para más de 1.500 personas",
+          headline: "Manual de marca, sub-marca y embudos en HubSpot para más de 1.700 personas",
           body: "Un estudio externo diseñó el logo nuevo y yo armé todo lo demás: un manual de 45 páginas, una sub-marca, plantillas, landing pages, emails y un video de lanzamiento hecho con Claude.",
           disciplines: ["Sistema de marca", "HubSpot", "IA"],
         },
         "paw-royalty": {
           tag: "Diseñador y desarrollador Shopify",
           headline: "Una marca de suplementos para mascotas, lanzada desde cero",
-          body: "Identidad de marca, la tienda en Shopify programada en Liquid, una página de Subscribe & Save, un quiz y los emails en Klaviyo para su lanzamiento en Estados Unidos.",
-          disciplines: ["Branding", "Shopify", "Klaviyo"],
+          body: "Identidad de marca, la tienda en Shopify programada en Liquid, una página de Subscribe & Save, un quiz y los emails en HubSpot para su lanzamiento en Estados Unidos.",
+          disciplines: ["Branding", "Shopify", "HubSpot"],
         },
         folkways: {
           tag: "Diseñador y desarrollador Shopify",
           headline: "Una tienda de vinos con más de 2.000 productos, rearmada en Shopify",
-          body: "Migré el catálogo, reemplacé apps por secciones nativas en Liquid y rearmé los emails en Klaviyo.",
-          disciplines: ["Shopify", "Liquid", "Klaviyo"],
+          body: "Migré el catálogo, reemplacé apps por secciones nativas en Liquid y rearmé los emails en HubSpot.",
+          disciplines: ["Shopify", "Liquid", "HubSpot"],
         },
         "b-way": {
           tag: "Diseñador de packaging → Brand Manager",
@@ -305,8 +305,8 @@ export const dictionary = {
         },
         {
           title: "Landing pages y email",
-          desc: "Landing pages de webinars y campañas, formularios y flujos de email en HubSpot y Klaviyo, diseñados y armados por mí.",
-          tools: ["HubSpot", "Klaviyo", "Meta Ads", "Make"],
+          desc: "Landing pages de webinars y campañas, formularios y flujos de email en HubSpot, diseñados y armados por mí. También trabajo en Klaviyo o en la herramienta que use tu equipo.",
+          tools: ["HubSpot", "Meta Ads", "Make"],
         },
         {
           title: "Tiendas en Shopify",
@@ -322,7 +322,7 @@ export const dictionary = {
     },
     about: {
       heading: { pre: "Estudié diseño gráfico. ", em: "Hoy también lo construyo." },
-      bio: "Soy Sebastián, de Buenos Aires. Estudié diseño gráfico y diseño multimedial en UADE, y en el camino empecé a construir lo que diseñaba: tiendas en Shopify, landing pages en HubSpot, flujos de email. Hoy lidero marca y diseño en Xtendo Global, una empresa B2B con más de 1.500 personas en 9 países, con un equipo de dos diseñadores. También tomo proyectos freelance de marca y e-commerce.",
+      bio: "Soy Sebastián, de Buenos Aires. Estudié diseño gráfico y diseño multimedial en UADE, y en el camino empecé a construir lo que diseñaba: tiendas en Shopify, landing pages en HubSpot, flujos de email. Hoy lidero marca y diseño en Xtendo Global, una empresa B2B con más de 1.700 personas en 9 países, con un equipo de dos diseñadores. También tomo proyectos freelance de marca y e-commerce.",
       portraitAlt: "Retrato de Sebastián Jara",
     },
     contact: {
@@ -345,7 +345,7 @@ export const dictionary = {
       items: [
         {
           q: "¿Quién es Sebastián Jara?",
-          a: "Soy estratega de marca y diseño de Buenos Aires, Argentina. Creo identidades de marca, manuales y sistemas de diseño, y armo las landing pages, los emails en HubSpot y las tiendas en Shopify que los ponen en uso. Hoy soy Brand & Design Strategy Lead en Xtendo Global, una empresa B2B con más de 1.500 personas en 9 países.",
+          a: "Soy estratega de marca y diseño de Buenos Aires, Argentina. Creo identidades de marca, manuales y sistemas de diseño, y armo las landing pages, los emails en HubSpot y las tiendas en Shopify que los ponen en uso. Hoy soy Brand & Design Strategy Lead en Xtendo Global, una empresa B2B con más de 1.700 personas en 9 países.",
         },
         {
           q: "¿Puedo contratarte para un proyecto freelance de branding?",
@@ -361,7 +361,7 @@ export const dictionary = {
         },
         {
           q: "¿Cómo usás la IA en el diseño?",
-          a: "Uso Claude y Gemini para escribir, diseñar y programar más rápido, y capacito a los equipos para usarlos. En Xtendo automaticé los pedidos de diseño que las otras áreas le hacen a marketing. Los pedidos entran solos, marketing pierde menos horas ordenándolos y las demás áreas reciben sus piezas más rápido. Una landing page ahora lleva 1 día en vez de 4 o 5.",
+          a: "Uso Claude y Gemini para escribir, diseñar y programar más rápido, y capacito a los equipos para usarlos. En Xtendo la IA es parte de cómo mi equipo diseña y arma, y una landing de webinar ahora lleva 1 día en vez de 4 o 5. También armé las automatizaciones en HubSpot detrás de esos webinars: la persona completa el formulario, recibe la invitación y después del evento le llega un email de seguimiento.",
         },
         {
           q: "¿Cómo empiezo un proyecto con vos?",
@@ -375,7 +375,7 @@ export const dictionary = {
         company: "Xtendo Global, remoto",
         period: "Ago 2026 - Actualidad",
         highlights: [
-          "Tomé el rebranding de la empresa a mitad de camino y trabajé con el CEO en las decisiones del logo y el mensaje. Empresa B2B de BPO y CX, más de 1.500 personas, 9 países.",
+          "Tomé el rebranding de la empresa a mitad de camino y trabajé con el CEO en las decisiones del logo y el mensaje. Empresa B2B de BPO y CX, más de 1.700 personas, 9 países.",
           "Escribí y diseñé el manual de marca de 45 páginas y una biblioteca de más de 15 plantillas.",
           "Diseño y armo en HubSpot las landing pages y los emails de los webinars. Con IA, una landing ahora lleva 1 día en lugar de 4 o 5.",
           "Lidero y capacito a un equipo de 2 diseñadores, también en cómo trabajar con IA.",

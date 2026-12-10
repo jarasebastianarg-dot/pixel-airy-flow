@@ -6,7 +6,7 @@ const experience = [
     company: "Xtendo Global, remote",
     period: "Aug 2026 - Present",
     highlights: [
-      "Took over the company-wide rebrand halfway through and worked with the CEO on the logo decisions and messaging. B2B BPO and CX company, 1,500+ people, 9 countries.",
+      "Took over the company-wide rebrand halfway through and worked with the CEO on the logo decisions and messaging. B2B BPO and CX company, 1,700+ people, 9 countries.",
       "Wrote and designed the 45-page brand manual and a library of 15+ templates.",
       "Design and build the webinar landing pages and emails in HubSpot. With AI, a landing page now takes 1 day instead of 4 or 5.",
       "Lead and train a team of 2 designers, including how to work with AI.",
