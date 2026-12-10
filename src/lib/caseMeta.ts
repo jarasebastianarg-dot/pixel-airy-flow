@@ -10,7 +10,7 @@ type MetaCopy = { title: string; description: string; socialTitle: string; socia
 
 const caseMeta: Record<
   CaseStudy["slug"],
-  { client: string; year: string; about: string[]; en: MetaCopy; es: MetaCopy }
+  { client: string; year: string; about: string[]; image?: string; en: MetaCopy; es: MetaCopy }
 > = {
   "xtendo-global": {
     client: "Xtendo Global",
@@ -29,6 +29,26 @@ const caseMeta: Record<
         "Caso de estudio: Xtendo Global tenía un logo nuevo y un manual pobre. Lo amplié a un manual de marca de 45 páginas, lo convertí en más de 15 plantillas para toda la empresa y armé landings y emails de webinars en HubSpot.",
       socialTitle: "Xtendo Global: caso de estrategia de marca y diseño",
       socialDescription: "Cómo convertí un logo sin estética en un sistema de marca para más de 1.700 personas en 9 países.",
+    },
+  },
+  "xtendo-webinars": {
+    client: "Xtendo Global",
+    year: "2026",
+    image: "/og/xtendo-global.jpg",
+    about: ["Webinar funnels", "HubSpot landing pages and email", "Lead generation", "Social media campaigns", "Video editing", "Ebook design"],
+    en: {
+      title: "Xtendo Global: Webinar funnels in HubSpot | Sebastián Jara",
+      description:
+        "Case study: the webinar campaigns I built end to end for Xtendo Global, from the HubSpot landing page and emails to the social pieces, the edited recording and the shorts. The HubSpot portal brought in 61 leads between August and December 2026.",
+      socialTitle: "Xtendo Global: Webinar funnels case study",
+      socialDescription: "Two webinars and an ebook, each one a HubSpot campaign I built end to end, from the landing page to the shorts.",
+    },
+    es: {
+      title: "Xtendo Global: embudos de webinars en HubSpot | Sebastián Jara",
+      description:
+        "Caso de estudio: las campañas de webinars que armé de punta a punta para Xtendo Global, de la landing y los emails en HubSpot a las piezas para redes, la grabación editada y los shorts. El portal de HubSpot trajo 61 leads entre agosto y diciembre de 2026.",
+      socialTitle: "Xtendo Global: caso de embudos de webinars",
+      socialDescription: "Dos webinars y un ebook, cada uno una campaña en HubSpot que armé de punta a punta, de la landing a los shorts.",
     },
   },
   "paw-royalty": {
@@ -118,7 +138,7 @@ export function caseHead(slug: CaseStudy["slug"], lang: Lang) {
   const m = caseMeta[slug];
   const copy = m[lang];
   const path = `/projects/${slug}`;
-  const image = `/og/${slug}.jpg`;
+  const image = m.image ?? `/og/${slug}.jpg`;
   return {
     ...pageMeta({
       title: copy.title,

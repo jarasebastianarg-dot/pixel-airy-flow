@@ -232,7 +232,7 @@ export function BWayProject() {
             <Chapter n="02" title={tr("An online store for each market")}>
               <p>
                 {tr(
-                  "I set up and ran the brand's stores on Tiendanube and Shopify, one for Argentina, one for Brazil and one for the US: catalog, local copy and payments for each country. The Brazil and US stores were part of opening those markets.",
+                  "I set up and ran the brand's three stores: Argentina on Tiendanube, and Brazil and the US on Shopify, with the catalog, local copy and payments for each country. The Brazil and US stores were part of opening those markets.",
                 )}
               </p>
             </Chapter>

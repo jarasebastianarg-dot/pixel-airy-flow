@@ -11,5 +11,7 @@ export const sharedCaseEs: Record<string, string> = {
   "A pet supplement brand launched from zero in the US": "Una marca de suplementos para mascotas lanzada desde cero en Estados Unidos",
   "A wine store with 2,000+ products, rebuilt on Shopify": "Una tienda de vinos con más de 2.000 productos, rearmada en Shopify",
   "Two years at B-WAY, from packaging designer to brand manager": "Dos años en B-WAY, de diseñador de packaging a brand manager",
+  "Webinar campaigns in HubSpot, from the landing page to the shorts":
+    "Campañas de webinars en HubSpot, de la landing a los shorts",
   "Visual identity for a medical marketing agency in Europe": "Identidad visual para una agencia de marketing médico en Europa",
 };

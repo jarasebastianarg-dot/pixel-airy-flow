@@ -10,6 +10,7 @@ import { pawRoyaltyEs } from "./es/paw-royalty";
 import { elevateLocalEs } from "./es/elevate-local";
 import { bwayEs } from "./es/b-way";
 import { xtendoGlobalEs } from "./es/xtendo-global";
+import { xtendoWebinarsEs } from "./es/xtendo-webinars";
 import { sharedCaseEs } from "./es/shared";
 
 export const caseStudyEs: Record<string, string> = {
@@ -18,6 +19,7 @@ export const caseStudyEs: Record<string, string> = {
   ...elevateLocalEs,
   ...bwayEs,
   ...xtendoGlobalEs,
+  ...xtendoWebinarsEs,
   ...sharedCaseEs,
 };
 

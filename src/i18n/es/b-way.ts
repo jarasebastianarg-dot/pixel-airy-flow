@@ -45,8 +45,8 @@ export const bwayEs: Record<string, string> = {
 
   // 02 E-commerce
   "An online store for each market": "Una tienda online para cada mercado",
-  "I set up and ran the brand's stores on Tiendanube and Shopify, one for Argentina, one for Brazil and one for the US: catalog, local copy and payments for each country. The Brazil and US stores were part of opening those markets.":
-    "Armé y manejé las tiendas de la marca en Tiendanube y Shopify, una para Argentina, una para Brasil y una para Estados Unidos: catálogo, textos locales y medios de pago para cada país. Las tiendas de Brasil y Estados Unidos fueron parte de la apertura de esos mercados.",
+  "I set up and ran the brand's three stores: Argentina on Tiendanube, and Brazil and the US on Shopify, with the catalog, local copy and payments for each country. The Brazil and US stores were part of opening those markets.":
+    "Armé y manejé las tres tiendas de la marca: la de Argentina en Tiendanube y las de Brasil y Estados Unidos en Shopify, con el catálogo, los textos locales y los medios de pago de cada país. Las tiendas de Brasil y Estados Unidos fueron parte de la apertura de esos mercados.",
   Argentina: "Argentina",
   Brazil: "Brasil",
   "United States": "Estados Unidos",
