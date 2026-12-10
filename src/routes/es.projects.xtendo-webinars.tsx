@@ -1,8 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { caseHead } from "@/lib/caseMeta";
-import { XtendoWebinarsProject } from "@/pages/projects/xtendo-webinars";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/* The webinar case now lives inside the Xtendo Global case. Old links land there. */
 export const Route = createFileRoute("/es/projects/xtendo-webinars")({
-  component: XtendoWebinarsProject,
-  head: () => caseHead("xtendo-webinars", "es"),
+  beforeLoad: () => {
+    throw redirect({ to: "/es/projects/xtendo-global", hash: "webinars", statusCode: 301 });
+  },
 });

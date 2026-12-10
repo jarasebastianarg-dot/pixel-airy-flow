@@ -15,40 +15,20 @@ const caseMeta: Record<
   "xtendo-global": {
     client: "Xtendo Global",
     year: "2026",
-    about: ["Brand system", "Brand manual", "Sub-brand design", "HubSpot landing pages and email", "Templates", "Webinar funnels"],
+    about: ["Brand system", "Brand manual", "Sub-brand design", "Templates", "Webinar funnels", "HubSpot landing pages and email", "Lead generation"],
     en: {
       title: "Xtendo Global: Brand system, templates and HubSpot landings | Sebastián Jara",
       description:
-        "Case study: Xtendo Global had a new logo and a thin brand guide. I expanded it into a 45-page brand manual, turned it into 15+ templates for the whole company, and built HubSpot landing pages and emails for webinars.",
+        "Case study: Xtendo Global had a new logo and a thin brand guide. I expanded it into a 45-page brand manual, turned it into 15+ templates for the whole company, and built the webinar funnels in HubSpot whose landing pages brought in leads.",
       socialTitle: "Xtendo Global: Brand & Design Strategy case study",
       socialDescription: "How I turned a logo with no look into a brand system for 1,700+ people in 9 countries.",
     },
     es: {
       title: "Xtendo Global: manual de marca, plantillas y landings en HubSpot | Sebastián Jara",
       description:
-        "Caso de estudio: Xtendo Global tenía un logo nuevo y un manual pobre. Lo amplié a un manual de marca de 45 páginas, lo convertí en más de 15 plantillas para toda la empresa y armé landings y emails de webinars en HubSpot.",
+        "Caso de estudio: Xtendo Global tenía un logo nuevo y un manual pobre. Lo amplié a un manual de marca de 45 páginas, lo convertí en más de 15 plantillas para toda la empresa y armé en HubSpot los embudos de webinars, con landings que trajeron leads.",
       socialTitle: "Xtendo Global: caso de estrategia de marca y diseño",
       socialDescription: "Cómo convertí un logo sin estética en un sistema de marca para más de 1.700 personas en 9 países.",
-    },
-  },
-  "xtendo-webinars": {
-    client: "Xtendo Global",
-    year: "2026",
-    image: "/og/xtendo-global.jpg",
-    about: ["Webinar funnels", "HubSpot landing pages and email", "Lead generation", "Social media campaigns", "Video editing", "Ebook design"],
-    en: {
-      title: "Xtendo Global: Webinar funnels in HubSpot | Sebastián Jara",
-      description:
-        "Case study: the webinar campaigns I built end to end for Xtendo Global, from the HubSpot landing page and emails to the social pieces, the edited recording and the shorts. The HubSpot portal brought in 61 leads between August and December 2026.",
-      socialTitle: "Xtendo Global: Webinar funnels case study",
-      socialDescription: "Two webinars and an ebook, each one a HubSpot campaign I built end to end, from the landing page to the shorts.",
-    },
-    es: {
-      title: "Xtendo Global: embudos de webinars en HubSpot | Sebastián Jara",
-      description:
-        "Caso de estudio: las campañas de webinars que armé de punta a punta para Xtendo Global, de la landing y los emails en HubSpot a las piezas para redes, la grabación editada y los shorts. El portal de HubSpot trajo 61 leads entre agosto y diciembre de 2026.",
-      socialTitle: "Xtendo Global: caso de embudos de webinars",
-      socialDescription: "Dos webinars y un ebook, cada uno una campaña en HubSpot que armé de punta a punta, de la landing a los shorts.",
     },
   },
   "paw-royalty": {
@@ -108,6 +88,27 @@ const caseMeta: Record<
       socialTitle: "B-WAY: de diseñador de packaging a brand manager",
       socialDescription:
         "Packaging producido con la fábrica en China, tiendas Shopify para tres países, Meta Ads, email y stands en Barber Week.",
+    },
+  },
+  build: {
+    client: "build",
+    year: "2026",
+    about: ["Brand identity", "Visual identity", "Logo design", "Sales presentation"],
+    en: {
+      title: "build: New identity for a stand design and construction company | Sebastián Jara",
+      description:
+        "A new logo, visual identity and sales presentation for build, an Argentine company that designs and builds stands for fairs and events. The brief was to show the design side of the team.",
+      socialTitle: "build: New identity for a stand design and construction company",
+      socialDescription:
+        "A logo made of modular pieces like a stand, a four-color palette, Urbanist type and a redesigned sales deck.",
+    },
+    es: {
+      title: "build: identidad nueva para una empresa de diseño y construcción de stands | Sebastián Jara",
+      description:
+        "Logo nuevo, identidad visual y presentación comercial para build, una empresa argentina que diseña y construye stands para ferias y eventos. El brief era mostrar el lado de diseño del equipo.",
+      socialTitle: "build: identidad nueva para una empresa de diseño y construcción de stands",
+      socialDescription:
+        "Un logo hecho de piezas modulares como un stand, una paleta de cuatro colores, tipografía Urbanist y la presentación comercial rediseñada.",
     },
   },
   "elevate-local": {

@@ -8,18 +8,18 @@ import { useLanguage } from "./LanguageContext";
 import { folkwaysEs } from "./es/folkways";
 import { pawRoyaltyEs } from "./es/paw-royalty";
 import { elevateLocalEs } from "./es/elevate-local";
+import { buildEs } from "./es/build";
 import { bwayEs } from "./es/b-way";
 import { xtendoGlobalEs } from "./es/xtendo-global";
-import { xtendoWebinarsEs } from "./es/xtendo-webinars";
 import { sharedCaseEs } from "./es/shared";
 
 export const caseStudyEs: Record<string, string> = {
   ...folkwaysEs,
   ...pawRoyaltyEs,
   ...elevateLocalEs,
+  ...buildEs,
   ...bwayEs,
   ...xtendoGlobalEs,
-  ...xtendoWebinarsEs,
   ...sharedCaseEs,
 };
 

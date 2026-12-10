@@ -8,6 +8,10 @@ import { LazyVideo } from "@/components/case/LazyVideo";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const A = "/work/xtendo";
+const C = "/work/xtendo-campaigns";
+
+/** Bare file names live in /work/xtendo; full paths are used as they are. */
+const img = (src: string) => (src.startsWith("/") ? src : `${A}/${src}`);
 
 /* ------------------------------------------------------------------ */
 /* Content                                                             */
@@ -20,10 +24,9 @@ const manualPages = [
   { src: "manual-p34.webp", cap: "Cards for the website" },
 ];
 
-type Shot = { src: string; cap: string; fit?: "cover" | "contain" };
+type Shot = { src: string; cap: string; label?: string; fit?: "cover" | "contain" };
 
 const marketingPieces: Shot[] = [
-  { src: "post-frontline.webp", cap: "Webinar piece co-branded with Frontline", fit: "contain" },
   { src: "xtendo-infographic.webp", cap: "Infographic on collections, for LinkedIn", fit: "contain" },
   { src: "xtendo-blog-post.webp", cap: "Blog article layout", fit: "contain" },
 ];
@@ -46,6 +49,41 @@ const talentPages = [
   { src: "talent-p1.webp", cap: "Manual cover" },
   { src: "talent-p2.webp", cap: "Logo system" },
   { src: "talent-p3.webp", cap: "Allowed and forbidden backgrounds" },
+];
+
+/* Webinar chapter */
+const funnelSteps = [
+  { title: "Promotion", line: "LinkedIn posts that send people to the landing page." },
+  { title: "Landing page", line: "Built in HubSpot. The sign-up form turns a visit into a lead." },
+  { title: "Invitation email", line: "Sent from HubSpot to everyone who signed up." },
+  { title: "Webinar", line: "Live on Zoom, 40 minutes plus questions." },
+  { title: "Post-webinar content", line: "The edited recording, shorts, an article and posts that promote them." },
+];
+
+const picosStats = [
+  { n: "191", label: "Landing page visits" },
+  { n: "46", label: "Sign-ups" },
+  { n: "24.1%", label: "Conversion rate" },
+  { n: "24", label: "Leads" },
+];
+
+const promoPieces: Shot[] = [
+  { src: `${C}/picos-promo-season.webp`, label: "LinkedIn post", cap: "Announces the topic and the date, and the six sales campaigns it covers." },
+  { src: `${C}/picos-promo-why.webp`, label: "LinkedIn post", cap: "The four things people take away from the webinar." },
+  { src: `${C}/picos-promo-key.webp`, label: "Key visual", cap: "The main image of the campaign, with the call to sign up." },
+];
+
+const articlePieces: Shot[] = [
+  { src: `${C}/picos-infographic.webp`, label: "Infographic", cap: "Demand multiplies in minutes." },
+  { src: `${C}/picos-chart-peak.webp`, label: "Chart", cap: "Who covers each part of a peak." },
+  { src: `${C}/picos-chart-ai.webp`, label: "Chart", cap: "What AI agents handle and what people handle." },
+];
+
+const changedStats = [
+  { n: "24", label: "Leads from the demand peaks landing, the most of any landing" },
+  { n: "24.1%", label: "Conversion on that landing" },
+  { n: "48%", label: "Open rate on its invitation email" },
+  { n: "61", label: "Leads across the whole HubSpot portal" },
 ];
 
 const LANDINGS = [
@@ -129,13 +167,17 @@ function ShotTile({
         className={`block w-full overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1 ${contain ? "bg-secondary/60 p-[6%]" : "bg-card"}`}
       >
         <img
-          src={`${A}/${shot.src}`}
+          src={img(shot.src)}
           alt={tr(shot.cap)}
           loading="lazy"
           className={`${ratio} w-full ${contain ? "object-contain" : "object-cover"}`}
         />
       </button>
-      <figcaption className="mt-3 text-sm leading-snug text-muted-foreground">{tr(shot.cap)}</figcaption>
+      {shot.label ? (
+        <PieceCaption label={shot.label}>{tr(shot.cap)}</PieceCaption>
+      ) : (
+        <figcaption className="mt-3 text-sm leading-snug text-muted-foreground">{tr(shot.cap)}</figcaption>
+      )}
     </figure>
   );
 }
@@ -205,7 +247,7 @@ function Viewer({
             <AnimatePresence mode="wait" initial={false}>
               <motion.img
                 key={pages[i]}
-                src={`${A}/${pages[i]}`}
+                src={img(pages[i])}
                 alt={`${title}${n > 1 ? `, ${i + 1}` : ""}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -306,6 +348,42 @@ function MailChrome({ subject }: { subject: string }) {
   );
 }
 
+/* Big numbers in a row */
+function StatRow({ stats }: { stats: { n: string; label: string }[] }) {
+  const { tr } = useTr();
+  return (
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+      {stats.map((s) => (
+        <div key={s.label} className="flex flex-col border-t-2 border-accent-1 pt-4">
+          <dt className="text-sm leading-snug text-muted-foreground">{tr(s.label)}</dt>
+          <dd className="order-first text-4xl font-bold tracking-tight tabular-nums md:text-6xl">{tr(s.n)}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/* Step number and name above a group of pieces */
+function StepLabel({ n, children }: { n: string; children: React.ReactNode }) {
+  return (
+    <p className="flex items-baseline gap-3">
+      <span className="font-mono text-xs font-semibold tabular-nums text-accent-1">{n}</span>
+      <span className="text-lg font-bold leading-tight md:text-xl">{children}</span>
+    </p>
+  );
+}
+
+/* Short label plus one line on what the piece is and what it did */
+function PieceCaption({ label, children }: { label: string; children: React.ReactNode }) {
+  const { tr } = useTr();
+  return (
+    <figcaption className="mt-3 text-sm leading-snug text-muted-foreground">
+      <span className="block font-mono text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-accent-1">{tr(label)}</span>
+      <span className="mt-1 block">{children}</span>
+    </figcaption>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
@@ -354,7 +432,7 @@ export function XtendoProject() {
             </h1>
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
               {tr(
-                "I joined Xtendo halfway through its rebrand. I expanded the brand manual to 45 pages with the CEO and turned it into more than 15 templates that sales, marketing, HR and internal communications now share.",
+                "I joined Xtendo halfway through its rebrand. I expanded the brand manual to 45 pages with the CEO and turned it into more than 15 templates that the whole company shares. I also built the webinar campaigns in HubSpot that bring in leads for sales.",
               )}
             </p>
             <dl className="mt-10 grid max-w-4xl gap-6 border-t border-border pt-6 sm:grid-cols-[1fr_auto_1.6fr] sm:gap-10">
@@ -369,7 +447,7 @@ export function XtendoProject() {
               <div>
                 <dt className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">{tr("Scope")}</dt>
                 <dd className="mt-2 text-sm font-semibold leading-snug">
-                  {tr("Brand manual, templates, Talent Solutions sub-brand, HubSpot landing pages and emails, motion")}
+                  {tr("Brand manual, templates, Talent Solutions sub-brand, motion, webinar funnels in HubSpot: landing pages, emails and LinkedIn campaigns")}
                 </dd>
               </div>
             </dl>
@@ -377,7 +455,7 @@ export function XtendoProject() {
           <div className="mx-auto max-w-6xl px-6 pb-20 md:px-10 md:pb-28">
             <figure className="overflow-hidden rounded-3xl border border-border shadow-[var(--shadow-card-hover)]">
               <img
-                src={`${A}/xtendo-cover.webp`}
+                src={`${A}/xtendo-cover-2026.webp`}
                 alt={tr("The Xtendo Global logo next to pages of the brand manual")}
                 width={1600}
                 height={1000}
@@ -448,7 +526,7 @@ export function XtendoProject() {
             <div className="mt-14 space-y-14">
               <div>
                 <GroupLabel>{tr("Marketing and events")}</GroupLabel>
-                <Reveal className="mt-5 grid gap-6 sm:grid-cols-3">
+                <Reveal className="mt-5 grid gap-6 sm:grid-cols-2">
                   {marketingPieces.map((s, k) => (
                     <motion.div key={s.src} variants={fadeUp}>
                       <ShotTile shot={s} ratio="aspect-square" onOpen={() => openGroup(marketingPieces, "Marketing and events", k)} />
@@ -469,7 +547,7 @@ export function XtendoProject() {
                       aria-label={`${tr("Open")}: ${tr(s.cap)}`}
                       className="block overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
                     >
-                      <img src={`${A}/${s.src}`} alt={tr(s.cap)} loading="lazy" width={900} height={900} className="aspect-square w-full object-cover" />
+                      <img src={img(s.src)} alt={tr(s.cap)} loading="lazy" width={900} height={900} className="aspect-square w-full object-cover" />
                     </motion.button>
                   ))}
                 </Reveal>
@@ -524,48 +602,180 @@ export function XtendoProject() {
           </div>
         </section>
 
-        {/* ------------------------------------------------ 04 HUBSPOT */}
+        {/* ------------------------------------------------ 04 MOTION */}
         <section className="border-t border-border/60">
           <div className={section}>
-            <Header title="Landing pages and emails in HubSpot">
+            <Header title="A launch video, made with Claude">
+              <p>{tr("The same system carries into video. For the launch of Xtendo 3.0 I wrote the script and animated it with Claude.")}</p>
+            </Header>
+            <Reveal className="mt-12">
+              <motion.figure variants={fadeUp} className="min-w-0 max-w-md">
+                <LazyVideo
+                  src={`${A}/xtendo-motion.mp4`}
+                  poster={`${A}/xtendo-motion-poster.webp`}
+                  label={tr("Xtendo 3.0 launch video, 23 seconds.")}
+                  className="aspect-[4/5] w-full rounded-2xl border border-border bg-foreground object-cover shadow-[var(--shadow-card-hover)]"
+                />
+                <figcaption className="mt-3 text-sm leading-snug text-muted-foreground">{tr("Xtendo 3.0 launch video, 23 seconds.")}</figcaption>
+              </motion.figure>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------ 05 WEBINARS */}
+        <section id="webinars" className="scroll-mt-20 border-t border-border/60 bg-secondary/30">
+          <div className={section}>
+            <Header title="Webinar campaigns that bring in leads">
               <p>
                 {tr(
-                  "I built the landing pages and email campaigns in HubSpot, in Spanish and Portuguese. Most of the landings were for webinars, and those brought in good leads. I also used HubSpot email for internal communications.",
-                )}
-              </p>
-              <p>
-                {tr(
-                  "The automation is simple: someone fills in the form on the landing, gets an invitation email, and gets another email after the webinar. Since I added AI to my workflow, a landing page takes me 1 day instead of 4 or 5.",
+                  "Xtendo sells to other companies, and a good part of its leads come from webinars. Marketing gave me the topic and the script or the deck. I adapted it to Xtendo's look and built the whole funnel in HubSpot and on LinkedIn, from the first post to the pieces that came after the event.",
                 )}
               </p>
             </Header>
 
-            <Reveal className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <motion.figure variants={fadeUp} className="min-w-0 lg:col-span-7">
-                <ScrollShot
-                  src={`${A}/landing-full-nf.webp`}
-                  alt={tr("Webinar landing page built in HubSpot")}
-                  className="h-[30rem] md:h-[36rem]"
-                  chrome={<BrowserChrome url="recursos.xtendo.global/webinar-picos-de-demanda" />}
-                />
-                <figcaption className="mt-3 text-sm leading-snug text-muted-foreground">
-                  {tr("Landing page for the peaks in demand webinar, with the sign-up form.")}
-                </figcaption>
-              </motion.figure>
-              <motion.figure variants={fadeUp} className="min-w-0 lg:col-span-5">
-                <ScrollShot
-                  src={`${A}/email-full-nf.webp`}
-                  alt={tr("Invitation email built in HubSpot")}
-                  className="h-[30rem] md:h-[36rem]"
-                  chrome={<MailChrome subject="Cómo manejar picos de demanda" />}
-                />
-                <figcaption className="mt-3 text-sm leading-snug text-muted-foreground">
-                  {tr("The invitation email for the same webinar. It had a 48% open rate and a 9.6% click rate, bots excluded.")}
-                </figcaption>
-              </motion.figure>
+            {/* Audience */}
+            <Reveal className="mt-10">
+              <motion.div variants={fadeUp} className="inline-flex max-w-3xl flex-col gap-1 rounded-2xl border border-border bg-card px-5 py-4 shadow-[var(--shadow-card)] sm:flex-row sm:items-baseline sm:gap-4">
+                <span className="shrink-0 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-accent-1">{tr("Audience")}</span>
+                <span className="text-sm leading-snug md:text-base">
+                  {tr("Decision makers at the companies Xtendo sells to: CEOs, directors and managers.")}
+                </span>
+              </motion.div>
             </Reveal>
 
-            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+            {/* Funnel */}
+            <div className="mt-14">
+              <GroupLabel>{tr("The funnel, step by step")}</GroupLabel>
+              <Reveal className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                {funnelSteps.map((s, k) => (
+                  <motion.div
+                    key={s.title}
+                    variants={fadeUp}
+                    className="relative flex flex-col rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)]"
+                  >
+                    <span className="font-mono text-xs font-semibold tabular-nums text-accent-1">{String(k + 1).padStart(2, "0")}</span>
+                    <p className="mt-3 text-base font-bold leading-tight">{tr(s.title)}</p>
+                    <p className="mt-2 text-sm leading-snug text-muted-foreground">{tr(s.line)}</p>
+                    {k < funnelSteps.length - 1 ? (
+                      <ArrowRight aria-hidden className="absolute -right-[0.7rem] top-1/2 z-10 hidden h-4 w-4 -translate-y-1/2 text-accent-1 lg:block" />
+                    ) : null}
+                  </motion.div>
+                ))}
+              </Reveal>
+            </div>
+
+            {/* Example: demand peaks */}
+            <div className="mt-20 border-t border-border pt-12">
+              <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">{tr("One campaign from start to finish")}</p>
+              <h3 className="mt-3 text-2xl font-bold leading-tight tracking-tight md:text-4xl">{tr("Webinar: how to handle demand peaks")}</h3>
+              <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-muted-foreground">
+                {tr("A live webinar on Zoom about keeping operations running through Hot Sale, Black Friday and the holiday season. Its landing page brought in the most leads of any landing between August and December 2026.")}
+              </p>
+
+              <Reveal className="mt-10">
+                <motion.div variants={fadeUp}>
+                  <StatRow stats={picosStats} />
+                  <p className="mt-4 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+                    {tr("Landing page results. HubSpot data, Aug 1 to Dec 10, 2026")}
+                  </p>
+                </motion.div>
+              </Reveal>
+
+              {/* 01 Promotion */}
+              <div className="mt-16">
+                <StepLabel n="01">{tr("Promotion on LinkedIn")}</StepLabel>
+                <Reveal className="mt-5 grid gap-6 sm:grid-cols-3">
+                  {promoPieces.map((s, k) => (
+                    <motion.div key={s.src} variants={fadeUp}>
+                      <ShotTile shot={s} ratio="aspect-square" onOpen={() => openGroup(promoPieces, "Promotion on LinkedIn", k)} />
+                    </motion.div>
+                  ))}
+                </Reveal>
+              </div>
+
+              {/* 02 + 03 Landing and email */}
+              <div className="mt-16">
+                <StepLabel n="02 · 03">{tr("Landing page and invitation email")}</StepLabel>
+                <Reveal className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
+                  <motion.figure variants={fadeUp} className="min-w-0 lg:col-span-7">
+                    <ScrollShot
+                      src={`${C}/picos-landing-nf.webp`}
+                      alt={tr("Webinar landing page built in HubSpot")}
+                      className="h-[30rem] md:h-[36rem]"
+                      chrome={<BrowserChrome url="recursos.xtendo.global/webinar-picos-de-demanda" />}
+                    />
+                    <PieceCaption label="Landing page">
+                      {tr("Captures leads for the live webinar. Built in HubSpot. 191 visits, 46 sign-ups (24.1%), 24 leads.")}
+                    </PieceCaption>
+                  </motion.figure>
+                  <motion.figure variants={fadeUp} className="min-w-0 lg:col-span-5">
+                    <ScrollShot
+                      src={`${A}/email-full-nf.webp`}
+                      alt={tr("Invitation email built in HubSpot")}
+                      className="h-[30rem] md:h-[36rem]"
+                      chrome={<MailChrome subject="Cómo manejar picos de demanda" />}
+                    />
+                    <PieceCaption label="Invitation email">
+                      {tr("Built in HubSpot. 48% open rate and 9.6% click rate, bots excluded.")}
+                    </PieceCaption>
+                  </motion.figure>
+                </Reveal>
+              </div>
+
+              {/* 05 After the webinar */}
+              <div className="mt-16">
+                <StepLabel n="05">{tr("After the webinar")}</StepLabel>
+                <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {tr("I edited the recording, cut shorts from it for LinkedIn and YouTube and made the posts that promote them. The session also became an article for AEERC, \"Cuando llega el pico\", and I designed its cover and graphics.")}
+                </p>
+                <Reveal className="mt-6">
+                  <motion.figure variants={fadeUp} className="min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => open([`${C}/picos-article-cover.webp`], tr("Article cover"))}
+                      aria-label={`${tr("Open")}: ${tr("Article cover")}`}
+                      className="block w-full overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+                    >
+                      <img
+                        src={`${C}/picos-article-cover.webp`}
+                        alt={tr("Article cover")}
+                        loading="lazy"
+                        width={1600}
+                        height={900}
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                    </button>
+                    <PieceCaption label="Article cover">{tr("Cover of the post-webinar article, published with AEERC.")}</PieceCaption>
+                  </motion.figure>
+                </Reveal>
+                <Reveal className="mt-6 grid gap-6 sm:grid-cols-3">
+                  {articlePieces.map((s, k) => (
+                    <motion.div key={s.src} variants={fadeUp}>
+                      <ShotTile shot={s} ratio="aspect-[4/5]" onOpen={() => openGroup(articlePieces, "Article graphics", k)} />
+                    </motion.div>
+                  ))}
+                </Reveal>
+              </div>
+            </div>
+
+            {/* Across the portal */}
+            <Reveal className="mt-20 grid gap-6 md:grid-cols-2">
+              <motion.div variants={fadeUp} className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-8">
+                <p className="text-5xl font-bold tracking-tight tabular-nums text-accent-1 md:text-6xl">61</p>
+                <p className="mt-3 text-base font-semibold">{tr("Leads across Xtendo's whole HubSpot portal")}</p>
+                <p className="mt-1 text-sm leading-snug text-muted-foreground">
+                  {tr("949 visits and 230 form submissions on all landing pages, Aug 1 to Dec 10, 2026.")}
+                </p>
+              </motion.div>
+              <motion.div variants={fadeUp} className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-8">
+                <p className="text-5xl font-bold tracking-tight tabular-nums text-accent-1 md:text-6xl">{tr("1 day")}</p>
+                <p className="mt-3 text-base font-semibold">{tr("To build a landing page, down from 4 or 5")}</p>
+                <p className="mt-1 text-sm leading-snug text-muted-foreground">{tr("Since I added AI to my workflow.")}</p>
+              </motion.div>
+            </Reveal>
+
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">{tr("Live landing pages")}</span>
               {LANDINGS.map((l) => (
                 <a
                   key={l.url}
@@ -583,38 +793,6 @@ export function XtendoProject() {
           </div>
         </section>
 
-        {/* ------------------------------------------------ 05 MOTION */}
-        <section className="border-t border-border/60 bg-secondary/30">
-          <div className={section}>
-            <Header title="A launch video, made with Claude">
-              <p>{tr("The same system carries into video. For the launch of Xtendo 3.0 I wrote the script and animated it with Claude.")}</p>
-            </Header>
-            <Reveal className="mt-12 grid items-end gap-8 md:grid-cols-12 md:gap-10">
-              <motion.figure variants={fadeUp} className="min-w-0 md:col-span-6 lg:col-span-5">
-                <LazyVideo
-                  src={`${A}/xtendo-motion.mp4`}
-                  poster={`${A}/xtendo-motion-poster.webp`}
-                  label={tr("Xtendo 3.0 launch video, 23 seconds.")}
-                  className="aspect-[4/5] w-full rounded-2xl border border-border bg-foreground object-cover shadow-[var(--shadow-card-hover)]"
-                />
-                <figcaption className="mt-3 text-sm leading-snug text-muted-foreground">{tr("Xtendo 3.0 launch video, 23 seconds.")}</figcaption>
-              </motion.figure>
-              <motion.div variants={fadeUp} className="md:col-span-6 lg:col-span-7">
-                <p className="max-w-[48ch] text-base leading-relaxed text-muted-foreground md:text-lg">
-                  {tr("The webinar campaigns, with their landing pages, emails, social pieces and results, have a case of their own.")}
-                </p>
-                <LocalLink
-                  to="/projects/xtendo-webinars"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-foreground underline decoration-accent-1/50 underline-offset-4 hover:text-accent-1 hover:decoration-accent-1"
-                >
-                  {tr("See the webinar funnels case")}
-                  <ArrowRight className="h-4 w-4" />
-                </LocalLink>
-              </motion.div>
-            </Reveal>
-          </div>
-        </section>
-
         {/* ------------------------------------------------ WHAT CHANGED */}
         <section className="relative overflow-hidden border-t border-border/60 bg-foreground text-background">
           <div className="relative mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
@@ -629,20 +807,20 @@ export function XtendoProject() {
                   )}
                 </motion.p>
                 <motion.p variants={fadeUp} className="mt-4 text-base leading-relaxed text-background/70 md:text-lg">
-                  {tr("The webinar landings bring in leads for the sales team, and the emails that promote them get opened.")}
+                  {tr(
+                    "The webinar landing pages bring leads to the sales team. The demand peaks landing brought in 24, more than any other landing between August and December. Across the whole HubSpot portal there were 61 leads in that period.",
+                  )}
                 </motion.p>
               </Reveal>
               <Reveal className="grid grid-cols-2 gap-6 lg:col-span-5">
-                <motion.div variants={fadeUp} className="border-t border-background/15 pt-5">
-                  <p className="text-4xl font-bold tracking-tight text-accent-1 md:text-5xl">48%</p>
-                  <p className="mt-2 text-sm text-background/65">{tr("Open rate on a webinar invitation email")}</p>
-                </motion.div>
-                <motion.div variants={fadeUp} className="border-t border-background/15 pt-5">
-                  <p className="text-4xl font-bold tracking-tight text-accent-1 md:text-5xl">9.6%</p>
-                  <p className="mt-2 text-sm text-background/65">{tr("Click rate on the same email")}</p>
-                </motion.div>
+                {changedStats.map((st) => (
+                  <motion.div key={st.label} variants={fadeUp} className="border-t border-background/15 pt-5">
+                    <p className="text-4xl font-bold tracking-tight tabular-nums text-accent-1 md:text-5xl">{tr(st.n)}</p>
+                    <p className="mt-2 text-sm text-background/65">{tr(st.label)}</p>
+                  </motion.div>
+                ))}
                 <motion.p variants={fadeUp} className="col-span-2 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-background/45">
-                  {tr("HubSpot data, bots excluded")}
+                  {tr("HubSpot data, Aug 1 to Dec 10, 2026. Email rates exclude bots")}
                 </motion.p>
               </Reveal>
             </div>
