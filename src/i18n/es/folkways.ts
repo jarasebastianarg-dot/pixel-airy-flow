@@ -9,11 +9,11 @@ export const folkwaysEs: Record<string, string> = {
 
   // Hero
   "Shopify · E-commerce": "Shopify · E-commerce",
-  "Folkways: moving a wine store with": "Folkways: mudar una tienda de vinos con",
+  "Folkways: rebuilding a wine store with": "Folkways: rearmar una tienda de vinos con",
   "2,000+ products": "más de 2.000 productos",
-  "to": "a",
-  "I designed and coded the new Folkways store on Shopify 2.0. I moved the full catalog, built the cart, upsell and pop-ups as native Liquid sections instead of apps, and rebuilt the Klaviyo email flows. I wrote the code with AI-assisted development.":
-    "Diseñé y programé la nueva tienda de Folkways en Shopify 2.0. Migré todo el catálogo, armé el carrito, el upsell y los pop-ups como secciones nativas en Liquid en lugar de usar apps, y rearmé los flows de email en Klaviyo. Escribí el código con desarrollo asistido por IA.",
+  "on": "en",
+  "I designed and coded the new Folkways store on Shopify. I moved the full catalog, built the cart, upsell and pop-ups as native Liquid sections instead of apps, and rebuilt the Klaviyo email flows. I wrote the code with AI-assisted development.":
+    "Diseñé y programé la nueva tienda de Folkways en Shopify. Migré todo el catálogo, armé el carrito, el upsell y los pop-ups como secciones nativas en Liquid en lugar de usar apps, y rearmé los flows de email en Klaviyo. Escribí el código con desarrollo asistido por IA.",
 
   // TL;DR bar
   "Role": "Rol",
@@ -25,7 +25,7 @@ export const folkwaysEs: Record<string, string> = {
   "HTML / CSS": "HTML / CSS",
   "Klaviyo": "Klaviyo",
   "Email Automations": "Automatizaciones de email",
-  "Shopify 2.0 Migration": "Migración a Shopify 2.0",
+  "Shopify Store Rebuild": "Rediseño de tienda Shopify",
   "Email Marketing": "Email Marketing",
   "Store UX": "UX de la tienda",
 
@@ -94,7 +94,7 @@ export const folkwaysEs: Record<string, string> = {
 
   // Results
   "Results": "Resultados",
-  "Products migrated to Shopify 2.0": "Productos migrados a Shopify 2.0",
+  "Products moved to the new store": "Productos pasados a la tienda nueva",
   "Storefront rebuilt with native Liquid sections": "Tienda rearmada con secciones nativas de Liquid",
   "Third-party apps left for cart, upsell and pop-ups": "Apps de terceros que quedan para carrito, upsell y pop-ups",
   "Cashback recovery and wine club flows rebuilt": "Flows de recupero con cashback y del club de vinos rearmados",

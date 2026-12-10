@@ -55,7 +55,7 @@ export const dictionary = {
         },
         folkways: {
           tag: "Designer & Shopify developer",
-          headline: "A wine store with 2,000+ products, moved to Shopify 2.0",
+          headline: "A wine store with 2,000+ products, rebuilt on Shopify",
           body: "I migrated the catalog, replaced apps with native Liquid sections and rebuilt the Klaviyo emails.",
           disciplines: ["Shopify", "Liquid", "Klaviyo"],
         },
@@ -142,7 +142,7 @@ export const dictionary = {
         },
         {
           q: "How do you use AI in design?",
-          a: "I use Claude and Gemini to write, design and code faster, and I train teams to use them. At Xtendo I built a Gemini Gem that lets anyone in the company create on-brand pieces, and landing pages now take 1 day instead of 4 or 5.",
+          a: "I use Claude and Gemini to write, design and code faster, and I train teams to use them. At Xtendo I automated the way other teams ask marketing for design work. Requests come in on their own, the marketing team spends fewer hours sorting them, and other teams get their pieces sooner. Landing pages now take 1 day instead of 4 or 5.",
         },
         {
           q: "How do I start a project with you?",
@@ -274,7 +274,7 @@ export const dictionary = {
         },
         folkways: {
           tag: "Diseñador y desarrollador Shopify",
-          headline: "Una tienda de vinos con más de 2.000 productos, migrada a Shopify 2.0",
+          headline: "Una tienda de vinos con más de 2.000 productos, rearmada en Shopify",
           body: "Migré el catálogo, reemplacé apps por secciones nativas en Liquid y rearmé los emails en Klaviyo.",
           disciplines: ["Shopify", "Liquid", "Klaviyo"],
         },
@@ -361,7 +361,7 @@ export const dictionary = {
         },
         {
           q: "¿Cómo usás la IA en el diseño?",
-          a: "Uso Claude y Gemini para escribir, diseñar y programar más rápido, y capacito a los equipos para usarlos. En Xtendo armé una gema de Gemini para que cualquiera en la empresa haga piezas de marca, y una landing page ahora lleva 1 día en vez de 4 o 5.",
+          a: "Uso Claude y Gemini para escribir, diseñar y programar más rápido, y capacito a los equipos para usarlos. En Xtendo automaticé los pedidos de diseño que las otras áreas le hacen a marketing. Los pedidos entran solos, marketing pierde menos horas ordenándolos y las demás áreas reciben sus piezas más rápido. Una landing page ahora lleva 1 día en vez de 4 o 5.",
         },
         {
           q: "¿Cómo empiezo un proyecto con vos?",

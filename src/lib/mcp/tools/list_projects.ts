@@ -16,11 +16,11 @@ const projects = [
     slug: "folkways",
     client: "Folkways",
     role: "Lead Designer & AI-Assisted Developer",
-    headline: "A wine store with 2,000+ products, moved to Shopify 2.0",
+    headline: "A wine store with 2,000+ products, rebuilt on Shopify",
     summary:
       "I migrated the catalog, replaced apps with native Liquid sections and rebuilt the Klaviyo emails.",
     stack: ["Shopify", "Shopify Liquid", "HTML/CSS", "Klaviyo", "Email Automations"],
-    impact: ["2,000+ SKUs migrated to Shopify 2.0", "Native Liquid storefront", "Klaviyo retention flows rebuilt"],
+    impact: ["2,000+ SKUs moved to a rebuilt Shopify store", "Native Liquid storefront", "Klaviyo retention flows rebuilt"],
     url: "/projects/folkways",
   },
   {

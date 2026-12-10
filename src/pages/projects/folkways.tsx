@@ -87,7 +87,7 @@ const stack = [
   "Email Automations",
 ];
 
-const focus = ["Shopify 2.0 Migration", "Email Marketing", "Store UX"];
+const focus = ["Shopify Store Rebuild", "Email Marketing", "Store UX"];
 
 const executionCards = [
   {
@@ -118,7 +118,7 @@ const executionCards = [
 
 // Scope facts only. Performance and revenue results were tracked by the client.
 const metrics = [
-  { icon: Boxes, value: "2,000+", label: "Products migrated to Shopify 2.0" },
+  { icon: Boxes, value: "2,000+", label: "Products moved to the new store" },
   { icon: Gauge, value: "2.0", label: "Storefront rebuilt with native Liquid sections" },
   { icon: MousePointer2, value: "0", label: "Third-party apps left for cart, upsell and pop-ups" },
   { icon: Mail, value: "Klaviyo", label: "Cashback recovery and wine club flows rebuilt" },
@@ -489,11 +489,11 @@ export function FolkwaysProject() {
               variants={fadeUp}
               className="mt-6 max-w-5xl text-4xl font-bold leading-[1.02] tracking-tight md:text-6xl lg:text-[4.5rem]"
             >
-              {tr("Folkways: moving a wine store with")}{" "}
+              {tr("Folkways: rebuilding a wine store with")}{" "}
               <span className="text-gradient-accent">{tr("2,000+ products")}</span>{" "}
-              {tr("to")}{" "}
+              {tr("on")}{" "}
               <span className="font-serif italic font-normal text-accent-1">
-                Shopify 2.0
+                Shopify
               </span>
               .
             </motion.h1>
@@ -502,7 +502,7 @@ export function FolkwaysProject() {
               className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
             >
               {tr(
-                "I designed and coded the new Folkways store on Shopify 2.0. I moved the full catalog, built the cart, upsell and pop-ups as native Liquid sections instead of apps, and rebuilt the Klaviyo email flows. I wrote the code with AI-assisted development.",
+                "I designed and coded the new Folkways store on Shopify. I moved the full catalog, built the cart, upsell and pop-ups as native Liquid sections instead of apps, and rebuilt the Klaviyo email flows. I wrote the code with AI-assisted development.",
               )}
             </motion.p>
           </Reveal>

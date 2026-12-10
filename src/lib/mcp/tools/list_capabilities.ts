@@ -6,7 +6,7 @@ const capabilities = [
     title: "Shopify & Custom E-commerce",
     description:
       "Scalable storefronts using custom Liquid, HTML and CSS. Performance-driven, no bloated themes.",
-    tags: ["Shopify 2.0", "Liquid", "Headless"],
+    tags: ["Shopify", "Liquid", "Headless"],
   },
   {
     area: "Retention",
