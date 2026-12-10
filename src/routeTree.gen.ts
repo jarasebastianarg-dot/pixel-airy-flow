@@ -17,6 +17,7 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as EsIndexRouteImport } from './routes/es.index'
 import { Route as EsLandingRouteImport } from './routes/es.$landing'
 import { Route as ProjectsBWayRouteImport } from './routes/projects.b-way'
+import { Route as ProjectsBuildRouteImport } from './routes/projects.build'
 import { Route as ProjectsElevateLocalRouteImport } from './routes/projects.elevate-local'
 import { Route as ProjectsFolkwaysRouteImport } from './routes/projects.folkways'
 import { Route as ProjectsPawRoyaltyRouteImport } from './routes/projects.paw-royalty'
@@ -25,6 +26,7 @@ import { Route as ProjectsXtendoWebinarsRouteImport } from './routes/projects.xt
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as EsProjectsBWayRouteImport } from './routes/es.projects.b-way'
+import { Route as EsProjectsBuildRouteImport } from './routes/es.projects.build'
 import { Route as EsProjectsElevateLocalRouteImport } from './routes/es.projects.elevate-local'
 import { Route as EsProjectsFolkwaysRouteImport } from './routes/es.projects.folkways'
 import { Route as EsProjectsPawRoyaltyRouteImport } from './routes/es.projects.paw-royalty'
@@ -74,6 +76,11 @@ const ProjectsBWayRoute = ProjectsBWayRouteImport.update({
   path: '/projects/b-way',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsBuildRoute = ProjectsBuildRouteImport.update({
+  id: '/projects/build',
+  path: '/projects/build',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsElevateLocalRoute = ProjectsElevateLocalRouteImport.update({
   id: '/projects/elevate-local',
   path: '/projects/elevate-local',
@@ -113,6 +120,11 @@ const Char91DotmcpChar93InvokeToolToolRoute =
 const EsProjectsBWayRoute = EsProjectsBWayRouteImport.update({
   id: '/es/projects/b-way',
   path: '/es/projects/b-way',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsProjectsBuildRoute = EsProjectsBuildRouteImport.update({
+  id: '/es/projects/build',
+  path: '/es/projects/build',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EsProjectsElevateLocalRoute = EsProjectsElevateLocalRouteImport.update({
@@ -155,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/es/$landing': typeof EsLandingRoute
   '/projects/b-way': typeof ProjectsBWayRoute
+  '/projects/build': typeof ProjectsBuildRoute
   '/projects/elevate-local': typeof ProjectsElevateLocalRoute
   '/projects/folkways': typeof ProjectsFolkwaysRoute
   '/projects/paw-royalty': typeof ProjectsPawRoyaltyRoute
@@ -164,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/es/': typeof EsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/es/projects/b-way': typeof EsProjectsBWayRoute
+  '/es/projects/build': typeof EsProjectsBuildRoute
   '/es/projects/elevate-local': typeof EsProjectsElevateLocalRoute
   '/es/projects/folkways': typeof EsProjectsFolkwaysRoute
   '/es/projects/paw-royalty': typeof EsProjectsPawRoyaltyRoute
@@ -179,6 +193,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/es/$landing': typeof EsLandingRoute
   '/projects/b-way': typeof ProjectsBWayRoute
+  '/projects/build': typeof ProjectsBuildRoute
   '/projects/elevate-local': typeof ProjectsElevateLocalRoute
   '/projects/folkways': typeof ProjectsFolkwaysRoute
   '/projects/paw-royalty': typeof ProjectsPawRoyaltyRoute
@@ -188,6 +203,7 @@ export interface FileRoutesByTo {
   '/es': typeof EsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/es/projects/b-way': typeof EsProjectsBWayRoute
+  '/es/projects/build': typeof EsProjectsBuildRoute
   '/es/projects/elevate-local': typeof EsProjectsElevateLocalRoute
   '/es/projects/folkways': typeof EsProjectsFolkwaysRoute
   '/es/projects/paw-royalty': typeof EsProjectsPawRoyaltyRoute
@@ -204,6 +220,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/es/$landing': typeof EsLandingRoute
   '/projects/b-way': typeof ProjectsBWayRoute
+  '/projects/build': typeof ProjectsBuildRoute
   '/projects/elevate-local': typeof ProjectsElevateLocalRoute
   '/projects/folkways': typeof ProjectsFolkwaysRoute
   '/projects/paw-royalty': typeof ProjectsPawRoyaltyRoute
@@ -213,6 +230,7 @@ export interface FileRoutesById {
   '/es/': typeof EsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/es/projects/b-way': typeof EsProjectsBWayRoute
+  '/es/projects/build': typeof EsProjectsBuildRoute
   '/es/projects/elevate-local': typeof EsProjectsElevateLocalRoute
   '/es/projects/folkways': typeof EsProjectsFolkwaysRoute
   '/es/projects/paw-royalty': typeof EsProjectsPawRoyaltyRoute
@@ -230,6 +248,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/es/$landing'
     | '/projects/b-way'
+    | '/projects/build'
     | '/projects/elevate-local'
     | '/projects/folkways'
     | '/projects/paw-royalty'
@@ -239,6 +258,7 @@ export interface FileRouteTypes {
     | '/es/'
     | '/.mcp/invoke-tool/$tool'
     | '/es/projects/b-way'
+    | '/es/projects/build'
     | '/es/projects/elevate-local'
     | '/es/projects/folkways'
     | '/es/projects/paw-royalty'
@@ -254,6 +274,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/es/$landing'
     | '/projects/b-way'
+    | '/projects/build'
     | '/projects/elevate-local'
     | '/projects/folkways'
     | '/projects/paw-royalty'
@@ -263,6 +284,7 @@ export interface FileRouteTypes {
     | '/es'
     | '/.mcp/invoke-tool/$tool'
     | '/es/projects/b-way'
+    | '/es/projects/build'
     | '/es/projects/elevate-local'
     | '/es/projects/folkways'
     | '/es/projects/paw-royalty'
@@ -278,6 +300,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/es/$landing'
     | '/projects/b-way'
+    | '/projects/build'
     | '/projects/elevate-local'
     | '/projects/folkways'
     | '/projects/paw-royalty'
@@ -287,6 +310,7 @@ export interface FileRouteTypes {
     | '/es/'
     | '/.mcp/invoke-tool/$tool'
     | '/es/projects/b-way'
+    | '/es/projects/build'
     | '/es/projects/elevate-local'
     | '/es/projects/folkways'
     | '/es/projects/paw-royalty'
@@ -303,6 +327,7 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   EsLandingRoute: typeof EsLandingRoute
   ProjectsBWayRoute: typeof ProjectsBWayRoute
+  ProjectsBuildRoute: typeof ProjectsBuildRoute
   ProjectsElevateLocalRoute: typeof ProjectsElevateLocalRoute
   ProjectsFolkwaysRoute: typeof ProjectsFolkwaysRoute
   ProjectsPawRoyaltyRoute: typeof ProjectsPawRoyaltyRoute
@@ -312,6 +337,7 @@ export interface RootRouteChildren {
   EsIndexRoute: typeof EsIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   EsProjectsBWayRoute: typeof EsProjectsBWayRoute
+  EsProjectsBuildRoute: typeof EsProjectsBuildRoute
   EsProjectsElevateLocalRoute: typeof EsProjectsElevateLocalRoute
   EsProjectsFolkwaysRoute: typeof EsProjectsFolkwaysRoute
   EsProjectsPawRoyaltyRoute: typeof EsProjectsPawRoyaltyRoute
@@ -378,6 +404,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsBWayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/build': {
+      id: '/projects/build'
+      path: '/projects/build'
+      fullPath: '/projects/build'
+      preLoaderRoute: typeof ProjectsBuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/elevate-local': {
       id: '/projects/elevate-local'
       path: '/projects/elevate-local'
@@ -434,6 +467,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsProjectsBWayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/projects/build': {
+      id: '/es/projects/build'
+      path: '/es/projects/build'
+      fullPath: '/es/projects/build'
+      preLoaderRoute: typeof EsProjectsBuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/es/projects/elevate-local': {
       id: '/es/projects/elevate-local'
       path: '/es/projects/elevate-local'
@@ -488,6 +528,7 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   EsLandingRoute: EsLandingRoute,
   ProjectsBWayRoute: ProjectsBWayRoute,
+  ProjectsBuildRoute: ProjectsBuildRoute,
   ProjectsElevateLocalRoute: ProjectsElevateLocalRoute,
   ProjectsFolkwaysRoute: ProjectsFolkwaysRoute,
   ProjectsPawRoyaltyRoute: ProjectsPawRoyaltyRoute,
@@ -497,6 +538,7 @@ const rootRouteChildren: RootRouteChildren = {
   EsIndexRoute: EsIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   EsProjectsBWayRoute: EsProjectsBWayRoute,
+  EsProjectsBuildRoute: EsProjectsBuildRoute,
   EsProjectsElevateLocalRoute: EsProjectsElevateLocalRoute,
   EsProjectsFolkwaysRoute: EsProjectsFolkwaysRoute,
   EsProjectsPawRoyaltyRoute: EsProjectsPawRoyaltyRoute,

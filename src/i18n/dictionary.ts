@@ -44,14 +44,8 @@ export const dictionary = {
         "xtendo-global": {
           tag: "Brand & Design Strategy Lead",
           headline: "Brand manual, sub-brand and HubSpot funnels for 1,700+ people",
-          body: "After an outside studio designed the new logo, I built everything else: a 45-page manual, a new sub-brand, templates, landing pages, emails and a launch video made with Claude.",
+          body: "After an outside studio designed the new logo, I built everything else: a 45-page manual, a new sub-brand, templates, a launch video made with Claude, and webinar landing pages that brought in leads.",
           disciplines: ["Brand system", "HubSpot", "AI"],
-        },
-        "xtendo-webinars": {
-          tag: "Brand & Design Strategy Lead",
-          headline: "Webinar campaigns that bring in leads, built end to end in HubSpot",
-          body: "Marketing gave me a topic and a script. I made the landing page, the emails, the social pieces, the edited recording and the shorts. The demand peaks webinar alone brought in 24 leads.",
-          disciplines: ["HubSpot", "Campaigns", "Video"],
         },
         "paw-royalty": {
           tag: "Designer & Shopify developer",
@@ -70,6 +64,12 @@ export const dictionary = {
           headline: "Two years at B-WAY, in three countries",
           body: "I started designing packaging and ended up leading a team of 5: Shopify stores, campaigns and event stands in the US, Brazil and Argentina.",
           disciplines: ["Packaging", "Team lead", "Events"],
+        },
+        build: {
+          tag: "Brand identity (team of two)",
+          headline: "A new identity for a company that designs and builds stands",
+          body: "We kept the essence of their old logo and gave build a new one, a visual identity and a sales presentation that shows the design side of the team.",
+          disciplines: ["Identity", "Logo", "Sales deck"],
         },
         "elevate-local": {
           tag: "Brand identity designer",
@@ -269,14 +269,8 @@ export const dictionary = {
         "xtendo-global": {
           tag: "Brand & Design Strategy Lead",
           headline: "Manual de marca, sub-marca y embudos en HubSpot para más de 1.700 personas",
-          body: "Un estudio externo diseñó el logo nuevo y yo armé todo lo demás: un manual de 45 páginas, una sub-marca, plantillas, landing pages, emails y un video de lanzamiento hecho con Claude.",
+          body: "Un estudio externo diseñó el logo nuevo y yo armé todo lo demás: un manual de 45 páginas, una sub-marca, plantillas, un video de lanzamiento hecho con Claude y landings de webinars que trajeron leads.",
           disciplines: ["Sistema de marca", "HubSpot", "IA"],
-        },
-        "xtendo-webinars": {
-          tag: "Brand & Design Strategy Lead",
-          headline: "Campañas de webinars que traen leads, armadas de punta a punta en HubSpot",
-          body: "Marketing me pasaba un tema y un guion. Yo hacía la landing, los emails, las piezas para redes, la grabación editada y los shorts. Solo el webinar sobre picos de demanda trajo 24 leads.",
-          disciplines: ["HubSpot", "Campañas", "Video"],
         },
         "paw-royalty": {
           tag: "Diseñador y desarrollador Shopify",
@@ -295,6 +289,12 @@ export const dictionary = {
           headline: "Dos años en B-WAY, en tres países",
           body: "Empecé diseñando packaging y terminé liderando un equipo de 5: tiendas en Shopify, campañas y stands en eventos de Estados Unidos, Brasil y Argentina.",
           disciplines: ["Packaging", "Liderazgo", "Eventos"],
+        },
+        build: {
+          tag: "Identidad de marca (equipo de dos)",
+          headline: "Una identidad nueva para una empresa que diseña y construye stands",
+          body: "Mantuvimos la esencia de su logo viejo y le dimos a build uno nuevo, una identidad visual y una presentación comercial que muestra el lado de diseño del equipo.",
+          disciplines: ["Identidad", "Logo", "Presentación"],
         },
         "elevate-local": {
           tag: "Diseñador de identidad",

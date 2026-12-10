@@ -4,15 +4,15 @@
  * so the order and numbering stay the same everywhere.
  */
 export type CaseStudy = {
-  slug: "xtendo-global" | "xtendo-webinars" | "paw-royalty" | "folkways" | "b-way" | "elevate-local";
+  slug: "xtendo-global" | "paw-royalty" | "folkways" | "b-way" | "elevate-local" | "build";
   client: string;
   href:
     | "/projects/xtendo-global"
-    | "/projects/xtendo-webinars"
     | "/projects/paw-royalty"
     | "/projects/folkways"
     | "/projects/b-way"
-    | "/projects/elevate-local";
+    | "/projects/elevate-local"
+    | "/projects/build";
   cover: string;
   year: string;
 };
@@ -22,14 +22,14 @@ export const caseStudies: CaseStudy[] = [
     slug: "xtendo-global",
     client: "Xtendo Global",
     href: "/projects/xtendo-global",
-    cover: "/work/xtendo/xtendo-cover.webp",
+    cover: "/work/xtendo/xtendo-cover-2026.webp",
     year: "2026",
   },
   {
-    slug: "xtendo-webinars",
-    client: "Xtendo Global",
-    href: "/projects/xtendo-webinars",
-    cover: "/work/xtendo-campaigns/picos-landing-cover.webp",
+    slug: "build",
+    client: "build",
+    href: "/projects/build",
+    cover: "/work/build/identity-1.webp",
     year: "2026",
   },
   {

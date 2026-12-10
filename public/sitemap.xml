@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://www.jarasebastian.online/projects/xtendo-global</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.jarasebastian.online/projects/xtendo-global"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.jarasebastian.online/es/projects/xtendo-global"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jarasebastian.online/projects/xtendo-global"/>
@@ -82,26 +82,10 @@
   </url>
   <url>
     <loc>https://www.jarasebastian.online/es/projects/xtendo-global</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.jarasebastian.online/projects/xtendo-global"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.jarasebastian.online/es/projects/xtendo-global"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jarasebastian.online/projects/xtendo-global"/>
-    <image:image><image:loc>https://www.jarasebastian.online/og/xtendo-global.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.jarasebastian.online/projects/xtendo-webinars</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.jarasebastian.online/projects/xtendo-webinars"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.jarasebastian.online/es/projects/xtendo-webinars"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jarasebastian.online/projects/xtendo-webinars"/>
-    <image:image><image:loc>https://www.jarasebastian.online/og/xtendo-global.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.jarasebastian.online/es/projects/xtendo-webinars</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.jarasebastian.online/projects/xtendo-webinars"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.jarasebastian.online/es/projects/xtendo-webinars"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jarasebastian.online/projects/xtendo-webinars"/>
     <image:image><image:loc>https://www.jarasebastian.online/og/xtendo-global.jpg</image:loc></image:image>
   </url>
   <url>
@@ -167,6 +151,22 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.jarasebastian.online/es/projects/elevate-local"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jarasebastian.online/projects/elevate-local"/>
     <image:image><image:loc>https://www.jarasebastian.online/og/elevate-local.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.jarasebastian.online/projects/build</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jarasebastian.online/projects/build"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.jarasebastian.online/es/projects/build"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jarasebastian.online/projects/build"/>
+    <image:image><image:loc>https://www.jarasebastian.online/og/build.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.jarasebastian.online/es/projects/build</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jarasebastian.online/projects/build"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.jarasebastian.online/es/projects/build"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jarasebastian.online/projects/build"/>
+    <image:image><image:loc>https://www.jarasebastian.online/og/build.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.jarasebastian.online/b2b-branding</loc>

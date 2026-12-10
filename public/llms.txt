@@ -23,12 +23,12 @@
 
 ## Case studies
 
-- [Xtendo Global: brand system, templates and HubSpot landings](https://www.jarasebastian.online/projects/xtendo-global): gave a new logo a full visual identity, wrote a 45-page brand manual, designed the Talent Solutions sub-brand, built 15+ templates for the whole company, and designed HubSpot webinar funnels (one invitation email: 48% open rate, 20% click-through). Landing pages went from 4-5 days to 1 day.
-- [Xtendo Global: webinar funnels in HubSpot](https://www.jarasebastian.online/projects/xtendo-webinars): webinar campaigns built end to end, from the HubSpot landing page and emails to social pieces, the edited recording and shorts, plus a lead-capture ebook. The demand peaks webinar landing converted 24.1% and brought in 24 leads; the AEERC edition of Ventas Inteligentes converted 34.5%.
+- [Xtendo Global: brand system, templates and HubSpot landings](https://www.jarasebastian.online/projects/xtendo-global): gave a new logo a full visual identity, wrote a 45-page brand manual, designed the Talent Solutions sub-brand, built 15+ templates for the whole company, and built webinar funnels end to end in HubSpot for B2B decision makers: LinkedIn promotion, landing page, invitation email and post-webinar content. The demand peaks webinar landing converted 24.1% and brought in 24 leads, the most of any landing from August to December 2026; its invitation email had a 48% open rate and 9.6% click rate. Landing pages went from 4-5 days to 1 day.
 - [Paw Royalty: launching a pet supplement brand on Shopify](https://www.jarasebastian.online/projects/paw-royalty): brand identity and a Shopify store coded in Liquid for a US launch, with Subscribe & Save, a wellness quiz, a tag-gated B2B wholesale portal and HubSpot emails.
 - [Folkways: Shopify store rebuild and HubSpot emails](https://www.jarasebastian.online/projects/folkways): moved a wine store with 2,000+ products to a rebuilt Shopify store, replaced cart, upsell and pop-up apps with native Liquid sections, and rebuilt the email flows in HubSpot, with subscriptions and product pages driven by metafields.
 - [B-WAY: from packaging designer to brand manager](https://www.jarasebastian.online/projects/b-way): packaging for a barber tools brand produced in China, then Brand Manager leading a 5-person team, Shopify stores and campaigns in the US, Brazil and Argentina, and Barber Week event stands.
 - [Elevate Local: visual identity for a medical marketing agency](https://www.jarasebastian.online/projects/elevate-local): logo system, color palette, typography, brand guidelines and logo animation for a European B2B agency, done fully remote.
+- [build: identity for a stand design and construction company](https://www.jarasebastian.online/projects/build): new logo made of modular pieces like a stand, color palette, Urbanist type and a redesigned sales presentation for an Argentine company that designs and builds stands for fairs and events. Team of two.
 
 ## En español
 
@@ -38,7 +38,7 @@
 - [Landing pages y emails en HubSpot y Klaviyo](https://www.jarasebastian.online/es/services/landing-pages-email)
 - [Flujos de diseño con IA para equipos](https://www.jarasebastian.online/es/services/ai-design-workflows)
 - [Branding para empresas B2B](https://www.jarasebastian.online/es/branding-para-empresas-b2b) · [Manual de identidad corporativa](https://www.jarasebastian.online/es/manual-de-identidad-corporativa) · [Manual de marca con IA](https://www.jarasebastian.online/es/manual-de-marca-con-ia)
-- Casos: [Xtendo Global](https://www.jarasebastian.online/es/projects/xtendo-global) · [Xtendo Global: webinars](https://www.jarasebastian.online/es/projects/xtendo-webinars) · [Paw Royalty](https://www.jarasebastian.online/es/projects/paw-royalty) · [Folkways](https://www.jarasebastian.online/es/projects/folkways) · [B-WAY](https://www.jarasebastian.online/es/projects/b-way) · [Elevate Local](https://www.jarasebastian.online/es/projects/elevate-local)
+- Casos: [Xtendo Global](https://www.jarasebastian.online/es/projects/xtendo-global) · [Paw Royalty](https://www.jarasebastian.online/es/projects/paw-royalty) · [Folkways](https://www.jarasebastian.online/es/projects/folkways) · [B-WAY](https://www.jarasebastian.online/es/projects/b-way) · [Elevate Local](https://www.jarasebastian.online/es/projects/elevate-local) · [build](https://www.jarasebastian.online/es/projects/build)
 
 ## Optional
 
