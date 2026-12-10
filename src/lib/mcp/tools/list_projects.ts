@@ -13,6 +13,16 @@ const projects = [
     url: "/projects/xtendo-global",
   },
   {
+    slug: "xtendo-webinars",
+    client: "Xtendo Global",
+    role: "Brand & Design Strategy Lead",
+    headline: "Webinar campaigns that bring in leads, built end to end in HubSpot",
+    summary:
+      "Turned webinar topics and scripts into full campaigns: HubSpot landing pages and emails, social pieces, edited recordings and shorts, plus a lead-capture ebook. 61 leads in the HubSpot portal between August and December 2026.",
+    stack: ["HubSpot", "Landing Pages", "Email", "Social Media", "Video Editing"],
+    url: "/projects/xtendo-webinars",
+  },
+  {
     slug: "folkways",
     client: "Folkways",
     role: "Lead Designer & AI-Assisted Developer",

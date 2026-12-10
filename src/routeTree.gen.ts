@@ -21,6 +21,7 @@ import { Route as ProjectsElevateLocalRouteImport } from './routes/projects.elev
 import { Route as ProjectsFolkwaysRouteImport } from './routes/projects.folkways'
 import { Route as ProjectsPawRoyaltyRouteImport } from './routes/projects.paw-royalty'
 import { Route as ProjectsXtendoGlobalRouteImport } from './routes/projects.xtendo-global'
+import { Route as ProjectsXtendoWebinarsRouteImport } from './routes/projects.xtendo-webinars'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as EsProjectsBWayRouteImport } from './routes/es.projects.b-way'
@@ -28,6 +29,7 @@ import { Route as EsProjectsElevateLocalRouteImport } from './routes/es.projects
 import { Route as EsProjectsFolkwaysRouteImport } from './routes/es.projects.folkways'
 import { Route as EsProjectsPawRoyaltyRouteImport } from './routes/es.projects.paw-royalty'
 import { Route as EsProjectsXtendoGlobalRouteImport } from './routes/es.projects.xtendo-global'
+import { Route as EsProjectsXtendoWebinarsRouteImport } from './routes/es.projects.xtendo-webinars'
 import { Route as EsServicesSlugRouteImport } from './routes/es.services.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -92,6 +94,11 @@ const ProjectsXtendoGlobalRoute = ProjectsXtendoGlobalRouteImport.update({
   path: '/projects/xtendo-global',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsXtendoWebinarsRoute = ProjectsXtendoWebinarsRouteImport.update({
+  id: '/projects/xtendo-webinars',
+  path: '/projects/xtendo-webinars',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
   id: '/services/$slug',
   path: '/services/$slug',
@@ -128,6 +135,12 @@ const EsProjectsXtendoGlobalRoute = EsProjectsXtendoGlobalRouteImport.update({
   path: '/es/projects/xtendo-global',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsProjectsXtendoWebinarsRoute =
+  EsProjectsXtendoWebinarsRouteImport.update({
+    id: '/es/projects/xtendo-webinars',
+    path: '/es/projects/xtendo-webinars',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const EsServicesSlugRoute = EsServicesSlugRouteImport.update({
   id: '/es/services/$slug',
   path: '/es/services/$slug',
@@ -146,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/projects/folkways': typeof ProjectsFolkwaysRoute
   '/projects/paw-royalty': typeof ProjectsPawRoyaltyRoute
   '/projects/xtendo-global': typeof ProjectsXtendoGlobalRoute
+  '/projects/xtendo-webinars': typeof ProjectsXtendoWebinarsRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/es/': typeof EsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -154,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/es/projects/folkways': typeof EsProjectsFolkwaysRoute
   '/es/projects/paw-royalty': typeof EsProjectsPawRoyaltyRoute
   '/es/projects/xtendo-global': typeof EsProjectsXtendoGlobalRoute
+  '/es/projects/xtendo-webinars': typeof EsProjectsXtendoWebinarsRoute
   '/es/services/$slug': typeof EsServicesSlugRoute
 }
 export interface FileRoutesByTo {
@@ -168,6 +183,7 @@ export interface FileRoutesByTo {
   '/projects/folkways': typeof ProjectsFolkwaysRoute
   '/projects/paw-royalty': typeof ProjectsPawRoyaltyRoute
   '/projects/xtendo-global': typeof ProjectsXtendoGlobalRoute
+  '/projects/xtendo-webinars': typeof ProjectsXtendoWebinarsRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/es': typeof EsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -176,6 +192,7 @@ export interface FileRoutesByTo {
   '/es/projects/folkways': typeof EsProjectsFolkwaysRoute
   '/es/projects/paw-royalty': typeof EsProjectsPawRoyaltyRoute
   '/es/projects/xtendo-global': typeof EsProjectsXtendoGlobalRoute
+  '/es/projects/xtendo-webinars': typeof EsProjectsXtendoWebinarsRoute
   '/es/services/$slug': typeof EsServicesSlugRoute
 }
 export interface FileRoutesById {
@@ -191,6 +208,7 @@ export interface FileRoutesById {
   '/projects/folkways': typeof ProjectsFolkwaysRoute
   '/projects/paw-royalty': typeof ProjectsPawRoyaltyRoute
   '/projects/xtendo-global': typeof ProjectsXtendoGlobalRoute
+  '/projects/xtendo-webinars': typeof ProjectsXtendoWebinarsRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/es/': typeof EsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -199,6 +217,7 @@ export interface FileRoutesById {
   '/es/projects/folkways': typeof EsProjectsFolkwaysRoute
   '/es/projects/paw-royalty': typeof EsProjectsPawRoyaltyRoute
   '/es/projects/xtendo-global': typeof EsProjectsXtendoGlobalRoute
+  '/es/projects/xtendo-webinars': typeof EsProjectsXtendoWebinarsRoute
   '/es/services/$slug': typeof EsServicesSlugRoute
 }
 export interface FileRouteTypes {
@@ -215,6 +234,7 @@ export interface FileRouteTypes {
     | '/projects/folkways'
     | '/projects/paw-royalty'
     | '/projects/xtendo-global'
+    | '/projects/xtendo-webinars'
     | '/services/$slug'
     | '/es/'
     | '/.mcp/invoke-tool/$tool'
@@ -223,6 +243,7 @@ export interface FileRouteTypes {
     | '/es/projects/folkways'
     | '/es/projects/paw-royalty'
     | '/es/projects/xtendo-global'
+    | '/es/projects/xtendo-webinars'
     | '/es/services/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -237,6 +258,7 @@ export interface FileRouteTypes {
     | '/projects/folkways'
     | '/projects/paw-royalty'
     | '/projects/xtendo-global'
+    | '/projects/xtendo-webinars'
     | '/services/$slug'
     | '/es'
     | '/.mcp/invoke-tool/$tool'
@@ -245,6 +267,7 @@ export interface FileRouteTypes {
     | '/es/projects/folkways'
     | '/es/projects/paw-royalty'
     | '/es/projects/xtendo-global'
+    | '/es/projects/xtendo-webinars'
     | '/es/services/$slug'
   id:
     | '__root__'
@@ -259,6 +282,7 @@ export interface FileRouteTypes {
     | '/projects/folkways'
     | '/projects/paw-royalty'
     | '/projects/xtendo-global'
+    | '/projects/xtendo-webinars'
     | '/services/$slug'
     | '/es/'
     | '/.mcp/invoke-tool/$tool'
@@ -267,6 +291,7 @@ export interface FileRouteTypes {
     | '/es/projects/folkways'
     | '/es/projects/paw-royalty'
     | '/es/projects/xtendo-global'
+    | '/es/projects/xtendo-webinars'
     | '/es/services/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -282,6 +307,7 @@ export interface RootRouteChildren {
   ProjectsFolkwaysRoute: typeof ProjectsFolkwaysRoute
   ProjectsPawRoyaltyRoute: typeof ProjectsPawRoyaltyRoute
   ProjectsXtendoGlobalRoute: typeof ProjectsXtendoGlobalRoute
+  ProjectsXtendoWebinarsRoute: typeof ProjectsXtendoWebinarsRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   EsIndexRoute: typeof EsIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -290,6 +316,7 @@ export interface RootRouteChildren {
   EsProjectsFolkwaysRoute: typeof EsProjectsFolkwaysRoute
   EsProjectsPawRoyaltyRoute: typeof EsProjectsPawRoyaltyRoute
   EsProjectsXtendoGlobalRoute: typeof EsProjectsXtendoGlobalRoute
+  EsProjectsXtendoWebinarsRoute: typeof EsProjectsXtendoWebinarsRoute
   EsServicesSlugRoute: typeof EsServicesSlugRoute
 }
 
@@ -379,6 +406,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsXtendoGlobalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/xtendo-webinars': {
+      id: '/projects/xtendo-webinars'
+      path: '/projects/xtendo-webinars'
+      fullPath: '/projects/xtendo-webinars'
+      preLoaderRoute: typeof ProjectsXtendoWebinarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/$slug': {
       id: '/services/$slug'
       path: '/services/$slug'
@@ -428,6 +462,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsProjectsXtendoGlobalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/projects/xtendo-webinars': {
+      id: '/es/projects/xtendo-webinars'
+      path: '/es/projects/xtendo-webinars'
+      fullPath: '/es/projects/xtendo-webinars'
+      preLoaderRoute: typeof EsProjectsXtendoWebinarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/es/services/$slug': {
       id: '/es/services/$slug'
       path: '/es/services/$slug'
@@ -451,6 +492,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsFolkwaysRoute: ProjectsFolkwaysRoute,
   ProjectsPawRoyaltyRoute: ProjectsPawRoyaltyRoute,
   ProjectsXtendoGlobalRoute: ProjectsXtendoGlobalRoute,
+  ProjectsXtendoWebinarsRoute: ProjectsXtendoWebinarsRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   EsIndexRoute: EsIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
@@ -459,6 +501,7 @@ const rootRouteChildren: RootRouteChildren = {
   EsProjectsFolkwaysRoute: EsProjectsFolkwaysRoute,
   EsProjectsPawRoyaltyRoute: EsProjectsPawRoyaltyRoute,
   EsProjectsXtendoGlobalRoute: EsProjectsXtendoGlobalRoute,
+  EsProjectsXtendoWebinarsRoute: EsProjectsXtendoWebinarsRoute,
   EsServicesSlugRoute: EsServicesSlugRoute,
 }
 export const routeTree = rootRouteImport

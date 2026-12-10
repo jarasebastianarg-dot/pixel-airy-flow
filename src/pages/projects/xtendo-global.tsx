@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTr } from "@/i18n/projectTranslate";
 import { NextProject, useCaseLabel } from "@/components/case/NextProject";
 import { LazyVideo } from "@/components/case/LazyVideo";
-import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const A = "/work/xtendo";
 
@@ -23,9 +23,9 @@ const manualPages = [
 type Shot = { src: string; cap: string; fit?: "cover" | "contain" };
 
 const marketingPieces: Shot[] = [
-  { src: "post-webinar-collections.webp", cap: "Webinar post for Contact Center Week, Spain", fit: "contain" },
-  { src: "post-conarec.webp", cap: "Speaker post for Conarec 2026, in Portuguese", fit: "contain" },
   { src: "post-frontline.webp", cap: "Webinar piece co-branded with Frontline", fit: "contain" },
+  { src: "xtendo-infographic.webp", cap: "Infographic on collections, for LinkedIn", fit: "contain" },
+  { src: "xtendo-blog-post.webp", cap: "Blog article layout", fit: "contain" },
 ];
 
 const socialPieces: Shot[] = [
@@ -51,12 +51,6 @@ const talentPages = [
 const LANDINGS = [
   { url: "https://recursos.xtendo.global/webinar-picos-de-demanda", label: "Peaks in demand webinar", lang: "ES" },
   { url: "https://recursos.xtendo.global/pt-br/webinar-vendas-modernas-22-outubro", label: "Vendas Modernas webinar", lang: "PT" },
-];
-
-const videos = [
-  { src: "xtendo-motion.mp4", poster: "xtendo-motion-poster.webp", ratio: "aspect-[4/5]", cap: "Xtendo 3.0 launch video, 23 seconds. I wrote the script and animated it with Claude." },
-  { src: "xtendo-short-01.mp4", poster: "xtendo-short-01-poster.webp", ratio: "aspect-[9/16]", cap: "Vertical short for the Frontline partnership, about reply times." },
-  { src: "xtendo-short-05.mp4", poster: "xtendo-short-05-poster.webp", ratio: "aspect-[9/16]", cap: "Vertical short for the Frontline partnership, about AI in sales." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -444,6 +438,11 @@ export function XtendoProject() {
                   "I built more than 15 templates on top of the manual: sales decks, internal decks, client presentations, job posts, internal announcements and social media. Teams change the text and keep the layout, the colors and the type.",
                 )}
               </p>
+              <p>
+                {tr(
+                  "For my design team I built a design system in Claude, so they can make on-brand pieces with AI. Pieces used to take a long time, came out poor and went through many rounds of feedback, and the system is there to make them faster and better. Other areas got Canva templates: they swap in their content and the piece already has the brand applied.",
+                )}
+              </p>
             </Header>
 
             <div className="mt-14 space-y-14">
@@ -544,7 +543,7 @@ export function XtendoProject() {
             <Reveal className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
               <motion.figure variants={fadeUp} className="min-w-0 lg:col-span-7">
                 <ScrollShot
-                  src={`${A}/landing-full.webp`}
+                  src={`${A}/landing-full-nf.webp`}
                   alt={tr("Webinar landing page built in HubSpot")}
                   className="h-[30rem] md:h-[36rem]"
                   chrome={<BrowserChrome url="recursos.xtendo.global/webinar-picos-de-demanda" />}
@@ -555,7 +554,7 @@ export function XtendoProject() {
               </motion.figure>
               <motion.figure variants={fadeUp} className="min-w-0 lg:col-span-5">
                 <ScrollShot
-                  src={`${A}/email-full.webp`}
+                  src={`${A}/email-full-nf.webp`}
                   alt={tr("Invitation email built in HubSpot")}
                   className="h-[30rem] md:h-[36rem]"
                   chrome={<MailChrome subject="Cómo manejar picos de demanda" />}
@@ -587,30 +586,32 @@ export function XtendoProject() {
         {/* ------------------------------------------------ 05 MOTION */}
         <section className="border-t border-border/60 bg-secondary/30">
           <div className={section}>
-            <Header title="Motion for launches and social media">
-              <p>{tr("The same system carries into video: the launch of Xtendo 3.0 and short vertical pieces for social media.")}</p>
+            <Header title="A launch video, made with Claude">
+              <p>{tr("The same system carries into video. For the launch of Xtendo 3.0 I wrote the script and animated it with Claude.")}</p>
             </Header>
-            <Reveal className="mt-12 grid items-end gap-3 [grid-template-columns:0.8fr_0.5625fr_0.5625fr] md:gap-6">
-              {videos.map((v) => (
-                <motion.figure key={v.src} variants={fadeUp} className="min-w-0">
-                  <LazyVideo
-                    src={`${A}/${v.src}`}
-                    poster={`${A}/${v.poster}`}
-                    label={tr(v.cap)}
-                    className={`${v.ratio} w-full rounded-2xl border border-border bg-foreground object-cover shadow-[var(--shadow-card)]`}
-                  />
-                  <figcaption className="mt-3 hidden text-sm leading-snug text-muted-foreground sm:block">{tr(v.cap)}</figcaption>
-                </motion.figure>
-              ))}
+            <Reveal className="mt-12 grid items-end gap-8 md:grid-cols-12 md:gap-10">
+              <motion.figure variants={fadeUp} className="min-w-0 md:col-span-6 lg:col-span-5">
+                <LazyVideo
+                  src={`${A}/xtendo-motion.mp4`}
+                  poster={`${A}/xtendo-motion-poster.webp`}
+                  label={tr("Xtendo 3.0 launch video, 23 seconds.")}
+                  className="aspect-[4/5] w-full rounded-2xl border border-border bg-foreground object-cover shadow-[var(--shadow-card-hover)]"
+                />
+                <figcaption className="mt-3 text-sm leading-snug text-muted-foreground">{tr("Xtendo 3.0 launch video, 23 seconds.")}</figcaption>
+              </motion.figure>
+              <motion.div variants={fadeUp} className="md:col-span-6 lg:col-span-7">
+                <p className="max-w-[48ch] text-base leading-relaxed text-muted-foreground md:text-lg">
+                  {tr("The webinar campaigns, with their landing pages, emails, social pieces and results, have a case of their own.")}
+                </p>
+                <LocalLink
+                  to="/projects/xtendo-webinars"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-foreground underline decoration-accent-1/50 underline-offset-4 hover:text-accent-1 hover:decoration-accent-1"
+                >
+                  {tr("See the webinar funnels case")}
+                  <ArrowRight className="h-4 w-4" />
+                </LocalLink>
+              </motion.div>
             </Reveal>
-            <ol className="mt-6 space-y-2 text-sm leading-snug text-muted-foreground sm:hidden">
-              {videos.map((v, k) => (
-                <li key={v.src}>
-                  <span className="mr-2 font-mono text-xs text-accent-1">0{k + 1}</span>
-                  {tr(v.cap)}
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 

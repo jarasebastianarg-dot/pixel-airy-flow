@@ -205,7 +205,7 @@ export const services: Service[] = [
   },
   {
     slug: "landing-pages-email",
-    related: ["xtendo-global", "paw-royalty", "folkways"],
+    related: ["xtendo-webinars", "xtendo-global", "paw-royalty"],
     tools: ["HubSpot", "Klaviyo", "Meta Ads", "Make"],
     serviceType: "Landing page and email design",
     en: {

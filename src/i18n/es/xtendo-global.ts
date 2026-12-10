@@ -40,9 +40,9 @@ export const xtendoGlobalEs: Record<string, string> = {
   "Then I turned it into templates": "Después lo convertí en plantillas",
   "I built more than 15 templates on top of the manual: sales decks, internal decks, client presentations, job posts, internal announcements and social media. Teams change the text and keep the layout, the colors and the type.":
     "Sobre el manual armé más de 15 plantillas: presentaciones de ventas, presentaciones internas y para clientes, avisos de empleo, comunicados internos y redes sociales. Los equipos cambian el texto y mantienen la diagramación, los colores y la tipografía.",
+  "For my design team I built a design system in Claude, so they can make on-brand pieces with AI. Pieces used to take a long time, came out poor and went through many rounds of feedback, and the system is there to make them faster and better. Other areas got Canva templates: they swap in their content and the piece already has the brand applied.":
+    "Para mi equipo de diseño armé un sistema de diseño en Claude, así pueden hacer piezas con IA respetando la marca. Antes las piezas tardaban mucho, salían flojas y pasaban por muchas vueltas de feedback, y el sistema está para que salgan más rápido y mejor. Para otras áreas hice plantillas en Canva: reemplazan el contenido y la pieza ya tiene la marca aplicada.",
   "Marketing and events": "Marketing y eventos",
-  "Webinar post for Contact Center Week, Spain": "Posteo de webinar para la Semana del Contact Center, España",
-  "Speaker post for Conarec 2026, in Portuguese": "Posteo de speaker para Conarec 2026, en portugués",
   "Webinar piece co-branded with Frontline": "Pieza de webinar en co-branding con Frontline",
   "Social media and hiring": "Redes sociales y búsquedas laborales",
   "Job posting template": "Plantilla de aviso de empleo",
@@ -84,15 +84,13 @@ export const xtendoGlobalEs: Record<string, string> = {
   "Vendas Modernas webinar": "Webinar Vendas Modernas",
 
   // 05 Motion
-  "Motion for launches and social media": "Motion para lanzamientos y redes sociales",
-  "The same system carries into video: the launch of Xtendo 3.0 and short vertical pieces for social media.":
-    "El mismo sistema se aplica al video: el lanzamiento de Xtendo 3.0 y piezas verticales cortas para redes sociales.",
-  "Xtendo 3.0 launch video, 23 seconds. I wrote the script and animated it with Claude.":
-    "Video de lanzamiento de Xtendo 3.0, 23 segundos. Escribí el guion y lo animé con Claude.",
-  "Vertical short for the Frontline partnership, about reply times.":
-    "Short vertical para la alianza con Frontline, sobre tiempos de respuesta.",
-  "Vertical short for the Frontline partnership, about AI in sales.":
-    "Short vertical para la alianza con Frontline, sobre IA en ventas.",
+  "A launch video, made with Claude": "Un video de lanzamiento, hecho con Claude",
+  "The same system carries into video. For the launch of Xtendo 3.0 I wrote the script and animated it with Claude.":
+    "El mismo sistema se aplica al video. Para el lanzamiento de Xtendo 3.0 escribí el guion y lo animé con Claude.",
+  "Xtendo 3.0 launch video, 23 seconds.": "Video de lanzamiento de Xtendo 3.0, 23 segundos.",
+  "The webinar campaigns, with their landing pages, emails, social pieces and results, have a case of their own.":
+    "Las campañas de webinars, con sus landings, emails, piezas para redes y resultados, tienen su propio caso.",
+  "See the webinar funnels case": "Ver el caso de los embudos de webinars",
 
   // What changed
   "What changed": "Qué cambió",
@@ -103,4 +101,6 @@ export const xtendoGlobalEs: Record<string, string> = {
   "Open rate on a webinar invitation email": "Tasa de apertura de un email de invitación a un webinar",
   "Click rate on the same email": "Tasa de clics del mismo email",
   "HubSpot data, bots excluded": "Datos de HubSpot, sin contar bots",
+  "Infographic on collections, for LinkedIn": "Infografía sobre cobranzas, para LinkedIn",
+  "Blog article layout": "Diseño de nota para el blog",
 };

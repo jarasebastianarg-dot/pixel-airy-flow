@@ -47,6 +47,12 @@ export const dictionary = {
           body: "After an outside studio designed the new logo, I built everything else: a 45-page manual, a new sub-brand, templates, landing pages, emails and a launch video made with Claude.",
           disciplines: ["Brand system", "HubSpot", "AI"],
         },
+        "xtendo-webinars": {
+          tag: "Brand & Design Strategy Lead",
+          headline: "Webinar campaigns that bring in leads, built end to end in HubSpot",
+          body: "Marketing gave me a topic and a script. I made the landing page, the emails, the social pieces, the edited recording and the shorts. The demand peaks webinar alone brought in 24 leads.",
+          disciplines: ["HubSpot", "Campaigns", "Video"],
+        },
         "paw-royalty": {
           tag: "Designer & Shopify developer",
           headline: "A pet supplement brand, launched from zero",
@@ -265,6 +271,12 @@ export const dictionary = {
           headline: "Manual de marca, sub-marca y embudos en HubSpot para más de 1.700 personas",
           body: "Un estudio externo diseñó el logo nuevo y yo armé todo lo demás: un manual de 45 páginas, una sub-marca, plantillas, landing pages, emails y un video de lanzamiento hecho con Claude.",
           disciplines: ["Sistema de marca", "HubSpot", "IA"],
+        },
+        "xtendo-webinars": {
+          tag: "Brand & Design Strategy Lead",
+          headline: "Campañas de webinars que traen leads, armadas de punta a punta en HubSpot",
+          body: "Marketing me pasaba un tema y un guion. Yo hacía la landing, los emails, las piezas para redes, la grabación editada y los shorts. Solo el webinar sobre picos de demanda trajo 24 leads.",
+          disciplines: ["HubSpot", "Campañas", "Video"],
         },
         "paw-royalty": {
           tag: "Diseñador y desarrollador Shopify",
