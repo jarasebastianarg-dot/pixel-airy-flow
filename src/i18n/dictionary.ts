@@ -66,7 +66,7 @@ export const dictionary = {
           disciplines: ["Packaging", "Team lead", "Events"],
         },
         build: {
-          tag: "Brand identity (team of two)",
+          tag: "Brand identity, with Tango Studio",
           headline: "A new identity for a company that designs and builds stands",
           body: "We kept the essence of their old logo and gave build a new one, a visual identity and a sales presentation that shows the design side of the team.",
           disciplines: ["Identity", "Logo", "Sales deck"],
@@ -109,7 +109,7 @@ export const dictionary = {
     },
     about: {
       heading: { pre: "I studied graphic design. ", em: "Now I also build it." },
-      bio: "I'm Sebastián, from Buenos Aires. I studied graphic design and multimedia design at UADE, and along the way I started building what I designed: Shopify stores, HubSpot landing pages, email flows. Today I lead brand and design at Xtendo Global, a B2B company with more than 1,500 people in 9 countries, with a team of two designers. I also take freelance brand and e-commerce projects.",
+      bio: "I'm Sebastián, from Buenos Aires. I studied graphic design and multimedia design at UADE, and along the way I started building what I designed: Shopify stores, HubSpot landing pages, email flows. Today I lead brand and design at Xtendo Global, a B2B company with more than 1,700 people in 9 countries, with a team of two designers. I also take freelance brand and e-commerce projects.",
       portraitAlt: "Portrait of Sebastián Jara",
     },
     contact: {
@@ -291,7 +291,7 @@ export const dictionary = {
           disciplines: ["Packaging", "Liderazgo", "Eventos"],
         },
         build: {
-          tag: "Identidad de marca (equipo de dos)",
+          tag: "Identidad de marca, con Tango Studio",
           headline: "Una identidad nueva para una empresa que diseña y construye stands",
           body: "Mantuvimos la esencia de su logo viejo y le dimos a build uno nuevo, una identidad visual y una presentación comercial que muestra el lado de diseño del equipo.",
           disciplines: ["Identidad", "Logo", "Presentación"],
