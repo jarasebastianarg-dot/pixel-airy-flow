@@ -2,9 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import { LocalLink } from "@/components/LocalLink";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { LanguageToggle } from "@/components/LanguageToggle";
-import portrait from "@/assets/portrait.jpg.asset.json";
 import cvAsset from "@/assets/JaraSebastian_CV.pdf.asset.json";
 import { caseStudies } from "@/lib/caseStudies";
+import { services } from "@/lib/services";
+import { landings } from "@/lib/landings";
 import { dictionary, type Lang } from "@/i18n/dictionary";
 import { localizePath } from "@/i18n/locale";
 import { jsonLd, pageMeta, personSchema, serviceSchema, websiteSchema, absoluteUrl } from "@/lib/seo";
@@ -24,6 +25,9 @@ import {
   Check,
   MousePointerClick,
 } from "lucide-react";
+
+// Resized WebP of the portrait (the original JPG stays for the Person schema image)
+const portrait = { url: "/media/portrait-800.webp" };
 
 const homeCopy = {
   en: {
@@ -253,6 +257,7 @@ function MagneticButton({
 export function HomePage() {
   const { lang, t } = useLanguage();
   const cv = useCv();
+  const projectMailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.contact.mailSubject)}`;
   const [featured, ...rest] = caseStudies;
 
   return (
@@ -332,11 +337,10 @@ export function HomePage() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </MagneticButton>
             <MagneticButton
-              href={cv.href}
-              download={cv.file}
+              href={projectMailto}
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-sm font-semibold transition-colors duration-200 hover:bg-secondary active:scale-95 sm:px-7"
             >
-              <Download className="h-4 w-4" />
+              <Mail className="h-4 w-4" />
               {t.hero.ctaSecondary}
             </MagneticButton>
           </div>
@@ -400,8 +404,8 @@ export function HomePage() {
                   alt={t.about.portraitAlt}
                   loading="lazy"
                   decoding="async"
-                  width={1024}
-                  height={1024}
+                  width={800}
+                  height={800}
                   className="aspect-square w-full rounded-2xl bg-secondary object-cover"
                 />
               </motion.div>
@@ -502,22 +506,61 @@ export function HomePage() {
               </motion.div>
               <motion.div variants={fadeUp} className="flex flex-col gap-3 md:col-span-5">
                 <MagneticButton
-                  href={cv.href}
-                  download={cv.file}
+                  href={projectMailto}
                   className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-accent px-8 py-4 text-sm font-semibold text-accent-foreground shadow-[var(--shadow-accent)] transition-transform duration-200 active:scale-95"
                 >
-                  <Download className="h-4 w-4 shrink-0" />
-                  {t.contact.downloadCv}
-                  {HAS_NEW_CV ? <span className="font-normal opacity-80">· {t.contact.cvNote}</span> : null}
+                  <Mail className="h-4 w-4 shrink-0" />
+                  {t.contact.cta}
+                  <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
                 </MagneticButton>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   <SocialLink icon={Linkedin} label="LinkedIn" href={LINKEDIN} target="_blank" />
                   <SocialLink icon={Mail} label={t.contact.email} href={`mailto:${EMAIL}`} />
                   <CopyEmailButton email={EMAIL} />
                 </div>
+                {/* Separate, quieter path for recruiters: the CV stays one click away */}
+                <p className="pt-2 text-sm text-background/70">
+                  {t.contact.recruiters}{" "}
+                  <a
+                    href={cv.href}
+                    download={cv.file}
+                    className="inline-flex items-center gap-1 font-semibold text-background underline decoration-accent-1/60 underline-offset-4 hover:decoration-accent-1"
+                  >
+                    <Download className="h-3.5 w-3.5 shrink-0" />
+                    {t.contact.downloadCv}
+                    {HAS_NEW_CV ? <span className="font-normal opacity-80"> ({t.contact.cvNote})</span> : null}
+                  </a>
+                </p>
               </motion.div>
             </div>
           </Reveal>
+          {/* Footer links: every service and topic page is one click from the home (helps Google find and index them) */}
+          <nav aria-label={lang === "es" ? "Servicios y temas" : "Services and topics"} className="grid gap-8 pt-14 text-sm sm:grid-cols-2">
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t.sections.services}</p>
+              <ul className="space-y-2">
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <LocalLink to={`/services/${s.slug}`} className="text-foreground/80 underline-offset-4 hover:text-foreground hover:underline">
+                      {s[lang].name}
+                    </LocalLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{lang === "es" ? "Temas" : "Topics"}</p>
+              <ul className="space-y-2">
+                {landings.map((l) => (
+                  <li key={l.id}>
+                    <a href={l[lang].path} className="text-foreground/80 underline-offset-4 hover:text-foreground hover:underline">
+                      {l[lang].keyword.charAt(0).toUpperCase() + l[lang].keyword.slice(1)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </nav>
           <p className="pt-10 text-center text-xs text-muted-foreground">
             © {new Date().getFullYear()} {t.contact.footer}
           </p>
@@ -580,6 +623,8 @@ function ProjectCard({ slug, wide = false }: { slug: (typeof caseStudies)[number
           <img
             src={c.cover}
             alt={`${c.client}: ${copy.headline}`}
+            width={1600}
+            height={1000}
             loading={wide ? "eager" : "lazy"}
             fetchPriority={wide ? "high" : "auto"}
             decoding="async"

@@ -97,11 +97,41 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
+/* ── Fallback fonts sized like the web fonts ──
+   Text first paints in a local font, then swaps to the Google Font. These
+   metric overrides make the local font take the same space, so the page does
+   not jump when the swap happens (layout shift / CLS). Values measured against
+   the live fonts in Chrome. */
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial");
+  size-adjust: 99.38%;
+  ascent-override: 98.61%;
+  descent-override: 29.18%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial");
+  size-adjust: 91.8%;
+  ascent-override: 107.84%;
+  descent-override: 33.77%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Times New Roman");
+  size-adjust: 90.86%;
+  ascent-override: 108.96%;
+  descent-override: 34.12%;
+  line-gap-override: 0%;
+}
+
 /* ── Portfolio design system overrides ── */
 :root {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", "DM Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Warm off-white canvas + crisp white cards */
