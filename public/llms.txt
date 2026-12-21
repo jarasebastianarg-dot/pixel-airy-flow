@@ -13,13 +13,13 @@
 - [Brand identity and brand manuals](https://www.jarasebastian.online/services/brand-identity): logo systems, color, typography, brand guidelines and templates a whole company can use.
 - [Shopify store design and development](https://www.jarasebastian.online/services/shopify-stores): Shopify stores designed and built from scratch or redesigned, coded in Liquid, HTML and CSS, with subscriptions, B2B wholesale and HubSpot emails.
 - [Landing pages and email in HubSpot](https://www.jarasebastian.online/services/landing-pages-email): webinar and campaign landing pages, forms and email flows, designed and built.
-- [AI design workflows for teams](https://www.jarasebastian.online/services/ai-design-workflows): Gemini Gems trained on a brand manual, prompt books and training so teams create on-brand pieces faster.
+- [AI design workflows for teams](https://www.jarasebastian.online/services/ai-design-workflows): AI assistants trained on a brand manual, prompt books and training so teams create on-brand pieces faster.
 
 ## Topics
 
 - [B2B branding](https://www.jarasebastian.online/b2b-branding): brand systems for B2B companies whose teams in several countries need to look like one brand.
 - [Brand guidelines design](https://www.jarasebastian.online/brand-guidelines-design): practical brand manuals with templates that non-designers can apply.
-- [AI brand guidelines](https://www.jarasebastian.online/ai-brand-guidelines): a brand manual turned into an AI tool (Gemini Gem) that creates on-brand images from one sentence.
+- [AI brand guidelines](https://www.jarasebastian.online/ai-brand-guidelines): a brand manual turned into an AI assistant that creates on-brand pieces from one sentence.
 
 ## Case studies
 

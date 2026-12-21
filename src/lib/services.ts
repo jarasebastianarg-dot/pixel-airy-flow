@@ -290,26 +290,26 @@ export const services: Service[] = [
     serviceType: "AI design workflow consulting",
     en: {
       name: "AI design workflows for teams",
-      title: "AI Brand Guidelines & Design Workflows for Teams (Gemini, Claude) | Sebastián Jara",
+      title: "AI Brand Guidelines & Design Workflows for Teams (Claude, Gemini) | Sebastián Jara",
       description:
-        "I set up AI design workflows for teams: Gemini Gems trained on your brand manual, prompt books and training so anyone can create on-brand pieces faster. Remote, in English and Spanish.",
+        "I set up AI design workflows for teams: AI assistants trained on your brand manual, prompt books and training so anyone can create on-brand pieces faster. Remote, in English and Spanish.",
       headline: "AI tools that let your whole team create on-brand pieces, faster.",
       intro:
-        "I turn your brand manual into AI tools your team can use: a Gemini Gem that creates on-brand images from one sentence, a prompt book for designers and a guide for people who have never used AI. Then I train the team so the tools are actually used.",
+        "I turn your brand manual into AI tools your team can use: an AI assistant that creates on-brand pieces from one sentence, a prompt book for designers and a guide for people who have never used AI. Then I train the team so the tools are actually used.",
       forWho: [
         "Companies where the design team can't keep up with every request.",
         "Teams outside design (sales, HR, marketing) that need on-brand pieces quickly.",
         "Design teams that want to use AI without losing the brand's look.",
       ],
       deliverables: [
-        "A Gemini Gem (or similar) trained on your brand manual and official logos.",
+        "An AI assistant (in Claude or the tool your team uses) trained on your brand manual and official logos.",
         "A step-by-step guide for people who have never used AI.",
         "A prompt book with visual rules and ready-to-use prompts for designers.",
         "A plan B with editable templates when AI is not the right tool.",
         "Team training sessions.",
       ],
       proof:
-        "At Xtendo Global I built the Xtendo Brand Designer: a Gemini Gem trained on the brand manual that anyone in the company can use to make posts, flyers and slides. I wrote its 11-page guide and a prompt book for my design team, and the whole webinar workflow went from 3-4 days to 1 day.",
+        "At Xtendo Global I built a design system in Claude for my design team: faster pieces, better quality and fewer feedback rounds. I also made Canva templates for other areas, and with AI the whole webinar workflow went from 3-4 days to 1 day.",
       faq: [
         {
           q: "Do people need to know how to use AI?",
@@ -327,26 +327,26 @@ export const services: Service[] = [
     },
     es: {
       name: "Flujos de diseño con IA para equipos",
-      title: "Flujos de diseño con IA y herramientas de marca para equipos (Gemini, Claude) | Sebastián Jara",
+      title: "Flujos de diseño con IA y herramientas de marca para equipos (Claude, Gemini) | Sebastián Jara",
       description:
-        "Armo flujos de diseño con IA para equipos: gemas de Gemini entrenadas con tu manual de marca, prompt books y capacitación para que cualquiera haga piezas de marca más rápido. Remoto, en español e inglés.",
+        "Armo flujos de diseño con IA para equipos: asistentes de IA entrenados con tu manual de marca, prompt books y capacitación para que cualquiera haga piezas de marca más rápido. Remoto, en español e inglés.",
       headline: "Herramientas de IA para que todo tu equipo haga piezas de marca, más rápido.",
       intro:
-        "Convierto tu manual de marca en herramientas de IA que tu equipo puede usar: una gema de Gemini que crea imágenes de marca a partir de una frase, un prompt book para diseñadores y una guía para gente que nunca usó IA. Después capacito al equipo para que las herramientas se usen de verdad.",
+        "Convierto tu manual de marca en herramientas de IA que tu equipo puede usar: un asistente de IA que crea piezas de marca a partir de una frase, un prompt book para diseñadores y una guía para gente que nunca usó IA. Después capacito al equipo para que las herramientas se usen de verdad.",
       forWho: [
         "Empresas donde el equipo de diseño no llega con todos los pedidos.",
         "Equipos que no son de diseño (ventas, RR.HH., marketing) y necesitan piezas de marca rápido.",
         "Equipos de diseño que quieren usar IA sin perder la estética de la marca.",
       ],
       deliverables: [
-        "Una gema de Gemini (o similar) entrenada con tu manual de marca y los logos oficiales.",
+        "Un asistente de IA (en Claude o la herramienta que use tu equipo) entrenado con tu manual de marca y los logos oficiales.",
         "Una guía paso a paso para gente que nunca usó IA.",
         "Un prompt book con reglas visuales y prompts listos para diseñadores.",
         "Un plan B con plantillas editables para cuando la IA no es la herramienta indicada.",
         "Capacitaciones para el equipo.",
       ],
       proof:
-        "En Xtendo Global armé el Diseñador de Marca Xtendo: una gema de Gemini entrenada con el manual de marca que cualquiera en la empresa usa para hacer posteos, flyers y presentaciones. Escribí su guía de 11 páginas y un prompt book para mi equipo de diseño, y todo el flujo de un webinar pasó de 3-4 días a 1 día.",
+        "En Xtendo Global armé un sistema de diseño en Claude para mi equipo de diseño: piezas más rápidas, de mejor calidad y con menos rondas de cambios. También hice plantillas en Canva para otras áreas, y con IA todo el flujo de un webinar pasó de 3-4 días a 1 día.",
       faq: [
         {
           q: "¿La gente necesita saber usar IA?",
