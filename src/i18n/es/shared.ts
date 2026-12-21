@@ -4,6 +4,10 @@ export const sharedCaseEs: Record<string, string> = {
   "Next project": "Siguiente proyecto",
   "Want to work together or have a question about this project?": "¿Querés trabajar conmigo o tenés una pregunta sobre este proyecto?",
   "Get in touch": "Escribime",
+  "Want something like this for your brand?": "¿Querés algo así para tu marca?",
+  "Tell me what you need and when. I'll reply with how I'd approach it and what it would cost.":
+    "Contame qué necesitás y para cuándo. Te respondo con cómo lo encararía y cuánto saldría.",
+  "Tell me about your project": "Contame tu proyecto",
   "All projects": "Todos los proyectos",
   "View case study": "Ver caso",
   "Brand manual, sub-brand, HubSpot landings and AI for a company of 1,700+ people":

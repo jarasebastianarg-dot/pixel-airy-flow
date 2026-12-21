@@ -298,6 +298,7 @@ export function HomePage() {
             <LanguageToggle />
             <a
               href="#contact"
+              data-cta="header"
               onClick={smoothScrollTo("contact")}
               className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-accent px-3.5 py-2.5 text-xs font-semibold text-accent-foreground shadow-[var(--shadow-accent)] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 sm:px-4 sm:py-2"
             >

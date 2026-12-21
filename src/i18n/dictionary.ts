@@ -92,7 +92,7 @@ export const dictionary = {
         },
         {
           title: "Landing pages & email",
-          desc: "Webinar and campaign landing pages, forms and email flows in HubSpot, designed and built by me. I also work in Klaviyo or the tool your team uses.",
+          desc: "Webinar and campaign landing pages, forms and email flows in HubSpot, designed and built by me. I can also work in the tool your team already uses.",
           tools: ["HubSpot", "Meta Ads", "Make"],
         },
         {
@@ -109,7 +109,7 @@ export const dictionary = {
     },
     about: {
       heading: { pre: "I studied graphic design. ", em: "Now I also build it." },
-      bio: "I'm Sebastián, from Buenos Aires. I studied graphic design and multimedia design at UADE, and along the way I started building what I designed: Shopify stores, HubSpot landing pages, email flows. Today I lead brand and design at Xtendo Global, a B2B company with more than 1,500 people in 9 countries, with a team of two designers. I also take freelance brand and e-commerce projects.",
+      bio: "I'm Sebastián, from Buenos Aires. I studied graphic design and multimedia design at UADE, and along the way I started building what I designed: Shopify stores, HubSpot landing pages, email flows. Today I lead brand and design at Xtendo Global, a B2B company with more than 1,700 people in 9 countries, with a team of two designers. I also take freelance brand and e-commerce projects.",
       portraitAlt: "Portrait of Sebastián Jara",
     },
     contact: {
@@ -148,7 +148,7 @@ export const dictionary = {
         },
         {
           q: "How do you use AI in design?",
-          a: "I use Claude and Gemini to write, design and code faster, and I train teams to use them. At Xtendo, AI is part of how my team designs and builds, and a webinar landing page now takes 1 day instead of 4 or 5. I also set up the HubSpot automations behind those webinars: someone fills in the form, gets the invitation, and gets a follow-up email after the event.",
+          a: "I use Claude and Gemini to write, design and code faster, and I train teams to use them. At Xtendo, AI is part of how my team designs and builds, and the whole webinar workflow (deck, landing page, emails and promo pieces) now takes 1 day instead of 3 or 4. I also set up the HubSpot automations behind those webinars: someone fills in the form, gets the invitation, and gets a follow-up email after the event.",
         },
         {
           q: "How do I start a project with you?",
@@ -164,7 +164,7 @@ export const dictionary = {
         highlights: [
           "Took over the company-wide rebrand halfway through and worked with the CEO on the logo decisions and messaging. B2B BPO and CX company, 1,700+ people, 9 countries.",
           "Wrote and designed the 45-page brand manual and a library of 15+ templates.",
-          "Design and build the webinar landing pages and emails in HubSpot. With AI, a landing page now takes 1 day instead of 4 or 5.",
+          "Design and build the webinar landing pages and emails in HubSpot. With AI, the whole webinar workflow now takes 1 day instead of 3 or 4.",
           "Lead and train a team of 2 designers, including how to work with AI.",
         ],
       },
@@ -317,7 +317,7 @@ export const dictionary = {
         },
         {
           title: "Landing pages y email",
-          desc: "Landing pages de webinars y campañas, formularios y flujos de email en HubSpot, diseñados y armados por mí. También trabajo en Klaviyo o en la herramienta que use tu equipo.",
+          desc: "Landing pages de webinars y campañas, formularios y flujos de email en HubSpot, diseñados y armados por mí. También puedo trabajar en la herramienta que ya usa tu equipo.",
           tools: ["HubSpot", "Meta Ads", "Make"],
         },
         {
@@ -373,7 +373,7 @@ export const dictionary = {
         },
         {
           q: "¿Cómo usás la IA en el diseño?",
-          a: "Uso Claude y Gemini para escribir, diseñar y programar más rápido, y capacito a los equipos para usarlos. En Xtendo la IA es parte de cómo mi equipo diseña y arma, y una landing de webinar ahora lleva 1 día en vez de 4 o 5. También armé las automatizaciones en HubSpot detrás de esos webinars: la persona completa el formulario, recibe la invitación y después del evento le llega un email de seguimiento.",
+          a: "Uso Claude y Gemini para escribir, diseñar y programar más rápido, y capacito a los equipos para usarlos. En Xtendo la IA es parte de cómo mi equipo diseña y arma, y todo el flujo de un webinar (presentación, landing, emails y piezas de promoción) ahora lleva 1 día en vez de 3 o 4. También armé las automatizaciones en HubSpot detrás de esos webinars: la persona completa el formulario, recibe la invitación y después del evento le llega un email de seguimiento.",
         },
         {
           q: "¿Cómo empiezo un proyecto con vos?",
@@ -389,7 +389,7 @@ export const dictionary = {
         highlights: [
           "Tomé el rebranding de la empresa a mitad de camino y trabajé con el CEO en las decisiones del logo y el mensaje. Empresa B2B de BPO y CX, más de 1.700 personas, 9 países.",
           "Escribí y diseñé el manual de marca de 45 páginas y una biblioteca de más de 15 plantillas.",
-          "Diseño y armo en HubSpot las landing pages y los emails de los webinars. Con IA, una landing ahora lleva 1 día en lugar de 4 o 5.",
+          "Diseño y armo en HubSpot las landing pages y los emails de los webinars. Con IA, todo el flujo de un webinar ahora lleva 1 día en lugar de 3 o 4.",
           "Lidero y capacito a un equipo de 2 diseñadores, también en cómo trabajar con IA.",
         ],
       },

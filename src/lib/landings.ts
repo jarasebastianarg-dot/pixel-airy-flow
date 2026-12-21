@@ -53,7 +53,7 @@ export const landings: Landing[] = [
       ],
       proofTitle: "Proof: Xtendo Global",
       proof:
-        "Xtendo Global is a B2B company with 1,700+ people in 9 countries. I wrote its 45-page brand manual, built 15+ templates and the webinar funnels in HubSpot (one invitation email: 48% open rate), and created a Gemini Gem so anyone can make on-brand pieces.",
+        "Xtendo Global is a B2B company with 1,700+ people in 9 countries. I wrote its 45-page brand manual, built 15+ templates and the webinar funnels in HubSpot (one invitation email: 48% open rate), and built a design system in Claude so my design team makes on-brand pieces faster.",
       faq: [
         {
           q: "How is B2B branding different from B2C branding?",
@@ -87,7 +87,7 @@ export const landings: Landing[] = [
       ],
       proofTitle: "Prueba: Xtendo Global",
       proof:
-        "Xtendo Global es una empresa B2B con más de 1.700 personas en 9 países. Escribí su manual de marca de 45 páginas, armé más de 15 plantillas y los embudos de webinars en HubSpot (un email de invitación: 48% de apertura) y creé una gema de Gemini para que cualquiera haga piezas de marca.",
+        "Xtendo Global es una empresa B2B con más de 1.700 personas en 9 países. Escribí su manual de marca de 45 páginas, armé más de 15 plantillas y los embudos de webinars en HubSpot (un email de invitación: 48% de apertura) y armé un sistema de diseño en Claude para que mi equipo de diseño haga piezas de marca más rápido.",
       faq: [
         {
           q: "¿En qué se diferencia el branding B2B del B2C?",
@@ -189,10 +189,10 @@ export const landings: Landing[] = [
       keyword: "AI brand guidelines",
       title: "AI Brand Guidelines · Turn Your Brand Manual into an AI Tool | Sebastián Jara",
       description:
-        "AI brand guidelines for teams: I turn your brand manual into a Gemini Gem (or similar) that creates on-brand images from one sentence, plus a guide and a prompt book. A real case, in use at a 1,700-person company.",
+        "AI brand guidelines for teams: I turn your brand manual into an AI assistant that creates on-brand pieces from one sentence, plus a guide and a prompt book. Based on the design system I built in Claude at a 1,700-person company.",
       headline: "AI brand guidelines: your brand manual, turned into a tool anyone can use.",
       answer:
-        "Most AI image tools ignore your brand. I train an AI assistant (like a Gemini Gem) on your brand manual and official logos, so anyone in the company can ask for a post, flyer or slide in one sentence and get an on-brand image back. Then I write the guide and train the team.",
+        "Most AI image tools ignore your brand. I train an AI assistant (in Claude or the tool you already use) on your brand manual and official logos, so anyone in the company can ask for a post, flyer or slide in one sentence and get an on-brand image back. Then I write the guide and train the team.",
       points: [
         "An AI assistant trained on your brand manual and logos.",
         "A one-sentence formula people can use from day one.",
@@ -200,13 +200,13 @@ export const landings: Landing[] = [
         "A checklist before publishing and a plan B with templates.",
         "Team training.",
       ],
-      proofTitle: "Proof: the Xtendo Brand Designer",
+      proofTitle: "Proof: the design system at Xtendo",
       proof:
-        "At Xtendo Global I built a Gemini Gem trained on the brand manual that people outside design use to make posts, flyers and slides. I wrote its 11-page guide, and with AI in the workflow landing pages went from 4-5 days to 1 day.",
+        "At Xtendo Global I built a design system in Claude for my design team: faster pieces, better quality and fewer feedback rounds. I also made Canva templates for other areas, and with AI the whole webinar workflow went from 3-4 days to 1 day.",
       faq: [
         {
           q: "Which AI tool do you use?",
-          a: "Mainly Gemini Gems and Claude. I pick the one that fits the tools your company already uses.",
+          a: "Mainly Claude and Gemini. I pick the one that fits the tools your company already uses.",
         },
         {
           q: "Will the images really follow our brand?",
@@ -224,10 +224,10 @@ export const landings: Landing[] = [
       keyword: "manual de marca con IA",
       title: "Manual de marca con IA · Tu identidad corporativa en una herramienta de IA | Sebastián Jara",
       description:
-        "Convierto tu manual de marca o de identidad corporativa en una herramienta de IA (como una gema de Gemini) que crea piezas de marca a partir de una frase, con guía y prompt book. Caso real en una empresa de 1.700 personas.",
+        "Convierto tu manual de marca o de identidad corporativa en un asistente de IA que crea piezas de marca a partir de una frase, con guía y prompt book. Basado en el sistema de diseño que armé en Claude en una empresa de 1.700 personas.",
       headline: "Tu manual de marca, convertido en una herramienta de IA que cualquiera puede usar.",
       answer:
-        "La mayoría de las herramientas de IA ignoran tu marca. Entreno un asistente de IA (como una gema de Gemini) con tu manual de marca y tus logos oficiales, para que cualquiera en la empresa pida un posteo, un flyer o una presentación en una frase y reciba una imagen de marca. Después escribo la guía y capacito al equipo.",
+        "La mayoría de las herramientas de IA ignoran tu marca. Entreno un asistente de IA (en Claude o la herramienta que ya usen) con tu manual de marca y tus logos oficiales, para que cualquiera en la empresa pida un posteo, un flyer o una presentación en una frase y reciba una imagen de marca. Después escribo la guía y capacito al equipo.",
       points: [
         "Un asistente de IA entrenado con tu manual de marca y tus logos.",
         "Una fórmula de una frase que se usa desde el primer día.",
@@ -235,13 +235,13 @@ export const landings: Landing[] = [
         "Un checklist antes de publicar y un plan B con plantillas.",
         "Capacitación del equipo.",
       ],
-      proofTitle: "Prueba: el Diseñador de Marca Xtendo",
+      proofTitle: "Prueba: el sistema de diseño en Xtendo",
       proof:
-        "En Xtendo Global armé una gema de Gemini entrenada con el manual de marca que usa gente que no es de diseño para hacer posteos, flyers y presentaciones. Escribí su guía de 11 páginas, y con IA en el proceso las landing pages pasaron de 4-5 días a 1 día.",
+        "En Xtendo Global armé un sistema de diseño en Claude para mi equipo de diseño: piezas más rápidas, de mejor calidad y con menos rondas de cambios. También hice plantillas en Canva para otras áreas, y con IA todo el flujo de un webinar pasó de 3-4 días a 1 día.",
       faq: [
         {
           q: "¿Qué herramienta de IA usás?",
-          a: "Principalmente gemas de Gemini y Claude. Elijo la que encaja con las herramientas que tu empresa ya usa.",
+          a: "Principalmente Claude y Gemini. Elijo la que encaja con las herramientas que tu empresa ya usa.",
         },
         {
           q: "¿Las imágenes respetan de verdad la marca?",

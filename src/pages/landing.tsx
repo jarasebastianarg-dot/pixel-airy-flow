@@ -106,6 +106,7 @@ export function LandingPage() {
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{c.answer}</p>
         <a
           href="#contact"
+          data-cta="hero"
           className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-[var(--shadow-accent)]"
         >
           {c.cta}

@@ -22,6 +22,21 @@ export function NextProject({ current }: { current: CaseStudy["slug"] }) {
   const next = nextCase(current);
   return (
     <section className="border-t border-border/60">
+      <div className="mx-auto max-w-6xl px-6 pt-20 md:px-10 md:pt-24" data-cta="case_end">
+        <div className="rounded-3xl bg-foreground px-6 py-12 text-background md:px-12 md:py-16">
+          <h2 className="max-w-2xl text-3xl font-bold tracking-tight md:text-5xl">{tr("Want something like this for your brand?")}</h2>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-background/70 md:text-lg">
+            {tr("Tell me what you need and when. I'll reply with how I'd approach it and what it would cost.")}
+          </p>
+          <LocalLink
+            to="/#contact"
+            className="group mt-8 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-gradient-accent px-6 py-3 text-base font-semibold text-accent-foreground shadow-[var(--shadow-accent)] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+          >
+            {tr("Tell me about your project")}
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </LocalLink>
+        </div>
+      </div>
       <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-24">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>

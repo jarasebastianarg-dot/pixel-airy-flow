@@ -15,7 +15,7 @@ export default defineTool({
       location: "Buenos Aires, Argentina (remote)",
       focus: [
         "Brand manuals, templates and campaigns",
-        "Landing pages and email in HubSpot and Klaviyo",
+        "Landing pages and email in HubSpot",
         "Custom Shopify stores (Liquid, HTML, CSS)",
         "AI workflows with Claude and Gemini, and training teams to use them",
       ],

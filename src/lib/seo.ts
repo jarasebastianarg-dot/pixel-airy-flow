@@ -118,7 +118,6 @@ export const personSchema = {
     "Packaging design",
     "Landing page design",
     "HubSpot",
-    "Klaviyo",
     "Email marketing design",
     "Shopify",
     "Shopify Liquid development",
@@ -137,7 +136,7 @@ export const serviceSchema = {
   url: `${SITE_URL}/`,
   image: absoluteUrl(DEFAULT_OG_IMAGE),
   description:
-    "Freelance branding and design services by Sebastián Jara: brand identity, brand manuals and design systems, HubSpot and Klaviyo landing pages and emails, custom Shopify stores, and AI design workflows. Remote, in English and Spanish.",
+    "Freelance branding and design services by Sebastián Jara: brand identity, brand manuals and design systems, HubSpot landing pages and emails, custom Shopify stores, and AI design workflows. Remote, in English and Spanish.",
   founder: { "@id": PERSON_ID },
   email: EMAIL,
   address: { "@type": "PostalAddress", addressLocality: "Buenos Aires", addressCountry: "AR" },
@@ -159,7 +158,7 @@ export const serviceSchema = {
         description: "Logo systems, color, typography, brand guidelines and templates a whole company can use.",
       },
       {
-        name: "Landing pages and email in HubSpot and Klaviyo",
+        name: "Landing pages and email in HubSpot",
         url: `${SITE_URL}/services/landing-pages-email`,
         description: "Webinar and campaign landing pages, forms and email flows, designed and built.",
       },
