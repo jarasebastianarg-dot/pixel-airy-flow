@@ -154,6 +154,7 @@ export function ServicePage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#contact"
+              data-cta="hero"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-[var(--shadow-accent)] transition-transform hover:-translate-y-0.5"
             >
               {t.start}

@@ -11,7 +11,7 @@ const stack = [
   },
   {
     group: "Scale & Automate",
-    tools: ["HubSpot", "Klaviyo", "Email Automation", "Meta Ads", "Make"],
+    tools: ["HubSpot", "Email Automation", "Meta Ads", "Make"],
   },
   {
     group: "AI Models",

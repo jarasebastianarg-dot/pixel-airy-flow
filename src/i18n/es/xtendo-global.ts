@@ -133,7 +133,7 @@ export const xtendoGlobalEs: Record<string, string> = {
   "949 visits and 230 form submissions on all landing pages, Aug 1 to Dec 10, 2026.":
     "949 visitas y 230 envíos de formulario en todas las landings, del 1 de agosto al 10 de diciembre de 2026.",
   "1 day": "1 día",
-  "To build a landing page, down from 4 or 5": "Para armar una landing, antes eran 4 o 5",
+  "For a whole webinar workflow, down from 3 or 4": "Para todo el flujo de un webinar, antes eran 3 o 4",
   "Since I added AI to my workflow.": "Desde que sumé IA a mi forma de trabajo.",
   "Live landing pages": "Landings publicadas",
   "Peaks in demand webinar": "Webinar Picos de demanda",

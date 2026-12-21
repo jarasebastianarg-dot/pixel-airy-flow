@@ -202,7 +202,7 @@ export const landings: Landing[] = [
       ],
       proofTitle: "Proof: the Xtendo Brand Designer",
       proof:
-        "At Xtendo Global I built a Gemini Gem trained on the brand manual that people outside design use to make posts, flyers and slides. I wrote its 11-page guide, and with AI in the workflow landing pages went from 4-5 days to 1 day.",
+        "At Xtendo Global I built a Gemini Gem trained on the brand manual that people outside design use to make posts, flyers and slides. I wrote its 11-page guide, and with AI the whole webinar workflow went from 3-4 days to 1 day.",
       faq: [
         {
           q: "Which AI tool do you use?",
@@ -237,7 +237,7 @@ export const landings: Landing[] = [
       ],
       proofTitle: "Prueba: el Diseñador de Marca Xtendo",
       proof:
-        "En Xtendo Global armé una gema de Gemini entrenada con el manual de marca que usa gente que no es de diseño para hacer posteos, flyers y presentaciones. Escribí su guía de 11 páginas, y con IA en el proceso las landing pages pasaron de 4-5 días a 1 día.",
+        "En Xtendo Global armé una gema de Gemini entrenada con el manual de marca que usa gente que no es de diseño para hacer posteos, flyers y presentaciones. Escribí su guía de 11 páginas, y con IA todo el flujo de un webinar pasó de 3-4 días a 1 día.",
       faq: [
         {
           q: "¿Qué herramienta de IA usás?",

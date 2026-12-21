@@ -118,13 +118,13 @@ export const services: Service[] = [
   {
     slug: "shopify-stores",
     related: ["paw-royalty", "folkways", "b-way"],
-    tools: ["Shopify", "Liquid", "HTML / CSS", "Klaviyo"],
+    tools: ["Shopify", "Liquid", "HTML / CSS", "HubSpot"],
     serviceType: "Shopify store design and development",
     en: {
       name: "Shopify store design & development",
       title: "Shopify Store Design & Development · Freelance Shopify Designer | Sebastián Jara",
       description:
-        "Freelance Shopify designer and developer: I design and build your Shopify store from zero or redesign the one you have, coded in Liquid, with subscriptions, B2B wholesale and Klaviyo emails. Remote, in English and Spanish.",
+        "Freelance Shopify designer and developer: I design and build your Shopify store from zero or redesign the one you have, coded in Liquid, with subscriptions, B2B wholesale and HubSpot emails. Remote, in English and Spanish.",
       headline: "Shopify stores designed and built from scratch, around how your customers shop.",
       intro:
         "I design the store and code it myself in Shopify Liquid, HTML and CSS, without bought themes or a pile of apps. That means the store looks the way it was designed, loads fast and is easy for your team to run. I also set up the emails that bring customers back.",
@@ -138,7 +138,7 @@ export const services: Service[] = [
         "Theme coded in Liquid with native sections your team can edit.",
         "Store redesigns and rebuilds, including large catalogs.",
         "Subscribe & Save, product quizzes and B2B pricing for tagged customer accounts.",
-        "Klaviyo email flows and campaigns designed and coded.",
+        "Email flows and campaigns in HubSpot, designed and built.",
       ],
       proof:
         "I launched Paw Royalty's store from zero for the US market, with Subscribe & Save, a wellness quiz and a B2B wholesale portal. I rebuilt the store of Folkways, a wine shop with 2,000+ products, and replaced its cart, upsell and pop-up apps with native sections. At B-WAY I ran three Shopify stores for the US, Brazil and Argentina.",
@@ -165,7 +165,7 @@ export const services: Service[] = [
       name: "Diseño y armado de tiendas en Shopify",
       title: "Diseño de tiendas Shopify · Diseñador web Shopify freelance | Sebastián Jara",
       description:
-        "Diseñador web Shopify freelance: diseño y armo tu tienda Shopify desde cero o rediseño la que tenés, programada en Liquid, con suscripciones, venta mayorista B2B y emails en Klaviyo. Remoto, en español e inglés.",
+        "Diseñador web Shopify freelance: diseño y armo tu tienda Shopify desde cero o rediseño la que tenés, programada en Liquid, con suscripciones, venta mayorista B2B y emails en HubSpot. Remoto, en español e inglés.",
       headline: "Tiendas Shopify diseñadas y armadas desde cero, pensadas para cómo compran tus clientes.",
       intro:
         "Diseño la tienda y la programo yo en Shopify Liquid, HTML y CSS, sin temas comprados ni una pila de apps. Así la tienda se ve como se diseñó, carga rápido y es fácil de manejar para tu equipo. También armo los emails que hacen volver a los clientes.",
@@ -179,7 +179,7 @@ export const services: Service[] = [
         "Tema programado en Liquid con secciones nativas que tu equipo puede editar.",
         "Rediseño y rearmado de tiendas, incluso con catálogos grandes.",
         "Subscribe & Save, quizzes de producto y precios B2B para cuentas con tag.",
-        "Flujos y campañas de email en Klaviyo, diseñados y programados.",
+        "Flujos y campañas de email en HubSpot, diseñados y armados.",
       ],
       proof:
         "Lancé desde cero la tienda de Paw Royalty para Estados Unidos, con Subscribe & Save, un quiz de bienestar y un portal mayorista B2B. Rearmé la tienda de Folkways, una tienda de vinos con más de 2.000 productos, y reemplacé sus apps de carrito, upsell y pop-ups por secciones nativas. En B-WAY manejé tres tiendas Shopify para Estados Unidos, Brasil y Argentina.",
@@ -206,34 +206,34 @@ export const services: Service[] = [
   {
     slug: "landing-pages-email",
     related: ["xtendo-global", "paw-royalty", "folkways"],
-    tools: ["HubSpot", "Klaviyo", "Meta Ads", "Make"],
+    tools: ["HubSpot", "Meta Ads", "Make"],
     serviceType: "Landing page and email design",
     en: {
-      name: "Landing pages & email in HubSpot and Klaviyo",
+      name: "Landing pages & email in HubSpot",
       title: "HubSpot Landing Page & Email Designer · Freelance | Sebastián Jara",
       description:
-        "Freelance landing page and email designer for HubSpot and Klaviyo: webinar and campaign landing pages, forms and email flows, designed and built on your brand. Remote, in English and Spanish.",
-      headline: "Landing pages and emails in HubSpot and Klaviyo, designed and built on your brand.",
+        "Freelance landing page and email designer for HubSpot: webinar and campaign landing pages, forms and email flows, designed and built on your brand. Remote, in English and Spanish.",
+      headline: "Landing pages and emails in HubSpot, designed and built on your brand.",
       intro:
         "I design and build the pages and emails of your campaigns: the landing page with its form, the invitation and follow-up emails, and the social posts that send people there. All on the same brand system, so every campaign looks like the same company.",
       forWho: [
         "B2B companies that run webinars and campaigns in HubSpot.",
-        "E-commerce brands that sell through Klaviyo email flows.",
+        "E-commerce brands that sell through email flows.",
         "Marketing teams that need to launch campaigns faster without losing quality.",
       ],
       deliverables: [
         "Campaign and webinar landing pages with forms connected to your CRM.",
         "Invitation, reminder and follow-up emails.",
-        "Klaviyo flows: welcome, cart, cashback and subscription.",
+        "Email flows: welcome, cart, cashback and subscription.",
         "Reusable templates so your team can launch the next campaign on its own.",
         "Campaigns in several languages (Spanish, Portuguese, English).",
       ],
       proof:
-        "At Xtendo Global I design and build the webinar funnels in HubSpot. One invitation email reached a 48% open rate and a 20% click-through rate, and with AI a landing page now takes 1 day instead of 4 or 5. I also designed and coded the Klaviyo emails for Paw Royalty and Folkways.",
+        "At Xtendo Global I design and build the webinar funnels in HubSpot. One invitation email reached a 48% open rate and a 9.6% click rate (bots excluded), and with AI the whole webinar workflow (deck, landing page, emails, promo and post-webinar pieces) now takes 1 day instead of 3 or 4. I also designed and built the HubSpot emails for Paw Royalty and Folkways.",
       faq: [
         {
           q: "Do you design or also build the pages?",
-          a: "Both. I design them and build them directly in HubSpot or Klaviyo, so what goes live is exactly what was designed.",
+          a: "Both. I design them and build them directly in HubSpot, so what goes live is exactly what was designed.",
         },
         {
           q: "Can you make campaigns in Spanish and Portuguese?",
@@ -246,31 +246,31 @@ export const services: Service[] = [
       ],
     },
     es: {
-      name: "Landing pages y emails en HubSpot y Klaviyo",
+      name: "Landing pages y emails en HubSpot",
       title: "Diseñador de landing pages y emails en HubSpot · Freelance | Sebastián Jara",
       description:
-        "Diseñador freelance de landing pages y emails para HubSpot y Klaviyo: landings de webinars y campañas, formularios y flujos de email, diseñados y armados con tu marca. Remoto, en español e inglés.",
-      headline: "Landing pages y emails en HubSpot y Klaviyo, diseñados y armados con tu marca.",
+        "Diseñador freelance de landing pages y emails para HubSpot: landings de webinars y campañas, formularios y flujos de email, diseñados y armados con tu marca. Remoto, en español e inglés.",
+      headline: "Landing pages y emails en HubSpot, diseñados y armados con tu marca.",
       intro:
         "Diseño y armo las páginas y los emails de tus campañas: la landing con su formulario, los emails de invitación y seguimiento, y los posteos que llevan a la gente ahí. Todo con el mismo sistema de marca, para que cada campaña se vea como la misma empresa.",
       forWho: [
         "Empresas B2B que hacen webinars y campañas en HubSpot.",
-        "Marcas de e-commerce que venden con flujos de email en Klaviyo.",
+        "Marcas de e-commerce que venden con flujos de email.",
         "Equipos de marketing que necesitan lanzar campañas más rápido sin perder calidad.",
       ],
       deliverables: [
         "Landing pages de campañas y webinars con formularios conectados a tu CRM.",
         "Emails de invitación, recordatorio y seguimiento.",
-        "Flujos en Klaviyo: bienvenida, carrito, cashback y suscripción.",
+        "Flujos de email: bienvenida, carrito, cashback y suscripción.",
         "Plantillas reutilizables para que tu equipo lance la próxima campaña solo.",
         "Campañas en varios idiomas (español, portugués, inglés).",
       ],
       proof:
-        "En Xtendo Global diseño y armo los embudos de webinars en HubSpot. Un email de invitación llegó a 48% de apertura y 20% de clickthrough, y con IA una landing page ahora lleva 1 día en vez de 4 o 5. También diseñé y programé los emails en Klaviyo de Paw Royalty y Folkways.",
+        "En Xtendo Global diseño y armo los embudos de webinars en HubSpot. Un email de invitación llegó a 48% de apertura y 9,6% de clics (sin contar bots), y con IA todo el flujo de un webinar (presentación, landing, emails, piezas de promoción y post-webinar) ahora lleva 1 día en vez de 3 o 4. También diseñé y armé los emails en HubSpot de Paw Royalty y Folkways.",
       faq: [
         {
           q: "¿Diseñás o también armás las páginas?",
-          a: "Las dos cosas. Las diseño y las armo directamente en HubSpot o Klaviyo, así lo que sale publicado es exactamente lo que se diseñó.",
+          a: "Las dos cosas. Las diseño y las armo directamente en HubSpot, así lo que sale publicado es exactamente lo que se diseñó.",
         },
         {
           q: "¿Podés hacer campañas en español y portugués?",
@@ -309,7 +309,7 @@ export const services: Service[] = [
         "Team training sessions.",
       ],
       proof:
-        "At Xtendo Global I built the Xtendo Brand Designer: a Gemini Gem trained on the brand manual that anyone in the company can use to make posts, flyers and slides. I wrote its 11-page guide and a prompt book for my design team, and landing pages went from 4-5 days to 1 day.",
+        "At Xtendo Global I built the Xtendo Brand Designer: a Gemini Gem trained on the brand manual that anyone in the company can use to make posts, flyers and slides. I wrote its 11-page guide and a prompt book for my design team, and the whole webinar workflow went from 3-4 days to 1 day.",
       faq: [
         {
           q: "Do people need to know how to use AI?",
@@ -346,7 +346,7 @@ export const services: Service[] = [
         "Capacitaciones para el equipo.",
       ],
       proof:
-        "En Xtendo Global armé el Diseñador de Marca Xtendo: una gema de Gemini entrenada con el manual de marca que cualquiera en la empresa usa para hacer posteos, flyers y presentaciones. Escribí su guía de 11 páginas y un prompt book para mi equipo de diseño, y las landing pages pasaron de 4-5 días a 1 día.",
+        "En Xtendo Global armé el Diseñador de Marca Xtendo: una gema de Gemini entrenada con el manual de marca que cualquiera en la empresa usa para hacer posteos, flyers y presentaciones. Escribí su guía de 11 páginas y un prompt book para mi equipo de diseño, y todo el flujo de un webinar pasó de 3-4 días a 1 día.",
       faq: [
         {
           q: "¿La gente necesita saber usar IA?",

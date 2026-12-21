@@ -12,8 +12,8 @@ const capabilities = [
     area: "Retention",
     title: "Retention & Email Marketing",
     description:
-      "Automated Klaviyo CRM flows and campaigns that turn one-time buyers into repeat customers and maximize LTV.",
-    tags: ["Klaviyo", "Lifecycle", "LTV"],
+      "Email flows and campaigns designed and built in HubSpot: welcome, cart, cashback and subscription.",
+    tags: ["HubSpot", "Lifecycle", "Email"],
   },
   {
     area: "Identity",

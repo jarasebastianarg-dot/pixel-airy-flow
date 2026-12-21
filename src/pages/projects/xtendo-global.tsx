@@ -769,7 +769,7 @@ export function XtendoProject() {
               </motion.div>
               <motion.div variants={fadeUp} className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-8">
                 <p className="text-5xl font-bold tracking-tight tabular-nums text-accent-1 md:text-6xl">{tr("1 day")}</p>
-                <p className="mt-3 text-base font-semibold">{tr("To build a landing page, down from 4 or 5")}</p>
+                <p className="mt-3 text-base font-semibold">{tr("For a whole webinar workflow, down from 3 or 4")}</p>
                 <p className="mt-1 text-sm leading-snug text-muted-foreground">{tr("Since I added AI to my workflow.")}</p>
               </motion.div>
             </Reveal>
