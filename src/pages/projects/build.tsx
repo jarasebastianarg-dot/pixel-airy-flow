@@ -159,7 +159,7 @@ export function BuildProject() {
   const caseLabel = useCaseLabel("build");
 
   const meta = [
-    { label: "Role", value: "Brand identity (team of two)" },
+    { label: "Role", value: "Brand identity, with Tango Studio" },
     { label: "Year", value: "2026" },
     { label: "Scope", value: "Logo, visual identity, sales presentation" },
   ];
@@ -260,6 +260,12 @@ export function BuildProject() {
               className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg"
             >
               {tr("They asked us to show the creative side of the team. They didn't want to be seen as a company that only builds stands. They wanted people to see the design too.")}
+            </motion.p>
+            <motion.p
+              variants={fadeUp}
+              className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg"
+            >
+              {tr("I did this project with Tango Studio, the design studio I run as a team of two.")}
             </motion.p>
           </Reveal>
         </div>
@@ -439,7 +445,7 @@ export function BuildProject() {
           <div className="mt-24 md:mt-32">
             <Chapter index="06" title={tr("The brand video")}>
               <p>
-                {tr("A 64-second video in the new identity: construction, design, events and the \"we build\" lines, ending on the logo.")}
+                {tr("A 64-second video we made in the new identity: construction, design, events and the \"we build\" lines, ending on the logo.")}
               </p>
             </Chapter>
 
@@ -457,7 +463,7 @@ export function BuildProject() {
                     controls
                   />
                 </div>
-                <Caption>{tr("The brand video in the new identity.")}</Caption>
+                <Caption>{tr("The brand video, made by Tango Studio.")}</Caption>
               </motion.figure>
             </Reveal>
           </div>

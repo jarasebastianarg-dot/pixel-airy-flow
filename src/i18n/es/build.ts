@@ -10,7 +10,7 @@ export const buildEs: Record<string, string> = {
   "build is an Argentine company that designs and builds stands for fairs and events. We kept the essence of the logo they had and gave them a new one, a visual identity and a sales presentation that uses it.":
     "build es una empresa argentina que diseña y construye stands para ferias y eventos. Mantuvimos la esencia del logo que tenían y les dimos uno nuevo, una identidad visual y una presentación comercial que la usa.",
   "Role": "Rol",
-  "Brand identity (team of two)": "Identidad de marca (equipo de dos)",
+  "Brand identity, with Tango Studio": "Identidad de marca, con Tango Studio",
   "Year": "Año",
   "Scope": "Alcance",
   "Logo, visual identity, sales presentation": "Logo, identidad visual, presentación comercial",
@@ -21,6 +21,9 @@ export const buildEs: Record<string, string> = {
     "build lleva cada stand desde la idea al diseño, el render, la construcción, el evento y el desarmado. Tenían un logo que habían hecho ellos mismos. Era correcto y hablaba de construcción, con dos escuadras y una tipografía de catálogo, pero el diseño, que es lo que los diferencia, casi no se veía.",
   "They asked us to show the creative side of the team. They didn't want to be seen as a company that only builds stands. They wanted people to see the design too.":
     "Nos pidieron mostrar el lado creativo del equipo. No querían que los vieran como una empresa que solo construye stands. Querían que también se viera el diseño.",
+
+  "I did this project with Tango Studio, the design studio I run as a team of two.":
+    "Este proyecto lo hice con Tango Studio, el estudio de diseño que llevamos entre dos.",
 
   // What we did
   "What we did": "Qué hicimos",
@@ -88,10 +91,10 @@ export const buildEs: Record<string, string> = {
 
   // 06
   "The brand video": "El video de marca",
-  "A 64-second video in the new identity: construction, design, events and the \"we build\" lines, ending on the logo.":
-    "Un video de 64 segundos con la identidad nueva: construcción, diseño, eventos y las frases \"we build\", que termina en el logo.",
+  "A 64-second video we made in the new identity: construction, design, events and the \"we build\" lines, ending on the logo.":
+    "Un video de 64 segundos que hicimos con la identidad nueva: construcción, diseño, eventos y las frases \"we build\", que termina en el logo.",
   "build brand video": "Video de marca de build",
-  "The brand video in the new identity.": "El video de marca con la identidad nueva.",
+  "The brand video, made by Tango Studio.": "El video de marca, hecho por Tango Studio.",
 
   // What changed
   "What changed": "Qué cambió",
