@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LanguageProvider } from "../i18n/LanguageContext";
 import { langFromPath } from "../i18n/locale";
 import { listenForContactClicks } from "../lib/analytics";
+import { themeScript } from "../lib/theme";
 
 function NotFoundComponent() {
   return (
@@ -106,6 +107,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
+      // Applies a saved light theme before the first paint, so the page does not flash
+      { children: themeScript },
       {
         async: true,
         src: "https://www.googletagmanager.com/gtag/js?id=G-NHX7CSFHDW",
@@ -127,7 +130,7 @@ gtag('config', 'G-NHX7CSFHDW');`,
 function RootShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <html lang={langFromPath(pathname)} className="w-full [overflow-x:clip]">
+    <html lang={langFromPath(pathname)} suppressHydrationWarning className="w-full [overflow-x:clip]">
       <head>
         <HeadContent />
       </head>
