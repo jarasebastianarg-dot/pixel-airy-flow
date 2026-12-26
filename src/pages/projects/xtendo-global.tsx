@@ -428,7 +428,7 @@ export function XtendoProject() {
           <div className="mx-auto max-w-6xl px-6 pb-12 pt-14 md:px-10 md:pb-16 md:pt-20">
             <SectionLabel>Xtendo Global</SectionLabel>
             <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.04] tracking-tight [text-wrap:balance] md:text-6xl">
-              {tr("One brand system for 1,700+ people in 9 countries")}
+              {tr("One brand system for 1,700+ people in 16 countries")}
             </h1>
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
               {tr(
@@ -471,7 +471,7 @@ export function XtendoProject() {
             <Header title="A new logo, and a manual with only colors and fonts">
               <p>
                 {tr(
-                  "Xtendo Global is a B2B outsourcing and customer experience company with more than 1,700 employees in 9 countries. An outside agency designed the new logo and delivered a basic brand manual: the colors and the fonts, and little else.",
+                  "Xtendo Global is a B2B outsourcing and customer experience company with more than 1,700 employees in 16 countries. An outside agency designed the new logo and delivered a basic brand manual: the colors and the fonts, and little else.",
                 )}
               </p>
               <p>
@@ -803,7 +803,7 @@ export function XtendoProject() {
                 </motion.h2>
                 <motion.p variants={fadeUp} className="mt-6 text-base leading-relaxed text-background/70 md:text-lg">
                   {tr(
-                    "Sales, marketing, HR and internal communications now work from the same manual and the same templates, so a sales deck and a job post look like they come from the same company, in any of the 9 countries.",
+                    "Sales, marketing, HR and internal communications now work from the same manual and the same templates, so a sales deck and a job post look like they come from the same company, in any of the 16 countries.",
                   )}
                 </motion.p>
                 <motion.p variants={fadeUp} className="mt-4 text-base leading-relaxed text-background/70 md:text-lg">

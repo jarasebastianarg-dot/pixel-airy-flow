@@ -29,7 +29,7 @@ export const dictionary = {
       lead: "Logo, brand manual, landing page or Shopify store, and emails. One person from the idea to launch, with no hand-offs.",
       call: "or ask for a 20-minute call",
       proof:
-        "Today I lead the brand at Xtendo Global, a company of 1,700+ people in 9 countries. I have worked with brands in the US, Europe and Argentina.",
+        "Today I lead the brand at Xtendo Global, a company of 1,700+ people in 16 countries. I have worked with brands in the US, Europe and Argentina.",
       portraitAlt: "Portrait of Sebastián Jara",
     },
     band: ["Branding", "Web design", "AI automations"],
@@ -156,7 +156,7 @@ export const dictionary = {
     },
     about: {
       heading: "I'm Sebastián. I design brands and I build them too.",
-      bio: "I studied graphic and multimedia design at UADE. Today I lead brand and design at Xtendo Global, a B2B company with 1,700+ people in 9 countries, and I take freelance brand and e‑commerce projects.",
+      bio: "I studied graphic and multimedia design at UADE. Today I lead brand and design at Xtendo Global, a B2B company with 1,700+ people in 16 countries, and I take freelance brand and e‑commerce projects.",
       background: "My background on LinkedIn",
       cv: "Download CV",
     },
@@ -240,7 +240,7 @@ export const dictionary = {
         company: "Xtendo Global, remote",
         period: "Aug 2026 - Present",
         highlights: [
-          "Took over the company-wide rebrand halfway through and worked with the CEO on the logo decisions and messaging. B2B BPO and CX company, 1,700+ people, 9 countries.",
+          "Took over the company-wide rebrand halfway through and worked with the CEO on the logo decisions and messaging. B2B BPO and CX company, 1,700+ people, 16 countries.",
           "Wrote and designed the 45-page brand manual and a library of 15+ templates.",
           "Design and build the webinar landing pages and emails in HubSpot. With AI, the whole webinar workflow now takes 1 day instead of 3 or 4.",
           "Lead and train a team of 2 designers, including how to work with AI.",
@@ -334,7 +334,7 @@ export const dictionary = {
       lead: "Logo, manual, landing o tienda Shopify y emails. Una sola persona de la idea a la publicación, sin pasar el trabajo de mano en mano.",
       call: "o pedime una llamada de 20 minutos",
       proof:
-        "Hoy lidero la marca de Xtendo Global, una empresa de más de 1.700 personas en 9 países. Trabajé con marcas de Estados Unidos, Europa y Argentina.",
+        "Hoy lidero la marca de Xtendo Global, una empresa de más de 1.700 personas en 16 países. Trabajé con marcas de Estados Unidos, Europa y Argentina.",
       portraitAlt: "Retrato de Sebastián Jara",
     },
     band: ["Branding", "Diseño web", "AI automations"],
@@ -460,7 +460,7 @@ export const dictionary = {
     },
     about: {
       heading: "Soy Sebastián. Diseño marcas y también las construyo.",
-      bio: "Estudié diseño gráfico y multimedial en UADE. Hoy lidero marca y diseño en Xtendo Global, una empresa B2B con más de 1.700 personas en 9 países, y tomo proyectos freelance de marca y e‑commerce.",
+      bio: "Estudié diseño gráfico y multimedial en UADE. Hoy lidero marca y diseño en Xtendo Global, una empresa B2B con más de 1.700 personas en 16 países, y tomo proyectos freelance de marca y e‑commerce.",
       background: "Mi trayectoria en LinkedIn",
       cv: "Descargar CV",
     },
@@ -544,7 +544,7 @@ export const dictionary = {
         company: "Xtendo Global, remoto",
         period: "Ago 2026 - Actualidad",
         highlights: [
-          "Tomé el rebranding de la empresa a mitad de camino y trabajé con el CEO en las decisiones del logo y el mensaje. Empresa B2B de BPO y CX, más de 1.700 personas, 9 países.",
+          "Tomé el rebranding de la empresa a mitad de camino y trabajé con el CEO en las decisiones del logo y el mensaje. Empresa B2B de BPO y CX, más de 1.700 personas, 16 países.",
           "Escribí y diseñé el manual de marca de 45 páginas y una biblioteca de más de 15 plantillas.",
           "Diseño y armo en HubSpot las landing pages y los emails de los webinars. Con IA, todo el flujo de un webinar ahora lleva 1 día en lugar de 3 o 4.",
           "Lidero y capacito a un equipo de 2 diseñadores, también en cómo trabajar con IA.",

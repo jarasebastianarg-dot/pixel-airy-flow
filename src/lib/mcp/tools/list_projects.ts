@@ -8,7 +8,7 @@ const projects = [
     role: "Brand & Design Strategy Lead",
     headline: "Brand manual, sub-brand and HubSpot funnels for 1,700+ people",
     summary:
-      "Supervised the rebrand (logo by an external studio) and built the system around it: a 45-page brand manual, 15+ templates and motion across 9 countries. Also built the webinar funnels end to end in HubSpot: the demand peaks landing page brought in 24 leads (24.1% conversion).",
+      "Supervised the rebrand (logo by an external studio) and built the system around it: a 45-page brand manual, 15+ templates and motion across 16 countries. Also built the webinar funnels end to end in HubSpot: the demand peaks landing page brought in 24 leads (24.1% conversion).",
     stack: ["Brand Guidelines", "Templates", "Campaigns", "Motion", "Claude", "HubSpot"],
     url: "/projects/xtendo-global",
   },

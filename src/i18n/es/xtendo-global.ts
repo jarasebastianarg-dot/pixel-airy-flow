@@ -9,7 +9,7 @@ export const xtendoGlobalEs: Record<string, string> = {
   Inbox: "Bandeja de entrada",
 
   // Hero
-  "One brand system for 1,700+ people in 9 countries": "Un sistema de marca para más de 1.700 personas en 9 países",
+  "One brand system for 1,700+ people in 16 countries": "Un sistema de marca para más de 1.700 personas en 16 países",
   "I joined Xtendo halfway through its rebrand. I expanded the brand manual to 45 pages with the CEO and turned it into more than 15 templates that the whole company shares. I also built the webinar campaigns in HubSpot that bring in leads for sales.":
     "Entré a Xtendo con el rebranding a mitad de camino. Amplié el manual de marca a 45 páginas junto con el CEO y lo convertí en más de 15 plantillas que comparte toda la empresa. También armé en HubSpot las campañas de webinars que le traen leads a ventas.",
   Role: "Rol",
@@ -21,8 +21,8 @@ export const xtendoGlobalEs: Record<string, string> = {
 
   // The situation
   "A new logo, and a manual with only colors and fonts": "Un logo nuevo y un manual con solo colores y tipografías",
-  "Xtendo Global is a B2B outsourcing and customer experience company with more than 1,700 employees in 9 countries. An outside agency designed the new logo and delivered a basic brand manual: the colors and the fonts, and little else.":
-    "Xtendo Global es una empresa B2B de outsourcing y experiencia del cliente con más de 1.700 empleados en 9 países. Una agencia externa diseñó el logo nuevo y entregó un manual de marca básico: los colores, las tipografías y poco más.",
+  "Xtendo Global is a B2B outsourcing and customer experience company with more than 1,700 employees in 16 countries. An outside agency designed the new logo and delivered a basic brand manual: the colors and the fonts, and little else.":
+    "Xtendo Global es una empresa B2B de outsourcing y experiencia del cliente con más de 1.700 empleados en 16 países. Una agencia externa diseñó el logo nuevo y entregó un manual de marca básico: los colores, las tipografías y poco más.",
   "That was too thin for a company this size. There were no rules for slides, posts, job ads or emails, so each team made its own. Xtendo needed a look that held up on every platform and helped bring in leads.":
     "Para una empresa de ese tamaño no alcanzaba. No había reglas para presentaciones, posteos, avisos de empleo ni emails, así que cada equipo hacía los suyos. Xtendo necesitaba una imagen que se sostuviera en todas las plataformas y que ayudara a conseguir leads.",
 
@@ -141,8 +141,8 @@ export const xtendoGlobalEs: Record<string, string> = {
 
   // What changed
   "What changed": "Qué cambió",
-  "Sales, marketing, HR and internal communications now work from the same manual and the same templates, so a sales deck and a job post look like they come from the same company, in any of the 9 countries.":
-    "Ventas, marketing, RR. HH. y comunicación interna ahora trabajan con el mismo manual y las mismas plantillas, así que una presentación de ventas y un aviso de empleo se ven como de la misma empresa, en cualquiera de los 9 países.",
+  "Sales, marketing, HR and internal communications now work from the same manual and the same templates, so a sales deck and a job post look like they come from the same company, in any of the 16 countries.":
+    "Ventas, marketing, RR. HH. y comunicación interna ahora trabajan con el mismo manual y las mismas plantillas, así que una presentación de ventas y un aviso de empleo se ven como de la misma empresa, en cualquiera de los 16 países.",
   "The webinar landing pages bring leads to the sales team. The demand peaks landing brought in 24, more than any other landing between August and December. Across the whole HubSpot portal there were 61 leads in that period.":
     "Las landings de webinars le traen leads al equipo de ventas. La de picos de demanda trajo 24, más que cualquier otra landing entre agosto y diciembre. En todo el portal de HubSpot hubo 61 leads en ese período.",
   "Leads from the demand peaks landing, the most of any landing": "Leads de la landing de picos de demanda, la que más trajo",

@@ -21,14 +21,14 @@ const caseMeta: Record<
       description:
         "Case study: Xtendo Global had a new logo and a thin brand guide. I expanded it into a 45-page brand manual, turned it into 15+ templates for the whole company, and built the webinar funnels in HubSpot whose landing pages brought in leads.",
       socialTitle: "Xtendo Global: Brand & Design Strategy case study",
-      socialDescription: "How I turned a logo with no look into a brand system for 1,700+ people in 9 countries.",
+      socialDescription: "How I turned a logo with no look into a brand system for 1,700+ people in 16 countries.",
     },
     es: {
       title: "Xtendo Global: manual de marca, plantillas y landings en HubSpot | Sebastián Jara",
       description:
         "Caso de estudio: Xtendo Global tenía un logo nuevo y un manual pobre. Lo amplié a un manual de marca de 45 páginas, lo convertí en más de 15 plantillas para toda la empresa y armé en HubSpot los embudos de webinars, con landings que trajeron leads.",
       socialTitle: "Xtendo Global: caso de estrategia de marca y diseño",
-      socialDescription: "Cómo convertí un logo sin estética en un sistema de marca para más de 1.700 personas en 9 países.",
+      socialDescription: "Cómo convertí un logo sin estética en un sistema de marca para más de 1.700 personas en 16 países.",
     },
   },
   "paw-royalty": {

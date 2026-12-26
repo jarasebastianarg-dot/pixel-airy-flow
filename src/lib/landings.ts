@@ -41,7 +41,7 @@ export const landings: Landing[] = [
       keyword: "B2B branding",
       title: "B2B Branding Designer · Brand Systems for B2B Companies | Sebastián Jara",
       description:
-        "Freelance B2B branding designer: brand identity, brand manuals and templates for B2B companies with teams in several countries. Proven with a 1,700-person company in 9 countries.",
+        "Freelance B2B branding designer: brand identity, brand manuals and templates for B2B companies with teams in several countries. Proven with a 1,700-person company in 16 countries.",
       headline: "B2B branding for companies whose teams all need to look like one brand.",
       answer:
         "B2B branding is about consistency at scale: sales decks, proposals, webinars, social posts and emails made by different teams, in different countries, that still look like the same company. I design the identity, write the manual and build the templates and tools that keep it that way.",
@@ -53,7 +53,7 @@ export const landings: Landing[] = [
       ],
       proofTitle: "Proof: Xtendo Global",
       proof:
-        "Xtendo Global is a B2B company with 1,700+ people in 9 countries. I wrote its 45-page brand manual, built 15+ templates and the webinar funnels in HubSpot (one invitation email: 48% open rate), and built a design system in Claude so my design team makes on-brand pieces faster.",
+        "Xtendo Global is a B2B company with 1,700+ people in 16 countries. I wrote its 45-page brand manual, built 15+ templates and the webinar funnels in HubSpot (one invitation email: 48% open rate), and built a design system in Claude so my design team makes on-brand pieces faster.",
       faq: [
         {
           q: "How is B2B branding different from B2C branding?",
@@ -75,7 +75,7 @@ export const landings: Landing[] = [
       keyword: "branding para empresas B2B",
       title: "Branding para empresas B2B · Diseñador de marca freelance | Sebastián Jara",
       description:
-        "Branding para empresas B2B: identidad de marca, manual de marca y plantillas para empresas con equipos en varios países. Probado en una empresa de 1.700 personas en 9 países.",
+        "Branding para empresas B2B: identidad de marca, manual de marca y plantillas para empresas con equipos en varios países. Probado en una empresa de 1.700 personas en 16 países.",
       headline: "Branding para empresas B2B donde todos los equipos tienen que verse como una sola marca.",
       answer:
         "El branding B2B se trata de mantener la coherencia a gran escala: presentaciones de ventas, propuestas, webinars, posteos y emails hechos por distintos equipos, en distintos países, que igual se ven como la misma empresa. Diseño la identidad, escribo el manual y armo las plantillas y herramientas que lo sostienen.",
@@ -87,7 +87,7 @@ export const landings: Landing[] = [
       ],
       proofTitle: "Prueba: Xtendo Global",
       proof:
-        "Xtendo Global es una empresa B2B con más de 1.700 personas en 9 países. Escribí su manual de marca de 45 páginas, armé más de 15 plantillas y los embudos de webinars en HubSpot (un email de invitación: 48% de apertura) y armé un sistema de diseño en Claude para que mi equipo de diseño haga piezas de marca más rápido.",
+        "Xtendo Global es una empresa B2B con más de 1.700 personas en 16 países. Escribí su manual de marca de 45 páginas, armé más de 15 plantillas y los embudos de webinars en HubSpot (un email de invitación: 48% de apertura) y armé un sistema de diseño en Claude para que mi equipo de diseño haga piezas de marca más rápido.",
       faq: [
         {
           q: "¿En qué se diferencia el branding B2B del B2C?",
