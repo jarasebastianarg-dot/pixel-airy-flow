@@ -1,5 +1,7 @@
 /**
- * Native i18n dictionary for the home page. No external APIs.
+ * Native i18n dictionary: the home and the labels every page shares. No external APIs.
+ * The texts of each case and of the About page are in src/content, the services in src/lib/services.ts
+ * and the topics in src/lib/landings.ts.
  * Spanish keeps the industry terms people actually use in English
  * (landing page, email, Shopify, brand manager, etc.).
  */
@@ -77,6 +79,7 @@ export const dictionary = {
         "shopify-stores": "Shopify stores",
         "landing-pages-email": "Landing pages & email",
         "ai-design-workflows": "AI for teams",
+        "packaging-design": "Packaging",
       },
       items: {
         identity: {
@@ -157,7 +160,7 @@ export const dictionary = {
     about: {
       heading: "I'm Sebastián. I design brands and I build them too.",
       bio: "I studied graphic and multimedia design at UADE. Today I lead brand and design at Xtendo Global, a B2B company with 1,700+ people in 16 countries, and I take freelance brand and e‑commerce projects.",
-      background: "My background on LinkedIn",
+      background: "My full background",
       cv: "Download CV",
     },
     faq: {
@@ -233,83 +236,66 @@ export const dictionary = {
       topics: "Topics",
       legal: "Sebastián Jara. Buenos Aires, Argentina.",
     },
-    /* Not on the home: kept in both languages for the About page */
-    experience: [
-      {
-        role: "Brand & Design Strategy Lead",
-        company: "Xtendo Global, remote",
-        period: "Aug 2026 - Present",
-        highlights: [
-          "Took over the company-wide rebrand halfway through and worked with the CEO on the logo decisions and messaging. B2B BPO and CX company, 1,700+ people, 16 countries.",
-          "Wrote and designed the 45-page brand manual and a library of 15+ templates.",
-          "Design and build the webinar landing pages and emails in HubSpot. With AI, the whole webinar workflow now takes 1 day instead of 3 or 4.",
-          "Lead and train a team of 2 designers, including how to work with AI.",
-        ],
+    /* Every page except the home */
+    back: "Back to portfolio",
+    case: {
+      role: "Role",
+      year: "Year",
+      scope: "Scope",
+      early: "Want this for your brand? Tell me about your project",
+      start: "Starting point",
+      contribution: "What I did",
+      result: "Result",
+      before: "Before",
+      now: "Now",
+      next: "Next case",
+      fullPage: "See full page",
+      closeFullPage: "Close",
+    },
+    service: {
+      label: "Service",
+      seeCase: "See a related case",
+      tools: "Tools",
+      from: "From",
+      price: "Price",
+      time: "Timeline",
+      revisions: "Revisions",
+      note: "Prices in US dollars. 50% to start and 50% on delivery, with a signed contract.",
+      allPackages: "See the 3 packages",
+      forWho: "Who it’s for",
+      includes: "What’s included",
+      relatedCase: "Related case study",
+      fullCase: "See the full case study",
+      otherCases: "Other case studies",
+      viewCase: "View case study",
+      faq: "FAQ",
+      shortAnswer: "The short answer",
+      whatIDo: "What I do",
+      fullService: "See the full service",
+    },
+    closing: {
+      case: "Want something like this for your brand?",
+      service: "Tell me about your project.",
+      about: "Looking for someone like this for your team?",
+      body: "Everything is in writing before we start: what gets delivered, when, and what it costs.",
+      aboutBody: "Tell me about the role or the project and I’ll get back to you.",
+      aboutCta: "Write to me",
+      allPackages: "See the 3 packages",
+      services: {
+        "brand-identity": "See the identity service, from",
+        "shopify-stores": "See the Shopify store service, from",
+        "packaging-design": "See the packaging service, from",
       },
-      {
-        role: "Brand & E-commerce Designer",
-        company: "Freelance, remote",
-        period: "Oct 2025 - Present",
-        highlights: [
-          "Brand identity, UI/UX and Shopify stores for clients in the US and Argentina.",
-          "Landing pages for paid social campaigns, built with AI-assisted development.",
-        ],
-      },
-      {
-        role: "Brand Manager",
-        company: "B-WAY, Buenos Aires (hybrid)",
-        period: "Aug 2024 - Dec 2025",
-        highlights: [
-          "Led a 5-person marketing team: campaigns, content, paid media and launches.",
-          "Ran the Shopify stores and paid media for the US, Brazil and Argentina.",
-          "Designed and organized the stands for Barber Week Buenos Aires and Brazil, and trained the brand educators.",
-        ],
-      },
-      {
-        role: "Product & Packaging Designer",
-        company: "B-WAY, Buenos Aires",
-        period: "Nov 2023 - Aug 2024",
-        highlights: [
-          "Designed the packaging for the full product line and coordinated production with the factory in China.",
-          "Made the e-commerce visuals and social media assets. Promoted to Brand Manager after 9 months.",
-        ],
-      },
-      {
-        role: "Graphic Designer",
-        company: "Freelance, remote",
-        period: "2022 - 2023",
-        highlights: [
-          "Brand identities, social media content and web design for clients in different industries.",
-        ],
-      },
-    ],
-    credentials: [
-      {
-        title: "Bachelor's Degree in Graphic Design",
-        institution: "UADE (Universidad Argentina de la Empresa)",
-        period: "2019 - 2024",
-      },
-      {
-        title: "Bachelor's Degree in Multimedia & Interaction Design",
-        institution: "UADE (Universidad Argentina de la Empresa)",
-        period: "2020 - 2024",
-      },
-      {
-        title: "Foundations of Digital Marketing & E-commerce",
-        institution: "Google, professional certificate",
-        period: "2025",
-      },
-      {
-        title: "OPI 2.0, public speaking",
-        institution: "Franco Pisso",
-        period: "In progress",
-      },
-      {
-        title: "CAE, Certificate in Advanced English (C1)",
-        institution: "Cambridge",
-        period: "2018",
-      },
-    ],
+      call: "or ask for a 20-minute call",
+    },
+    error: {
+      notFound: "This page doesn’t exist.",
+      notFoundBody: "The address may have changed. My work and services are on the home page.",
+      failed: "This page didn’t load.",
+      failedBody: "Something went wrong on this side. Try again, or go back to the home page.",
+      retry: "Try again",
+      home: "Go to the home page",
+    },
   },
 
   es: {
@@ -381,6 +367,7 @@ export const dictionary = {
         "shopify-stores": "Tiendas Shopify",
         "landing-pages-email": "Landings y emails",
         "ai-design-workflows": "IA para equipos",
+        "packaging-design": "Packaging",
       },
       items: {
         identity: {
@@ -461,7 +448,7 @@ export const dictionary = {
     about: {
       heading: "Soy Sebastián. Diseño marcas y también las construyo.",
       bio: "Estudié diseño gráfico y multimedial en UADE. Hoy lidero marca y diseño en Xtendo Global, una empresa B2B con más de 1.700 personas en 16 países, y tomo proyectos freelance de marca y e‑commerce.",
-      background: "Mi trayectoria en LinkedIn",
+      background: "Mi trayectoria completa",
       cv: "Descargar CV",
     },
     faq: {
@@ -537,83 +524,66 @@ export const dictionary = {
       topics: "Temas",
       legal: "Sebastián Jara. Buenos Aires, Argentina.",
     },
-    /* Not on the home: kept in both languages for the About page */
-    experience: [
-      {
-        role: "Brand & Design Strategy Lead",
-        company: "Xtendo Global, remoto",
-        period: "Ago 2026 - Actualidad",
-        highlights: [
-          "Tomé el rebranding de la empresa a mitad de camino y trabajé con el CEO en las decisiones del logo y el mensaje. Empresa B2B de BPO y CX, más de 1.700 personas, 16 países.",
-          "Escribí y diseñé el manual de marca de 45 páginas y una biblioteca de más de 15 plantillas.",
-          "Diseño y armo en HubSpot las landing pages y los emails de los webinars. Con IA, todo el flujo de un webinar ahora lleva 1 día en lugar de 3 o 4.",
-          "Lidero y capacito a un equipo de 2 diseñadores, también en cómo trabajar con IA.",
-        ],
+    /* Every page except the home */
+    back: "Volver al portfolio",
+    case: {
+      role: "Rol",
+      year: "Año",
+      scope: "Alcance",
+      early: "¿Querés algo así para tu marca? Contame tu proyecto",
+      start: "Punto de partida",
+      contribution: "Mi aporte",
+      result: "Resultado",
+      before: "Antes",
+      now: "Ahora",
+      next: "Siguiente caso",
+      fullPage: "Ver completa",
+      closeFullPage: "Cerrar",
+    },
+    service: {
+      label: "Servicio",
+      seeCase: "Ver un caso relacionado",
+      tools: "Herramientas",
+      from: "Desde",
+      price: "Precio",
+      time: "Plazo",
+      revisions: "Cambios",
+      note: "Precios en dólares. 50% para empezar y 50% al entregar, con contrato firmado.",
+      allPackages: "Ver los 3 paquetes",
+      forWho: "Para quién es",
+      includes: "Qué incluye",
+      relatedCase: "Caso relacionado",
+      fullCase: "Ver el caso completo",
+      otherCases: "Otros casos",
+      viewCase: "Ver caso",
+      faq: "Preguntas frecuentes",
+      shortAnswer: "La respuesta corta",
+      whatIDo: "Qué hago",
+      fullService: "Ver el servicio completo",
+    },
+    closing: {
+      case: "¿Querés algo así para tu marca?",
+      service: "Contame tu proyecto.",
+      about: "¿Buscás a alguien así para tu equipo?",
+      body: "Todo queda por escrito antes de empezar: qué se entrega, en qué fecha y cuánto cuesta.",
+      aboutBody: "Contame del puesto o del proyecto y te respondo.",
+      aboutCta: "Escribime",
+      allPackages: "Ver los 3 paquetes",
+      services: {
+        "brand-identity": "Ver el servicio de identidad, desde",
+        "shopify-stores": "Ver el servicio de tiendas Shopify, desde",
+        "packaging-design": "Ver el servicio de packaging, desde",
       },
-      {
-        role: "Brand & E-commerce Designer",
-        company: "Freelance, remoto",
-        period: "Oct 2025 - Actualidad",
-        highlights: [
-          "Identidad de marca, UI/UX y tiendas en Shopify para clientes de Estados Unidos y Argentina.",
-          "Landing pages para campañas pagas en redes, armadas con desarrollo asistido por IA.",
-        ],
-      },
-      {
-        role: "Brand Manager",
-        company: "B-WAY, Buenos Aires (híbrido)",
-        period: "Ago 2024 - Dic 2025",
-        highlights: [
-          "Lideré un equipo de marketing de 5 personas: campañas, contenido, pauta y lanzamientos.",
-          "Manejé las tiendas en Shopify y la pauta para Estados Unidos, Brasil y Argentina.",
-          "Diseñé y organicé los stands de Barber Week Buenos Aires y Brasil, y capacité a los educadores de la marca.",
-        ],
-      },
-      {
-        role: "Diseñador de producto y packaging",
-        company: "B-WAY, Buenos Aires",
-        period: "Nov 2023 - Ago 2024",
-        highlights: [
-          "Diseñé el packaging de toda la línea de productos y coordiné la producción con la fábrica en China.",
-          "Hice las piezas para el e-commerce y las redes. A los 9 meses me ascendieron a Brand Manager.",
-        ],
-      },
-      {
-        role: "Diseñador gráfico",
-        company: "Freelance, remoto",
-        period: "2022 - 2023",
-        highlights: [
-          "Identidades de marca, contenido para redes y diseño web para clientes de distintos rubros.",
-        ],
-      },
-    ],
-    credentials: [
-      {
-        title: "Licenciatura en Diseño Gráfico",
-        institution: "UADE (Universidad Argentina de la Empresa)",
-        period: "2019 - 2024",
-      },
-      {
-        title: "Licenciatura en Diseño Multimedial y de Interacción",
-        institution: "UADE (Universidad Argentina de la Empresa)",
-        period: "2020 - 2024",
-      },
-      {
-        title: "Fundamentos de Marketing Digital y E-commerce",
-        institution: "Google, certificado profesional",
-        period: "2025",
-      },
-      {
-        title: "OPI 2.0, oratoria",
-        institution: "Franco Pisso",
-        period: "En curso",
-      },
-      {
-        title: "CAE, Certificate in Advanced English (C1)",
-        institution: "Cambridge",
-        period: "2018",
-      },
-    ],
+      call: "o pedime una llamada de 20 minutos",
+    },
+    error: {
+      notFound: "Esta página no existe.",
+      notFoundBody: "Puede que la dirección haya cambiado. Mis trabajos y servicios están en la página de inicio.",
+      failed: "Esta página no cargó.",
+      failedBody: "Algo falló de este lado. Probá de nuevo o volvé al inicio.",
+      retry: "Probar de nuevo",
+      home: "Ir al inicio",
+    },
   },
 };
 

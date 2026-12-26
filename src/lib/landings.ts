@@ -1,5 +1,5 @@
 import type { CaseStudy } from "@/lib/caseStudies";
-import type { Service } from "@/lib/services";
+import type { FeaturedCopy, Service } from "@/lib/services";
 
 /**
  * Short landing pages, each built around ONE real search (from Google's
@@ -17,16 +17,16 @@ type LandingCopy = {
   headline: string;
   answer: string;
   points: string[];
-  proofTitle: string;
-  proof: string;
+  featured: FeaturedCopy;
   faq: { q: string; a: string }[];
-  cta: string;
 };
 
 export type Landing = {
   id: "b2b-branding" | "brand-guidelines" | "ai-brand-guidelines";
   service: Service["slug"];
-  cases: CaseStudy["slug"][];
+  featured: CaseStudy["slug"];
+  /** Other cases, under the featured one */
+  related: CaseStudy["slug"][];
   en: LandingCopy;
   es: LandingCopy;
 };
@@ -35,29 +35,34 @@ export const landings: Landing[] = [
   {
     id: "b2b-branding",
     service: "brand-identity",
-    cases: ["xtendo-global", "elevate-local"],
+    featured: "xtendo-global",
+    related: ["build", "elevate-local"],
     en: {
       path: "/b2b-branding",
       keyword: "B2B branding",
-      title: "B2B Branding Designer · Brand Systems for B2B Companies | Sebastián Jara",
+      title: "B2B Branding Designer | Sebastián Jara",
       description:
-        "Freelance B2B branding designer: brand identity, brand manuals and templates for B2B companies with teams in several countries. Proven with a 1,700-person company in 16 countries.",
-      headline: "B2B branding for companies whose teams all need to look like one brand.",
+        "I design identity, brand manuals and templates for B2B companies, so sales, HR and marketing all look like the same brand. See the Xtendo Global case.",
+      headline: "B2B branding: identity, manual and templates for all your teams.",
       answer:
-        "B2B branding is about consistency at scale: sales decks, proposals, webinars, social posts and emails made by different teams, in different countries, that still look like the same company. I design the identity, write the manual and build the templates and tools that keep it that way.",
+        "In a B2B company, lots of teams make decks, proposals, webinars and emails. B2B branding sets how they should look, so clients recognize the same company everywhere. I design the identity, write the manual and make the templates each team uses.",
       points: [
         "A visual identity and brand manual written for non-designers.",
         "Templates for the pieces B2B teams use most: decks, case studies, ebooks, webinar posts.",
         "Landing pages and emails in HubSpot on the same system.",
-        "AI tools so sales and HR can create on-brand pieces on their own.",
+        "An AI design system so the team produces faster.",
       ],
-      proofTitle: "Proof: Xtendo Global",
-      proof:
-        "Xtendo Global is a B2B company with 1,700+ people in 16 countries. I wrote its 45-page brand manual, built 15+ templates and the webinar funnels in HubSpot (one invitation email: 48% open rate), and built a design system in Claude so my design team makes on-brand pieces faster.",
+      featured: {
+        title: "The brand system for Xtendo Global, a B2B company of 1,700+ people",
+        start: "A new logo, a basic manual and every piece made from scratch.",
+        contribution: "A 45-page manual, 15+ templates and the webinars in HubSpot.",
+        result:
+          "Other teams edit their own pieces in Canva, using templates that are already on brand.",
+      },
       faq: [
         {
           q: "How is B2B branding different from B2C branding?",
-          a: "In B2B the brand lives in sales material, proposals, events and long buying cycles, and it's used by many teams. The system has to be easy to apply by people who aren't designers.",
+          a: "In B2B, the brand mostly shows up in sales material, proposals and events, and the people making those pieces aren't designers. So the templates and rules have to be easy to use.",
         },
         {
           q: "Do you work with B2B companies outside Argentina?",
@@ -68,30 +73,34 @@ export const landings: Landing[] = [
           a: "Yes. I design and build landing pages and emails in HubSpot on the same brand system.",
         },
       ],
-      cta: "Tell me about your B2B brand",
     },
     es: {
       path: "/es/branding-para-empresas-b2b",
       keyword: "branding para empresas B2B",
-      title: "Branding para empresas B2B · Diseñador de marca freelance | Sebastián Jara",
+      title: "Branding para empresas B2B | Sebastián Jara",
       description:
-        "Branding para empresas B2B: identidad de marca, manual de marca y plantillas para empresas con equipos en varios países. Probado en una empresa de 1.700 personas en 16 países.",
-      headline: "Branding para empresas B2B donde todos los equipos tienen que verse como una sola marca.",
+        "Diseño la identidad, el manual de marca y las plantillas de empresas B2B, para que ventas, RR. HH. y marketing se vean como una sola marca. Mirá el caso Xtendo.",
+      headline:
+        "Branding para empresas B2B: identidad, manual y plantillas para todos los equipos.",
       answer:
-        "El branding B2B se trata de mantener la coherencia a gran escala: presentaciones de ventas, propuestas, webinars, posteos y emails hechos por distintos equipos, en distintos países, que igual se ven como la misma empresa. Diseño la identidad, escribo el manual y armo las plantillas y herramientas que lo sostienen.",
+        "En una empresa B2B, muchos equipos hacen presentaciones, propuestas, webinars y emails. El branding B2B define cómo tienen que verse para que el cliente reconozca a la misma empresa en todos lados. Diseño la identidad, escribo el manual y armo las plantillas que usa cada equipo.",
       points: [
         "Una identidad visual y un manual de marca escrito para gente que no es diseñadora.",
         "Plantillas para lo que más usan los equipos B2B: presentaciones, casos de éxito, ebooks, posteos de webinars.",
         "Landing pages y emails en HubSpot con el mismo sistema.",
-        "Herramientas de IA para que ventas y RR.HH. hagan piezas de marca por su cuenta.",
+        "Un sistema de diseño con IA para que el equipo produzca más rápido.",
       ],
-      proofTitle: "Prueba: Xtendo Global",
-      proof:
-        "Xtendo Global es una empresa B2B con más de 1.700 personas en 16 países. Escribí su manual de marca de 45 páginas, armé más de 15 plantillas y los embudos de webinars en HubSpot (un email de invitación: 48% de apertura) y armé un sistema de diseño en Claude para que mi equipo de diseño haga piezas de marca más rápido.",
+      featured: {
+        title: "El sistema de marca de Xtendo Global, una empresa B2B de más de 1.700 personas",
+        start: "Un logo nuevo, un manual básico y cada pieza hecha de cero.",
+        contribution: "Un manual de 45 páginas, más de 15 plantillas y los webinars en HubSpot.",
+        result:
+          "Las otras áreas editan sus propias piezas en Canva, con plantillas que ya tienen la marca.",
+      },
       faq: [
         {
           q: "¿En qué se diferencia el branding B2B del B2C?",
-          a: "En B2B la marca vive en material de ventas, propuestas, eventos y ciclos de compra largos, y la usan muchos equipos. El sistema tiene que ser fácil de aplicar por gente que no es diseñadora.",
+          a: "En B2B la marca aparece sobre todo en material de ventas, propuestas y eventos, y las piezas las hacen personas que no son diseñadoras. Por eso las plantillas y las reglas tienen que ser fáciles de usar.",
         },
         {
           q: "¿Trabajás con empresas B2B fuera de Argentina?",
@@ -102,22 +111,22 @@ export const landings: Landing[] = [
           a: "Sí. Diseño y armo landing pages y emails en HubSpot con el mismo sistema de marca.",
         },
       ],
-      cta: "Contame sobre tu marca B2B",
     },
   },
   {
     id: "brand-guidelines",
     service: "brand-identity",
-    cases: ["xtendo-global", "elevate-local"],
+    featured: "xtendo-global",
+    related: ["elevate-local", "build"],
     en: {
       path: "/brand-guidelines-design",
       keyword: "brand guidelines designer",
-      title: "Brand Guidelines Designer · Brand Manuals Your Team Will Use | Sebastián Jara",
+      title: "Brand Guidelines Designer | Sebastián Jara",
       description:
-        "Freelance brand guidelines designer: brand manuals with logo, color, typography, voice, photography and templates, written so your whole team can apply them. Examples from real projects.",
-      headline: "Brand guidelines your team will actually open and use.",
+        "I design brand guidelines with real examples and ready-to-use templates: logo, color, type, voice and photography. See a 45-page manual I made.",
+      headline: "I design brand guidelines with real examples and templates.",
       answer:
-        "Brand guidelines (or a brand manual) are the rules that make every piece look like the same brand: how to use the logo, colors, type, photos and tone of voice. I design them as a practical document with real examples and templates, not a PDF that nobody opens.",
+        "Brand guidelines, or a brand manual, explain how to use the logo, colors, type, photos and tone of voice. I show each rule with a real example and include templates, so anyone on your team can make a piece without having to ask.",
       points: [
         "Logo: versions, safe area, minimum size and incorrect uses.",
         "Color and typography with exact values for screen and print.",
@@ -125,9 +134,14 @@ export const landings: Landing[] = [
         "Co-branding and sub-brands.",
         "Ready-to-use templates for the pieces your team makes most.",
       ],
-      proofTitle: "Proof: a 45-page brand manual",
-      proof:
-        "For Xtendo Global I wrote a 45-page brand manual with the CEO, covering logo, color, type, voice, photography, web, social media and co-branding, plus a 9-page manual for its sub-brand Talent Solutions. You can browse pages of both in the case study.",
+      featured: {
+        title: "The 45-page brand manual for Xtendo Global",
+        start: "An agency had delivered the logo and a basic manual.",
+        contribution:
+          "I expanded it with the CEO: color, type, tone of voice, photography, web, social media and co-branding.",
+        result:
+          "Any team can look up how to use the brand. You can see several pages in the case study.",
+      },
       faq: [
         {
           q: "What's the difference between brand guidelines and a brand manual?",
@@ -142,17 +156,16 @@ export const landings: Landing[] = [
           a: "Yes. The manual comes with templates for the pieces your team uses most, so the rules are easy to follow.",
         },
       ],
-      cta: "Start your brand guidelines",
     },
     es: {
       path: "/es/manual-de-identidad-corporativa",
       keyword: "manual de identidad corporativa",
-      title: "Manual de identidad corporativa y manual de marca · Diseño freelance | Sebastián Jara",
+      title: "Diseño de manual de identidad corporativa | Sebastián Jara",
       description:
-        "Diseño de manual de identidad corporativa (manual de marca): logo, colores, tipografía, tono de voz, fotografía y plantillas, escrito para que todo el equipo lo pueda aplicar. Ejemplos reales.",
-      headline: "Un manual de identidad corporativa que tu equipo de verdad abre y usa.",
+        "Diseño manuales de identidad corporativa con ejemplos y plantillas: logo, colores, tipografía, tono de voz y fotos. Mirá un manual de 45 páginas que hice.",
+      headline: "Diseño manuales de identidad corporativa con ejemplos y plantillas.",
       answer:
-        "El manual de identidad corporativa (o manual de marca) son las reglas que hacen que cada pieza se vea como la misma marca: cómo usar el logo, los colores, la tipografía, las fotos y el tono de voz. Lo diseño como un documento práctico, con ejemplos reales y plantillas, no un PDF que nadie abre.",
+        "El manual de identidad corporativa, o manual de marca, explica cómo usar el logo, los colores, la tipografía, las fotos y el tono de voz. Muestro cada regla con un ejemplo real e incluyo plantillas, para que cualquiera de tu equipo pueda hacer una pieza sin preguntar.",
       points: [
         "Logo: versiones, área de resguardo, tamaño mínimo y usos incorrectos.",
         "Colores y tipografía con valores exactos para pantalla e impresión.",
@@ -160,9 +173,14 @@ export const landings: Landing[] = [
         "Co-branding y sub-marcas.",
         "Plantillas listas para las piezas que más hace tu equipo.",
       ],
-      proofTitle: "Prueba: un manual de marca de 45 páginas",
-      proof:
-        "Para Xtendo Global escribí con el CEO un manual de marca de 45 páginas que cubre logo, color, tipografía, tono de voz, fotografía, web, redes y co-branding, más un manual de 9 páginas para su sub-marca Talent Solutions. Podés ver páginas de los dos en el caso.",
+      featured: {
+        title: "El manual de marca de Xtendo Global, de 45 páginas",
+        start: "Una agencia había entregado el logo y un manual básico.",
+        contribution:
+          "Lo amplié con el CEO: color, tipografía, tono de voz, fotos, web, redes y co-branding.",
+        result:
+          "Cualquier área puede consultar cómo se usa la marca. En el caso podés ver varias páginas.",
+      },
       faq: [
         {
           q: "¿Cuál es la diferencia entre manual de identidad corporativa y manual de marca?",
@@ -177,82 +195,87 @@ export const landings: Landing[] = [
           a: "Sí. El manual viene con plantillas para las piezas que más usa tu equipo, así las reglas son fáciles de seguir.",
         },
       ],
-      cta: "Empezar tu manual de marca",
     },
   },
   {
     id: "ai-brand-guidelines",
     service: "ai-design-workflows",
-    cases: ["xtendo-global"],
+    featured: "xtendo-global",
+    related: [],
     en: {
       path: "/ai-brand-guidelines",
       keyword: "AI brand guidelines",
-      title: "AI Brand Guidelines · Turn Your Brand Manual into an AI Tool | Sebastián Jara",
+      title: "AI Brand Guidelines for Your Team | Sebastián Jara",
       description:
-        "AI brand guidelines for teams: I turn your brand manual into an AI assistant that creates on-brand pieces from one sentence, plus a guide and a prompt book. Based on the design system I built in Claude at a 1,700-person company.",
-      headline: "AI brand guidelines: your brand manual, turned into a tool anyone can use.",
+        "I turn your brand manual into an AI design system with prompts and templates, so your team makes on-brand pieces with fewer corrections. See a real case.",
+      headline: "I turn your brand guidelines into an AI design system.",
       answer:
-        "Most AI image tools ignore your brand. I train an AI assistant (in Claude or the tool you already use) on your brand manual and official logos, so anyone in the company can ask for a post, flyer or slide in one sentence and get an on-brand image back. Then I write the guide and train the team.",
+        "I turn the rules in your manual into instructions AI can follow, and add prompts and templates. Your team uses it to make pieces that already follow the brand, with fewer rounds of changes.",
       points: [
-        "An AI assistant trained on your brand manual and logos.",
-        "A one-sentence formula people can use from day one.",
-        "A prompt book with visual rules for your designers.",
-        "A checklist before publishing and a plan B with templates.",
+        "An AI design system built on your guidelines and logos.",
+        "Visual rules and ready-to-use prompts for your designers.",
+        "Templates for pieces where AI isn’t the right tool.",
         "Team training.",
       ],
-      proofTitle: "Proof: the design system at Xtendo",
-      proof:
-        "At Xtendo Global I built a design system in Claude for my design team: faster pieces, better quality and fewer feedback rounds. I also made Canva templates for other areas, and with AI the whole webinar workflow went from 3-4 days to 1 day.",
+      featured: {
+        title: "An AI design system for the team at Xtendo Global",
+        start: "A new brand, with every piece designed from scratch.",
+        contribution:
+          "I turned the manual’s rules into a system in Claude and trained the designers on the team.",
+        result:
+          "They make pieces with AI that already follow the brand, so there’s less to correct.",
+      },
       faq: [
         {
-          q: "Which AI tool do you use?",
-          a: "Mainly Claude and Gemini. I pick the one that fits the tools your company already uses.",
+          q: "Does AI design for you?",
+          a: "No. The ideas and decisions are mine. I use AI to work faster and to help the team follow the brand rules.",
         },
         {
-          q: "Will the images really follow our brand?",
-          a: "They're based on your manual and official logos, and the guide includes a checklist before publishing. For pieces where AI isn't the right tool, there are editable templates.",
+          q: "Which AI tools do you use?",
+          a: "Mostly Claude. I pick whatever fits the tools your company already uses.",
         },
         {
           q: "Do we need a brand manual first?",
-          a: "It helps a lot. If you don't have one, I can write it first and build the AI tool on top of it.",
+          a: "It helps a lot. If you don’t have one, I write it first and build the system on top of it.",
         },
       ],
-      cta: "Build your AI brand tool",
     },
     es: {
       path: "/es/manual-de-marca-con-ia",
       keyword: "manual de marca con IA",
-      title: "Manual de marca con IA · Tu identidad corporativa en una herramienta de IA | Sebastián Jara",
+      title: "Manual de marca con IA para tu equipo | Sebastián Jara",
       description:
-        "Convierto tu manual de marca o de identidad corporativa en un asistente de IA que crea piezas de marca a partir de una frase, con guía y prompt book. Basado en el sistema de diseño que armé en Claude en una empresa de 1.700 personas.",
-      headline: "Tu manual de marca, convertido en una herramienta de IA que cualquiera puede usar.",
+        "Convierto tu manual de marca en un sistema de diseño con IA, con prompts y plantillas, para que tu equipo haga piezas con menos correcciones.",
+      headline: "Convierto tu manual de marca en un sistema de diseño con IA.",
       answer:
-        "La mayoría de las herramientas de IA ignoran tu marca. Entreno un asistente de IA (en Claude o la herramienta que ya usen) con tu manual de marca y tus logos oficiales, para que cualquiera en la empresa pida un posteo, un flyer o una presentación en una frase y reciba una imagen de marca. Después escribo la guía y capacito al equipo.",
+        "Paso las reglas de tu manual a instrucciones que la IA puede seguir, y le sumo prompts y plantillas. Tu equipo lo usa para hacer piezas que ya respetan la marca, con menos rondas de cambios.",
       points: [
-        "Un asistente de IA entrenado con tu manual de marca y tus logos.",
-        "Una fórmula de una frase que se usa desde el primer día.",
-        "Un prompt book con reglas visuales para tus diseñadores.",
-        "Un checklist antes de publicar y un plan B con plantillas.",
+        "Un sistema de diseño con IA armado sobre tu manual y tus logos.",
+        "Reglas visuales y prompts listos para tus diseñadores.",
+        "Plantillas para las piezas donde la IA no es la herramienta indicada.",
         "Capacitación del equipo.",
       ],
-      proofTitle: "Prueba: el sistema de diseño en Xtendo",
-      proof:
-        "En Xtendo Global armé un sistema de diseño en Claude para mi equipo de diseño: piezas más rápidas, de mejor calidad y con menos rondas de cambios. También hice plantillas en Canva para otras áreas, y con IA todo el flujo de un webinar pasó de 3-4 días a 1 día.",
+      featured: {
+        title: "Un sistema de diseño con IA para el equipo de Xtendo Global",
+        start: "Una marca nueva, y cada pieza se diseñaba de cero.",
+        contribution:
+          "Pasé las reglas del manual a un sistema en Claude y capacité a los diseñadores del equipo.",
+        result: "Hacen piezas con IA que ya respetan la marca, y necesitan menos correcciones.",
+      },
       faq: [
         {
-          q: "¿Qué herramienta de IA usás?",
-          a: "Principalmente Claude y Gemini. Elijo la que encaja con las herramientas que tu empresa ya usa.",
+          q: "¿La IA diseña por vos?",
+          a: "No. Las ideas y las decisiones son mías. Uso la IA para producir más rápido y para que el equipo respete las reglas de la marca.",
         },
         {
-          q: "¿Las imágenes respetan de verdad la marca?",
-          a: "Se basan en tu manual y tus logos oficiales, y la guía incluye un checklist antes de publicar. Para las piezas donde la IA no es la herramienta indicada, hay plantillas editables.",
+          q: "¿Qué herramientas de IA usás?",
+          a: "Principalmente Claude. Elijo la que encaja con lo que tu empresa ya usa.",
         },
         {
           q: "¿Necesitamos tener un manual de marca antes?",
-          a: "Ayuda mucho. Si no tienen uno, puedo escribirlo primero y armar la herramienta de IA sobre esa base.",
+          a: "Ayuda mucho. Si no tienen uno, lo escribo primero y armo el sistema sobre esa base.",
         },
       ],
-      cta: "Armar tu herramienta de marca con IA",
     },
   },
 ];

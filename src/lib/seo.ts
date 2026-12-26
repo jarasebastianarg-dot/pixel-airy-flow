@@ -96,7 +96,7 @@ export const personSchema = {
   email: `mailto:${EMAIL}`,
   jobTitle: "Brand & Design Strategy Lead",
   description:
-    "Brand and design strategist from Buenos Aires, Argentina. Creates brand identities, brand manuals and design systems, and builds the HubSpot landing pages, emails and Shopify stores that put them to work, using AI to work faster.",
+    "Brand, packaging and Shopify designer from Buenos Aires, Argentina. Designs brand identities, brand manuals and packaging, and builds the Shopify stores, HubSpot landing pages and emails that use them. Leads brand and design at Xtendo Global and takes freelance projects.",
   worksFor: { "@type": "Organization", name: "Xtendo Global" },
   address: { "@type": "PostalAddress", addressLocality: "Buenos Aires", addressCountry: "AR" },
   knowsLanguage: ["es", "en"],
@@ -116,6 +116,7 @@ export const personSchema = {
     "Brand guidelines and brand manuals",
     "Visual identity",
     "Packaging design",
+    "Label design",
     "Landing page design",
     "HubSpot",
     "Email marketing design",
@@ -132,11 +133,11 @@ export const personSchema = {
 export const serviceSchema = {
   "@type": "ProfessionalService",
   "@id": SERVICE_ID,
-  name: "Sebastián Jara · Brand & Design Strategy",
+  name: "Sebastián Jara · Brand identity, packaging and Shopify stores",
   url: `${SITE_URL}/`,
   image: absoluteUrl(DEFAULT_OG_IMAGE),
   description:
-    "Freelance branding and design services by Sebastián Jara: brand identity, brand manuals and design systems, HubSpot landing pages and emails, custom Shopify stores, and AI design workflows. Remote, in English and Spanish.",
+    "Freelance design by Sebastián Jara for product brands, Shopify stores, agencies and B2B companies: brand identity, brand manuals, packaging, custom Shopify stores, and landing pages and emails in HubSpot. Remote, in English and Spanish.",
   founder: { "@id": PERSON_ID },
   email: EMAIL,
   address: { "@type": "PostalAddress", addressLocality: "Buenos Aires", addressCountry: "AR" },
@@ -170,7 +171,12 @@ export const serviceSchema = {
       {
         name: "AI design workflows",
         url: `${SITE_URL}/services/ai-design-workflows`,
-        description: "Tools and training so a team can create on-brand pieces faster with Claude and Gemini.",
+        description: "An AI design system built on your brand manual, with prompts, templates and training for your team.",
+      },
+      {
+        name: "Packaging and label design",
+        url: `${SITE_URL}/services/packaging-design`,
+        description: "Boxes and labels for a whole product line, with print-ready files and proofs reviewed with the printer or factory.",
       },
     ].map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", ...s, provider: { "@id": PERSON_ID } } })),
   },
@@ -182,7 +188,7 @@ export const websiteSchema = {
   "@id": WEBSITE_ID,
   url: `${SITE_URL}/`,
   name: SITE_NAME,
-  description: "Portfolio of Sebastián Jara, brand and design strategist.",
+  description: "Portfolio of Sebastián Jara, brand, packaging and Shopify designer.",
   inLanguage: ["en", "es"],
   publisher: { "@id": PERSON_ID },
 };
@@ -237,6 +243,44 @@ export function caseStudySchema({
         ],
       },
       { ...personSchema },
+    ],
+  };
+}
+
+/** <head> for /about and /es/about: the page that says who he is, for people hiring and for AI answers */
+export function aboutHead(lang: Lang) {
+  const c = {
+    en: {
+      title: "About Sebastián Jara | Brand & Design Strategy Lead",
+      description:
+        "Brand and marketing designer in Buenos Aires, remote. Leads brand and design at Xtendo Global, former Brand Manager at B-WAY. English C1. Download the CV.",
+    },
+    es: {
+      title: "Sobre Sebastián Jara | Brand & Design Strategy Lead",
+      description:
+        "Diseñador de marca y marketing en Buenos Aires, remoto. Lidera marca y diseño en Xtendo Global y fue Brand Manager de B-WAY. Inglés C1. Descargá el CV.",
+    },
+  }[lang];
+  const url = absoluteUrl(localizePath("/about", lang));
+  return {
+    ...pageMeta({ ...c, path: "/about", lang, type: "profile", imageAlt: "Sebastián Jara" }),
+    scripts: [
+      jsonLd({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfilePage",
+            "@id": `${url}#profile`,
+            url,
+            name: c.title,
+            inLanguage: lang,
+            mainEntity: { "@id": PERSON_ID },
+            isPartOf: { "@id": WEBSITE_ID },
+          },
+          personSchema,
+          websiteSchema,
+        ],
+      }),
     ],
   };
 }

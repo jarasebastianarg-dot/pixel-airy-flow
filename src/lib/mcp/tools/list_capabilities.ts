@@ -1,44 +1,22 @@
 import { defineTool } from "@lovable.dev/mcp-js";
+import { absoluteUrl } from "@/lib/seo";
+import { services } from "@/lib/services";
+import { readOnly, reply } from "../reply";
 
-const capabilities = [
-  {
-    area: "Commerce",
-    title: "Shopify & Custom E-commerce",
-    description:
-      "Scalable storefronts using custom Liquid, HTML and CSS. Performance-driven, no bloated themes.",
-    tags: ["Shopify", "Liquid", "Headless"],
-  },
-  {
-    area: "Retention",
-    title: "Retention & Email Marketing",
-    description:
-      "Email flows and campaigns designed and built in HubSpot: welcome, cart, cashback and subscription.",
-    tags: ["HubSpot", "Lifecycle", "Email"],
-  },
-  {
-    area: "Identity",
-    title: "Brand Identity & UI/UX",
-    description:
-      "Cohesive visual systems from packaging to digital interfaces, grounded in academic design principles.",
-    tags: ["Systems", "UI/UX", "Packaging"],
-  },
-  {
-    area: "Automation",
-    title: "AI & Workflow Automation",
-    description:
-      "Connecting Make, Claude and Gemini to streamline operations and scale businesses efficiently.",
-    tags: ["Make", "Claude", "Gemini"],
-  },
-];
+const capabilities = services.map((s) => ({
+  title: s.en.name,
+  description: s.en.intro,
+  includes: s.en.deliverables,
+  price: { from: s.fixedPrice !== false, ...s.en.price },
+  tools: s.tools,
+  url: absoluteUrl(`/services/${s.slug}`),
+}));
 
 export default defineTool({
   name: "list_capabilities",
   title: "List capabilities",
-  description: "List the core services and disciplines Sebastián offers.",
+  description: "List the services Sebastián offers, with what they include, price and timing.",
   inputSchema: {},
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: () => ({
-    content: [{ type: "text", text: JSON.stringify(capabilities, null, 2) }],
-    structuredContent: { capabilities },
-  }),
+  annotations: readOnly,
+  handler: () => reply({ capabilities }),
 });

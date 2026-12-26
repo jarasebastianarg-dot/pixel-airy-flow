@@ -1,9 +1,18 @@
 import { defineTool } from "@lovable.dev/mcp-js";
+import { readOnly, reply } from "../reply";
 
 const stack = [
   {
     group: "Design & UX",
-    tools: ["Photoshop", "Illustrator", "InDesign", "After Effects", "Figma", "Canva", "Claude Design"],
+    tools: [
+      "Photoshop",
+      "Illustrator",
+      "InDesign",
+      "After Effects",
+      "Figma",
+      "Canva",
+      "Claude Design",
+    ],
   },
   {
     group: "Build & Code",
@@ -11,7 +20,7 @@ const stack = [
   },
   {
     group: "Scale & Automate",
-    tools: ["HubSpot", "Email Automation", "Meta Ads", "Make"],
+    tools: ["HubSpot", "Email Automation", "Make"],
   },
   {
     group: "AI Models",
@@ -24,9 +33,6 @@ export default defineTool({
   title: "Get tech stack",
   description: "Return the tools and technologies Sebastián works with, grouped by discipline.",
   inputSchema: {},
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: () => ({
-    content: [{ type: "text", text: JSON.stringify(stack, null, 2) }],
-    structuredContent: { stack },
-  }),
+  annotations: readOnly,
+  handler: () => reply({ stack }),
 });

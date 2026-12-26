@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useTheme } from "@/lib/theme";
+import { change } from "@/motion/change";
+import { connectMotion } from "@/motion/connect";
 import { Logo } from "./Logo";
 import { SectionLink } from "./SectionLink";
 
@@ -12,11 +15,28 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  // The menu is on every page and is ready at the same time as the rest of it
+  const router = useRouter();
+  useEffect(() => connectMotion(router), [router]);
+
   const links = [
     { to: "/#works", label: t.nav.work },
     { to: "/#services", label: t.nav.services },
-    { to: "/#about", label: t.nav.about },
+    { to: "/about", label: t.nav.about },
   ];
+
+  const themeSwitch = (
+    <Switch
+      name="theme"
+      label={t.nav.themeLabel}
+      value={theme}
+      onChange={(next) => void change("theme", () => setTheme(next))}
+      options={[
+        { value: "light", label: t.nav.light },
+        { value: "dark", label: t.nav.dark },
+      ]}
+    />
+  );
 
   return (
     <header
@@ -29,7 +49,7 @@ export function SiteHeader() {
         <SectionLink
           to="/#top"
           onClick={close}
-          className="flex min-h-11 items-center gap-3.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="logo-link flex min-h-11 items-center gap-3.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <Logo className="h-[30px] w-11 md:h-10 md:w-[58.8px]" />
           <span className="whitespace-nowrap text-[15px] font-medium tracking-[-0.02em] max-[359px]:sr-only md:text-[17px]">
@@ -51,17 +71,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <div className="hidden md:block">{themeSwitch}</div>
           <Switch
-            className="hidden md:flex"
-            label={t.nav.themeLabel}
-            value={theme}
-            onChange={setTheme}
-            options={[
-              { value: "light", label: t.nav.light },
-              { value: "dark", label: t.nav.dark },
-            ]}
-          />
-          <Switch
+            name="lang"
             label={t.nav.langLabel}
             value={lang}
             onChange={setLang}
@@ -73,7 +85,7 @@ export function SiteHeader() {
           <SectionLink
             to="/#contact"
             data-cta="header"
-            className="hidden items-center gap-2.5 whitespace-nowrap rounded-full bg-foreground py-1 pl-4 pr-1 text-[15px] font-medium leading-none text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:flex"
+            className="header-cta hidden items-center gap-2.5 whitespace-nowrap rounded-full bg-foreground py-1.5 pl-4 pr-1.5 text-[15px] font-medium leading-none text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:flex"
           >
             {t.nav.cta}
             <span className="grid h-8 w-8 place-items-center rounded-full bg-brand text-ink">
@@ -122,6 +134,7 @@ export function SiteHeader() {
             {t.cta}
             <ArrowRight aria-hidden className="h-5 w-5" />
           </SectionLink>
+          <div className="mt-5 self-start md:hidden">{themeSwitch}</div>
         </nav>
       ) : null}
     </header>
@@ -130,23 +143,24 @@ export function SiteHeader() {
 
 /** Two options in one pill (light or dark, ES or EN) */
 function Switch<T extends string>({
+  name,
   label,
   value,
   onChange,
   options,
-  className = "flex",
 }: {
+  name: string;
   label: string;
   value: T;
   onChange: (value: T) => void;
   options: { value: T; label: string }[];
-  className?: string;
 }) {
   return (
     <div
       role="group"
+      data-switch={name}
       aria-label={label}
-      className={`gap-0.5 rounded-full border border-input p-1 ${className}`}
+      className="flex gap-0.5 rounded-full border border-input p-0.5"
     >
       {options.map((o) => (
         <button
@@ -154,7 +168,7 @@ function Switch<T extends string>({
           type="button"
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`min-h-9 cursor-pointer rounded-full px-3 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+          className={`min-h-11 min-w-11 cursor-pointer rounded-full px-2.5 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
             value === o.value
               ? "bg-foreground text-background"
               : "text-muted-foreground hover:text-foreground"

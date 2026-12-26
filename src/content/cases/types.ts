@@ -1,0 +1,47 @@
+import type { Text } from "@/i18n/text";
+
+/** What every case study page has: the intro, the summary and the before / now table */
+export type CaseContent = {
+  /** Client and kind of work, above the title. The title itself is in src/lib/caseStudies.ts */
+  eyebrow: Text;
+  intro: Text;
+  role: Text;
+  scope: Text;
+  coverAlt: Text;
+  summary: { start: Text; contribution: Text; result: Text; detail: Text };
+  changes: {
+    title: Text;
+    rows: { label: Text; before: Text; now: Text }[];
+    note?: Text;
+  };
+};
+
+type Picture = { src: string; width: number; height: number; caption: Text; ratio: string };
+
+export type Figure =
+  /** A long page inside a browser window */
+  | (Picture & { kind: "screenshot"; label: Text })
+  | (Picture & { kind: "photo" })
+  /** A product shot on white, placed on the same gray as the others */
+  | (Picture & { kind: "product" })
+  | (Picture & {
+      kind: "logo";
+      on: "dark" | "light";
+      logoWidth?: string;
+      logoHeight?: string;
+      wide?: boolean;
+    })
+  | { kind: "video"; src: string; poster: string; caption: Text; ratio: string };
+
+export type Chapter = {
+  title: Text;
+  text: Text[];
+  layout: "one" | "two" | "three" | "gallery" | "logos" | "swatches";
+  figures?: Figure[];
+  swatches?: { hex: string; ink: string; name: Text; use: Text }[];
+  /** Where the page puts its own piece (the subscription, the wines) */
+  special?: boolean;
+};
+
+/** Paw Royalty, Folkways, B-WAY and Elevate Local: the same page with different content */
+export type StandardCase = CaseContent & { chapters: Chapter[] };

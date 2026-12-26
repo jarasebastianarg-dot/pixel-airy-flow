@@ -1,15 +1,19 @@
 import { useState } from "react";
 import { ArrowRight, Check, Linkedin, Mail } from "lucide-react";
 import { LocalLink } from "@/components/LocalLink";
+import { Faq } from "@/components/page/Faq";
+import { Arrow } from "@/components/site/Arrow";
 import { ContactForm, type Need } from "@/components/site/ContactForm";
-import { Logo } from "@/components/site/Logo";
+import { NoBreak } from "@/components/site/NoBreak";
 import { SectionLink } from "@/components/site/SectionLink";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { focusRing } from "@/components/site/styles";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { dictionary, type Lang } from "@/i18n/dictionary";
 import { localizePath } from "@/i18n/locale";
 import { caseStudies, type CaseStudy } from "@/lib/caseStudies";
-import { landings } from "@/lib/landings";
+import { CV } from "@/lib/cv";
 import {
   EMAIL,
   LINKEDIN,
@@ -24,17 +28,17 @@ import { services } from "@/lib/services";
 
 const homeCopy = {
   en: {
-    title: "Sebastián Jara | Freelance Brand Designer & Strategist · Branding, Shopify, HubSpot",
+    title: "Freelance Brand & Shopify Designer | Sebastián Jara",
     description:
-      "Freelance brand designer and strategist from Buenos Aires. Brand identity, brand manuals, HubSpot landing pages and emails, and Shopify store design, built with AI. Remote, in English and Spanish.",
-    social: "Sebastián Jara | Brand & Design Strategy",
+      "I design your brand identity and packaging, and build the Shopify store or landing page that sells it. One person from logo to launch. Remote, EN and ES.",
+    social: "Sebastián Jara | Brand identity, packaging and Shopify stores",
     imageAlt: "Sebastián Jara, brand and design strategist",
   },
   es: {
-    title: "Sebastián Jara | Diseñador de marca freelance · Branding, Shopify y HubSpot",
+    title: "Diseñador de marca y Shopify freelance | Sebastián Jara",
     description:
-      "Diseñador de marca y estratega freelance en Buenos Aires: identidad visual, manual de marca, landing pages y emails en HubSpot y diseño de tiendas Shopify, con IA. Remoto, en español e inglés.",
-    social: "Sebastián Jara | Estrategia de marca y diseño",
+      "Diseño la identidad y el packaging de tu marca, y armo la tienda Shopify o la landing que la vende. Una sola persona, del logo a la web. Buenos Aires, remoto.",
+    social: "Sebastián Jara | Identidad, packaging y tiendas Shopify",
     imageAlt: "Sebastián Jara, estratega de marca y diseño",
   },
 };
@@ -47,7 +51,7 @@ export function homeHead(lang: Lang) {
     description: c.description,
     path: "/",
     lang,
-    type: "profile",
+    type: "website",
     socialTitle: c.social,
     imageAlt: c.imageAlt,
   });
@@ -55,16 +59,6 @@ export function homeHead(lang: Lang) {
   const url = absoluteUrl(localizePath("/", lang));
   return {
     ...base,
-    links: [
-      ...base.links,
-      {
-        rel: "preload",
-        href: "/fonts/geist-latin.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous" as const,
-      },
-    ],
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -73,12 +67,12 @@ export function homeHead(lang: Lang) {
           serviceSchema,
           websiteSchema,
           {
-            "@type": "ProfilePage",
-            "@id": `${url}#profile`,
+            "@type": "WebPage",
+            "@id": `${url}#page`,
             url,
             name: c.title,
             inLanguage: lang,
-            mainEntity: { "@id": personSchema["@id"] },
+            about: { "@id": personSchema["@id"] },
             isPartOf: { "@id": websiteSchema["@id"] },
           },
           {
@@ -97,12 +91,6 @@ export function homeHead(lang: Lang) {
   };
 }
 
-/** CVs by site language, served from /public/cv/ */
-const CV = {
-  en: "/cv/SebastianJara_CV_EN.pdf",
-  es: "/cv/SebastianJara_CV_ES.pdf",
-};
-
 /** The three packages, each with the case study that shows it best */
 const packages = [
   { id: "identity", related: "elevate-local" },
@@ -113,9 +101,8 @@ const packages = [
 /** Step of "How I work" with the orange line: the signed contract */
 const HIGHLIGHTED_STEP = 3;
 
+/** Larger than the titles inside the other pages */
 const sectionTitle = "brand-display text-[clamp(40px,5vw,64px)] leading-none";
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand";
 
 export function HomePage() {
   const { lang, t } = useLanguage();
@@ -141,7 +128,7 @@ export function HomePage() {
               {t.process.intro}
             </p>
           </div>
-          <ol className="grid gap-x-7 gap-y-2 sm:grid-cols-2 lg:grid-cols-5">
+          <ol data-steps className="grid gap-x-7 gap-y-2 sm:grid-cols-2 lg:grid-cols-5">
             {t.process.steps.map((step, i) => (
               <li
                 key={step.title}
@@ -167,16 +154,13 @@ export function HomePage() {
           <div className="flex flex-[1_1_440px] flex-col gap-6">
             <p className="text-[19px] leading-relaxed text-muted-foreground">{t.about.bio}</p>
             <div className="flex flex-wrap gap-x-8 gap-y-3.5 text-lg">
-              <a
-                href={LINKEDIN}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`brand-link ${focusRing}`}
-              >
+              <LocalLink to="/about" className={`tap brand-link ${focusRing}`}>
                 {t.about.background}
-              </a>
-              <a href={CV[lang]} download className={`brand-link ${focusRing}`}>
+                <Arrow />
+              </LocalLink>
+              <a href={CV[lang]} download className={`tap brand-link ${focusRing}`}>
                 {t.about.cv}
+                <Arrow>↓</Arrow>
               </a>
             </div>
           </div>
@@ -185,23 +169,7 @@ export function HomePage() {
         <section id="faq" className="flex scroll-mt-6 flex-wrap gap-x-20 gap-y-8 px-2 pb-24 pt-28">
           <h2 className={`flex-[1_1_320px] ${sectionTitle}`}>{t.faq.heading}</h2>
           <div className="min-w-0 flex-[2_1_560px] border-t border-border max-sm:basis-full">
-            {t.faq.items.map((f, i) => (
-              // The shared name keeps one answer open at a time
-              <details key={f.q} name="faq" open={i === 0} className="group border-b border-border">
-                <summary
-                  className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-6 hover:text-accent-1 [&::-webkit-details-marker]:hidden ${focusRing}`}
-                >
-                  <h3 className="text-xl font-medium leading-[1.35]">{f.q}</h3>
-                  <span aria-hidden className="text-[26px] leading-none text-accent-1">
-                    <span className="group-open:hidden">+</span>
-                    <span className="hidden group-open:inline">−</span>
-                  </span>
-                </summary>
-                <p className="pb-7 pr-12 text-[17px] leading-relaxed text-muted-foreground">
-                  {f.a}
-                </p>
-              </details>
-            ))}
+            <Faq items={t.faq.items} />
           </div>
         </section>
 
@@ -220,7 +188,7 @@ export function HomePage() {
               <p className="text-[17px] text-muted-foreground">{t.contact.direct}</p>
               <a
                 href={`mailto:${EMAIL}`}
-                className={`brand-link inline-flex items-center gap-3 break-all ${focusRing}`}
+                className={`tap brand-link inline-flex items-center gap-3 break-all ${focusRing}`}
               >
                 <Mail aria-hidden className="h-[22px] w-[22px] shrink-0 text-brand" />
                 {EMAIL}
@@ -229,7 +197,7 @@ export function HomePage() {
                 href={LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`brand-link inline-flex items-center gap-3 ${focusRing}`}
+                className={`tap brand-link inline-flex items-center gap-3 ${focusRing}`}
               >
                 <Linkedin aria-hidden className="h-[22px] w-[22px] shrink-0 text-brand" />
                 LinkedIn
@@ -237,7 +205,7 @@ export function HomePage() {
             </div>
             <p className="mt-auto text-[15px] text-subtle">
               {t.contact.recruiters}{" "}
-              <a href={CV[lang]} download className={`brand-link text-foreground ${focusRing}`}>
+              <a href={CV[lang]} download className={`tap brand-link text-foreground ${focusRing}`}>
                 {t.contact.cv}
               </a>
             </p>
@@ -271,7 +239,7 @@ function Hero() {
               {t.cta}
               <ArrowRight aria-hidden className="h-5 w-5" />
             </SectionLink>
-            <SectionLink to="/#contact" className={`brand-link text-lg ${focusRing}`}>
+            <SectionLink to="/#contact" className={`tap brand-link text-lg ${focusRing}`}>
               {t.hero.call}
             </SectionLink>
           </div>
@@ -280,17 +248,19 @@ function Hero() {
           {t.hero.proof}
         </p>
       </div>
-      <img
-        src="/media/portrait-1200.webp"
-        srcSet="/media/portrait-800.webp 800w, /media/portrait-1200.webp 1200w"
-        // On a computer the photo fills the card's height, so it needs more pixels than its width
-        sizes="(min-width: 1024px) 720px, 100vw"
-        alt={t.hero.portraitAlt}
-        width={1200}
-        height={1200}
-        fetchPriority="high"
-        className="h-[560px] w-full object-cover object-top lg:h-auto lg:min-h-[560px] lg:w-[420px] lg:shrink-0"
-      />
+      <div className="photo-cut h-[560px] lg:h-auto lg:min-h-[560px] lg:w-[420px] lg:shrink-0">
+        <img
+          src="/media/portrait-1200.webp"
+          srcSet="/media/portrait-800.webp 800w, /media/portrait-1200.webp 1200w"
+          // On a computer the photo fills the card's height, so it needs more pixels than its width
+          sizes="(min-width: 1024px) 720px, 100vw"
+          alt={t.hero.portraitAlt}
+          width={1200}
+          height={1200}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-top"
+        />
+      </div>
     </section>
   );
 }
@@ -310,7 +280,7 @@ function Marquee({ words }: { words: string[] }) {
             {half.map((word, i) => (
               <span key={i} className="flex items-center gap-8">
                 {word}
-                <span className="h-[18px] w-[18px] shrink-0 bg-ink" />
+                <span className="slant h-[0.74em] w-[13px] shrink-0 bg-ink" />
               </span>
             ))}
           </div>
@@ -339,22 +309,27 @@ function Works() {
               to={c.href}
               className={`group flex flex-col gap-3.5 rounded-[28px] ${focusRing}`}
             >
-              <img
-                src={c.cover}
-                alt={c.client}
-                width={1600}
-                height={1000}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[16/10] w-full rounded-[28px] bg-card object-cover"
-              />
+              <span className="work-shot">
+                <img
+                  src={c.cover}
+                  alt={c.client}
+                  width={1600}
+                  height={1000}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/10] w-full rounded-[28px] bg-card object-cover"
+                />
+                <span aria-hidden className="work-go">
+                  <ArrowRight />
+                </span>
+              </span>
               <div className="flex flex-col gap-1.5 px-2">
                 <p className="flex justify-between gap-3 text-sm text-muted-foreground">
                   <span>{c.client}</span>
                   <span className="text-right">{copy.disciplines}</span>
                 </p>
                 <h3 className="brand-display text-2xl leading-[1.15] tracking-[-0.03em] transition-colors group-hover:text-accent-1">
-                  {copy.headline}
+                  <NoBreak>{copy.headline}</NoBreak>
                 </h3>
               </div>
             </LocalLink>
@@ -419,7 +394,7 @@ function Packages({ onPick }: { onPick: (need: Need) => void }) {
                 {p.relatedCase}{" "}
                 <LocalLink
                   to={relatedCase.href}
-                  className={`text-foreground underline underline-offset-4 ${focusRing}`}
+                  className={`tap text-foreground underline underline-offset-4 ${focusRing}`}
                 >
                   {relatedCase.client}
                 </LocalLink>
@@ -440,13 +415,13 @@ function Packages({ onPick }: { onPick: (need: Need) => void }) {
 
       <div className="flex flex-col gap-5 text-[15px] leading-relaxed text-muted-foreground">
         <p>{p.note}</p>
-        <p className="flex flex-wrap gap-x-5 gap-y-3">
+        <p className="flex flex-wrap gap-x-5 gap-y-5">
           {p.detail}
           {services.map((s) => (
             <LocalLink
               key={s.slug}
               to={`/services/${s.slug}`}
-              className={`brand-link text-foreground ${focusRing}`}
+              className={`tap brand-link text-foreground ${focusRing}`}
             >
               {p.detailLinks[s.slug]}
             </LocalLink>
@@ -454,37 +429,5 @@ function Packages({ onPick }: { onPick: (need: Need) => void }) {
         </p>
       </div>
     </section>
-  );
-}
-
-/** Every service and topic page is one click from the home (helps Google find and index them) */
-function SiteFooter() {
-  const { lang, t } = useLanguage();
-  const link = `text-muted-foreground transition-colors hover:text-foreground ${focusRing}`;
-  return (
-    <footer className="mx-auto flex max-w-[1408px] flex-wrap justify-between gap-8 px-8 pb-10 pt-[72px] text-sm">
-      <nav aria-label={t.footer.services} className="flex flex-col gap-2.5">
-        <p className="text-[13px] text-subtle">{t.footer.services}</p>
-        {services.map((s) => (
-          <LocalLink key={s.slug} to={`/services/${s.slug}`} className={link}>
-            {s[lang].name}
-          </LocalLink>
-        ))}
-      </nav>
-      <nav aria-label={t.footer.topics} className="flex flex-col gap-2.5">
-        <p className="text-[13px] text-subtle">{t.footer.topics}</p>
-        {landings.map((l) => (
-          <a key={l.id} href={l[lang].path} className={link}>
-            {l[lang].keyword.charAt(0).toUpperCase() + l[lang].keyword.slice(1)}
-          </a>
-        ))}
-      </nav>
-      <div className="flex flex-col justify-end gap-2.5 text-subtle">
-        <Logo className="h-12 w-[70.5px]" />
-        <p>
-          © {new Date().getFullYear()} {t.footer.legal}
-        </p>
-      </div>
-    </footer>
   );
 }

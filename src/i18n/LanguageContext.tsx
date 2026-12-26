@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
-import { useRouter, useRouterState } from "@tanstack/react-router";
+import { useRouter, useRouterState, type RouterState } from "@tanstack/react-router";
 import { dictionary, type Dict, type Lang } from "./dictionary";
 import { langFromPath, localizePath } from "./locale";
 
@@ -14,23 +14,30 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 /**
+ * Language of the page that is on screen. The address changes as soon as a link is clicked,
+ * before the next page is ready, so it only decides on pages without a route (404).
+ */
+export function pageLang({ matches, location }: RouterState): Lang {
+  const page = matches.at(-1);
+  return langFromPath(page && matches.length > 1 ? page.pathname : location.pathname);
+}
+
+/**
  * The language comes from the URL (/es/... is Spanish), so the server renders
  * each language at its own address and search engines can index both.
  * Switching language navigates to the other address of the same page.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const hash = useRouterState({ select: (s) => s.location.hash });
-  const lang = langFromPath(pathname);
+  const lang = useRouterState({ select: pageLang });
 
   const setLang = useCallback(
     (next: Lang) => {
       if (next === lang) return;
-      const target = localizePath(hash ? `${pathname}#${hash}` : pathname, next);
-      void router.navigate({ href: target });
+      const { pathname, hash } = router.latestLocation;
+      void router.navigate({ href: localizePath(hash ? `${pathname}#${hash}` : pathname, next) });
     },
-    [lang, pathname, hash, router],
+    [lang, router],
   );
 
   const localize = useCallback((path: string) => localizePath(path, lang), [lang]);
