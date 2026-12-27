@@ -27,10 +27,14 @@ export const dictionary = {
     hero: {
       who: "Sebastián Jara · Brand designer in Buenos Aires",
       headline: "I design your brand's identity and the website that sells it.",
-      lead: "Logo, brand manual, packaging, Shopify store, landing pages and emails. You work with one person from the first sketch to launch.",
+      lead: "Logo, brand manual, Shopify store, landing pages, emails and AI workflows. You work with one person from the first sketch to launch.",
       call: "or ask for a 20-minute call",
       portraitAlt: "Portrait of Sebastián Jara",
-      works: { "paw-royalty": "Brand and online store", "b-way": "Packaging" },
+      works: {
+        "xtendo-global": "Brand system for 1,700+ people",
+        "paw-royalty": "Brand and online store",
+        folkways: "Shopify store and emails",
+      },
     },
     /** Said while the mark is put together: lower cap, bar, upper cap */
     opening: ["I design brands.", "I build websites.", "I automate work."],
@@ -381,10 +385,14 @@ export const dictionary = {
     hero: {
       who: "Sebastián Jara · Diseñador de marca en Buenos Aires",
       headline: "Diseño la identidad de tu marca y la web que la vende.",
-      lead: "Logo, manual, packaging, tienda Shopify, landings y emails. Trabajás con una sola persona, del primer boceto a la publicación.",
+      lead: "Logo, manual, tienda Shopify, landings, emails y flujos con IA. Trabajás con una sola persona, del primer boceto a la publicación.",
       call: "o pedime una llamada de 20 minutos",
       portraitAlt: "Retrato de Sebastián Jara",
-      works: { "paw-royalty": "Marca y tienda online", "b-way": "Packaging" },
+      works: {
+        "xtendo-global": "Marca para más de 1.700 personas",
+        "paw-royalty": "Marca y tienda online",
+        folkways: "Tienda Shopify y emails",
+      },
     },
     opening: ["Diseño marcas.", "Armo webs.", "Automatizo procesos."],
     does: {

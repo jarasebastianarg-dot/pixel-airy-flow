@@ -4,15 +4,16 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { getCase } from "@/lib/caseStudies";
 
 /**
- * Two projects that show the two things the headline promises. The pictures are never cut:
- * the ground is their own background color, and fills what is left of the tile.
+ * His strongest work, and what he does most: a brand system for a large company, a brand with its
+ * store, and a store with its emails. What each picture shows is never cut.
  */
 const works = [
-  { slug: "paw-royalty", src: "/media/paw-royalty/thumbnail.webp", ground: "#D3ECFF" },
-  { slug: "b-way", src: "/work/b-way/box-sonic.webp", ground: "#CCCCCC" },
+  { slug: "xtendo-global", src: "/work/xtendo/manual-cover.webp", width: 1600, height: 900 },
+  { slug: "paw-royalty", src: "/media/paw-royalty/thumbnail.webp", width: 1600, height: 1200 },
+  { slug: "folkways", src: "/media/folkways/thumbnail.webp", width: 1600, height: 1200 },
 ] as const;
 
-/** The first screen shows who he is and what he makes: his portrait and two whole projects */
+/** The first screen shows who he is and what he makes: his portrait and three projects */
 export function HeroWork() {
   const { t } = useLanguage();
   return (
@@ -28,12 +29,16 @@ export function HeroWork() {
           fetchPriority="high"
         />
       </div>
-      {works.map(({ slug, src, ground }) => {
+      {works.map(({ slug, ...picture }) => {
         const { client, href } = getCase(slug);
         return (
-          <LocalLink key={slug} to={href} className={`group hero-project ${focusRing}`}>
-            <span className="work-shot" style={{ background: ground }}>
-              <img src={src} alt="" width={1600} height={1200} />
+          <LocalLink
+            key={slug}
+            to={href}
+            className={`group hero-project hero-${slug} ${focusRing}`}
+          >
+            <span className="work-shot">
+              <img {...picture} alt="" />
             </span>
             <span className="hero-caption">
               <strong>{client}</strong> {t.hero.works[slug]}
