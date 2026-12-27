@@ -2,7 +2,8 @@ import { useState } from "react";
 import { ArrowRight, Check, Linkedin, Mail } from "lucide-react";
 import { LocalLink } from "@/components/LocalLink";
 import { Faq } from "@/components/page/Faq";
-import { HeroPanels } from "@/components/home/HeroPanels";
+import { HeroWork } from "@/components/home/HeroWork";
+import { OwnProjects } from "@/components/home/OwnProjects";
 import { Works } from "@/components/home/Works";
 import { Arrow } from "@/components/site/Arrow";
 import { ContactForm, type Need } from "@/components/site/ContactForm";
@@ -13,7 +14,6 @@ import { focusRing } from "@/components/site/styles";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { dictionary, type Lang } from "@/i18n/dictionary";
 import { localizePath } from "@/i18n/locale";
-import { caseStudies, type CaseStudy } from "@/lib/caseStudies";
 import { takeNeed } from "@/lib/contactNeed";
 import { CV } from "@/lib/cv";
 import {
@@ -93,12 +93,7 @@ export function homeHead(lang: Lang) {
   };
 }
 
-/** The three packages, each with the case study that shows it best */
-const packages = [
-  { id: "identity", related: "elevate-local" },
-  { id: "website", related: "folkways" },
-  { id: "complete", related: "paw-royalty" },
-] as const satisfies { id: Need; related: CaseStudy["slug"] }[];
+const packages = ["identity", "website", "complete"] as const satisfies Need[];
 
 /** Step of "How I work" with the orange line: the signed contract */
 const HIGHLIGHTED_STEP = 3;
@@ -119,8 +114,9 @@ export function HomePage() {
 
       <main className="mx-auto flex max-w-[1408px] flex-col gap-6 px-6 pt-6">
         <Hero />
-        <Doors />
+        <WhatIDo />
         <Works />
+        <OwnProjects />
         <div className="pt-8 md:pt-16">
           <Marquee words={t.band} />
         </div>
@@ -149,26 +145,6 @@ export function HomePage() {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section
-          id="about"
-          className="mt-16 flex md:mt-28 scroll-mt-24 flex-wrap items-end gap-x-20 gap-y-8 rounded-[36px] border border-input px-[clamp(24px,4.5vw,64px)] py-[clamp(32px,5vw,72px)]"
-        >
-          <h2 className={`flex-[1_1_480px] text-balance ${sectionTitle}`}>{t.about.heading}</h2>
-          <div className="flex flex-[1_1_440px] flex-col gap-6">
-            <p className="text-[19px] leading-relaxed text-muted-foreground">{t.about.bio}</p>
-            <div className="flex flex-wrap gap-x-8 gap-y-3.5 text-lg">
-              <LocalLink to="/about" className={`tap brand-link ${focusRing}`}>
-                {t.about.background}
-                <Arrow />
-              </LocalLink>
-              <a href={CV[lang]} download className={`tap brand-link ${focusRing}`}>
-                {t.about.cv}
-                <Arrow>↓</Arrow>
-              </a>
-            </div>
-          </div>
         </section>
 
         <section
@@ -233,13 +209,13 @@ function Hero() {
   const { t } = useLanguage();
   return (
     <section className="hero">
-      <div className="hero-text flex flex-col justify-between gap-8 px-[clamp(24px,4.5vw,64px)] pb-8 pt-[clamp(28px,4.2vw,60px)] lg:pb-11">
+      <div className="hero-text">
         <div className="flex flex-col gap-5 lg:gap-7">
           <p className="text-base text-muted-foreground">{t.hero.who}</p>
-          <h1 className="brand-display max-w-[8.8em] text-[clamp(40px,5.1vw,76px)] leading-[0.98]">
+          <h1 className="brand-display text-[clamp(40px,4.7vw,72px)] leading-[0.98]">
             {t.hero.headline}
           </h1>
-          <p className="max-w-[440px] text-lg leading-normal text-muted-foreground lg:text-xl">
+          <p className="max-w-[460px] text-lg leading-normal text-muted-foreground lg:text-xl">
             {t.hero.lead}
           </p>
         </div>
@@ -253,41 +229,41 @@ function Hero() {
           </SectionLink>
         </div>
       </div>
-      <HeroPanels />
+      <HeroWork />
     </section>
   );
 }
 
-/** The three kinds of visitor, each with the page made for them */
-function Doors() {
-  const { t } = useLanguage();
-  const d = t.doors;
+/** Who he is and what he does, in one look */
+function WhatIDo() {
+  const { lang, t } = useLanguage();
   return (
-    <section className="flex flex-col gap-6 px-2 pt-8 md:pt-10">
-      <p className="max-w-[900px] text-pretty text-lg leading-relaxed text-muted-foreground">
-        {t.hero.proof}
-      </p>
-      <nav aria-label={d.heading} className="grid md:grid-cols-3 md:gap-x-6">
-        {d.items.map((item) => (
-          <SectionLink
-            key={item.to}
-            to={item.to}
-            data-cta="door"
-            className={`group flex items-start justify-between gap-5 border-t border-input py-5 md:py-6 ${focusRing}`}
-          >
-            <span className="flex flex-col gap-2">
-              <span className="brand-display text-balance text-[clamp(23px,2vw,28px)] leading-[1.12] tracking-[-0.03em] transition-colors group-hover:text-accent-1">
-                {item.title}
-              </span>
-              <span className="text-[17px] leading-normal text-muted-foreground">{item.text}</span>
-            </span>
-            <ArrowRight
-              aria-hidden
-              className="mt-1 h-6 w-6 shrink-0 text-accent-1 transition-transform group-hover:translate-x-1"
-            />
-          </SectionLink>
+    <section id="about" className="what-i-do scroll-mt-24">
+      <div className="flex flex-col items-start gap-6">
+        <h2 className={`max-w-[9.5em] text-balance ${sectionTitle}`}>{t.about.heading}</h2>
+        <p className="max-w-[540px] text-[19px] leading-relaxed text-muted-foreground">
+          {t.about.bio}
+        </p>
+        <div className="flex flex-wrap gap-x-8 gap-y-3.5 text-lg">
+          <LocalLink to="/about" className={`tap brand-link ${focusRing}`}>
+            {t.about.background}
+            <Arrow />
+          </LocalLink>
+          <a href={CV[lang]} download className={`tap brand-link ${focusRing}`}>
+            {t.about.cv}
+            <Arrow>↓</Arrow>
+          </a>
+        </div>
+      </div>
+      <ul aria-label={t.does.heading} className="flex flex-col">
+        {t.does.items.map((item) => (
+          <li key={item.title} className="what-i-do-item">
+            <span aria-hidden className="slant h-[0.78em] w-[0.3em]" />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
         ))}
-      </nav>
+      </ul>
     </section>
   );
 }
@@ -330,9 +306,8 @@ function Packages({ onPick }: { onPick: (need: Need) => void }) {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">
-        {packages.map(({ id, related }) => {
+        {packages.map((id) => {
           const item = p.items[id];
-          const relatedCase = caseStudies.find((c) => c.slug === related)!;
           return (
             <article
               key={id}
@@ -367,15 +342,6 @@ function Packages({ onPick }: { onPick: (need: Need) => void }) {
                 <span>{item.time}</span>
                 <span>{item.revisions}</span>
               </p>
-              <p className="border-t border-input pt-4 text-[15px] leading-normal text-foreground/90">
-                {p.relatedCase}{" "}
-                <LocalLink
-                  to={relatedCase.href}
-                  className={`tap text-foreground underline underline-offset-4 ${focusRing}`}
-                >
-                  {relatedCase.client}
-                </LocalLink>
-              </p>
               <SectionLink
                 to="/#contact"
                 data-cta={`package_${id}`}
@@ -392,6 +358,12 @@ function Packages({ onPick }: { onPick: (need: Need) => void }) {
 
       <div className="flex flex-col gap-5 text-[15px] leading-relaxed text-muted-foreground">
         <p>{p.note}</p>
+        <p>
+          {p.agencies}{" "}
+          <LocalLink to="/for-agencies" className={`tap brand-link text-foreground ${focusRing}`}>
+            {p.agenciesLink}
+          </LocalLink>
+        </p>
         <p className="flex flex-wrap gap-x-5 gap-y-5">
           {p.detail}
           {services.map((s) => (

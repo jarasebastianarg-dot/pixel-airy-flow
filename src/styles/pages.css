@@ -330,8 +330,12 @@
   overscroll-behavior: contain;
   background: var(--ink);
 }
+/* The page behind stays still while the whole screenshot is open */
+html:has(.shot-dialog[open]) {
+  overflow: hidden;
+}
 
-/* ── Paw Royalty: the subscription, lifted out of the product page ── */
+/* ── Paw Royalty and Folkways: a detail, lifted out of the product page ── */
 .lift {
   position: relative;
   display: grid;
@@ -559,5 +563,200 @@
   }
   .deck-thumbs img {
     aspect-ratio: 16 / 9;
+  }
+}
+
+/* ── Sobre mí: where he works, in one look ── */
+.path {
+  border-radius: 36px;
+  background: var(--foreground);
+  padding: clamp(28px, 4vw, 56px);
+  color: var(--background);
+}
+.path ol {
+  display: grid;
+  gap: 36px;
+}
+.path-when {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.path h2 {
+  text-wrap: balance;
+  font-size: clamp(26px, 2.3vw, 32px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.path-where {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 500;
+}
+.path-text {
+  margin-top: 8px;
+  max-width: 24em;
+  color: var(--inverse-muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.path li:first-child h2 {
+  font-size: clamp(40px, 4.6vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+.path li:first-child .path-where {
+  margin-top: 14px;
+  font-size: clamp(22px, 2vw, 28px);
+}
+.path li:first-child .path-text {
+  font-size: 19px;
+}
+.path dl {
+  display: grid;
+  gap: 18px 32px;
+  margin-top: clamp(32px, 4vw, 56px);
+  border-top: 1px solid var(--inverse-border);
+  padding-top: 24px;
+}
+.path dt {
+  color: var(--inverse-muted);
+  font-size: 15px;
+}
+.path dd {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+@media (width >= 40rem) {
+  .path dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (width >= 64rem) {
+  .path ol {
+    grid-template-columns: 1.9fr 1fr 1fr;
+    gap: clamp(28px, 3.4vw, 56px);
+  }
+  .path dl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* The two he is hired for are the biggest */
+.skills {
+  display: grid;
+  gap: 16px;
+}
+.skills > li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 28px;
+  background: var(--card);
+  padding: 28px;
+}
+.skills h3 {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.skills p {
+  color: var(--muted-foreground);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.skills ul li {
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 15px;
+}
+.skills > li:nth-child(-n + 2) h3 {
+  font-size: clamp(34px, 3.6vw, 52px);
+}
+.skills > li:nth-child(-n + 2) p {
+  font-size: 19px;
+}
+@media (width >= 64rem) {
+  .skills {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .skills > li {
+    grid-column: span 2;
+  }
+  .skills > li:nth-child(-n + 2) {
+    grid-column: span 3;
+    padding: 44px;
+  }
+}
+
+/* The current job is the biggest */
+.job {
+  display: grid;
+  gap: 8px 48px;
+  border-top: 1px solid var(--border);
+  padding: 32px 8px;
+}
+.job-period {
+  color: var(--muted-foreground);
+  font-size: 16px;
+}
+.job h3 {
+  text-wrap: balance;
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.job ul {
+  display: flex;
+  max-width: 780px;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.job ul li:first-child {
+  margin-bottom: 4px;
+  color: var(--foreground);
+  font-size: 20px;
+}
+.job:first-child {
+  margin-bottom: 16px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--card);
+  padding: clamp(28px, 4vw, 52px);
+}
+.job:first-child h3 {
+  font-size: clamp(34px, 3.8vw, 56px);
+}
+.job:first-child ul li:first-child {
+  font-size: 22px;
+}
+.job:nth-child(2) {
+  border-top: 0;
+}
+@media (width >= 48rem) {
+  .job {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+  .job-period {
+    padding-top: 8px;
   }
 }

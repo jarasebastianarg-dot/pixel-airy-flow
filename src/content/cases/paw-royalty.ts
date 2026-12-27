@@ -187,11 +187,11 @@ export const pawRoyalty: StandardCase = {
         {
           kind: "screenshot",
           src: "/work/paw-royalty/wholesale-portal.webp",
-          width: 883,
-          height: 1798,
+          width: 1920,
+          height: 4984,
           caption: {
-            en: "The wholesale portal once signed in: terms, how ordering works and the quick order list. The price table is private, so it isn’t shown.",
-            es: "El portal mayorista con sesión iniciada: condiciones, cómo funciona el pedido y lista rápida. La tabla de precios es privada, por eso no se muestra.",
+            en: "The wholesale portal before signing in: terms, how ordering works and the product list. Prices only show up with a retailer’s account.",
+            es: "El portal mayorista antes de entrar: condiciones, cómo funciona el pedido y lista de productos. Los precios aparecen solo con la cuenta del comercio.",
           },
           ratio: "16/10",
           label: { en: "B2B portal", es: "Portal B2B" },
@@ -202,8 +202,8 @@ export const pawRoyalty: StandardCase = {
       title: { en: "I designed the emails in HubSpot", es: "Diseñé los emails en HubSpot" },
       text: [
         {
-          en: "They use the same typeface, colors and photos as the store, so it’s clear they come from Paw Royalty.",
-          es: "Usan la misma tipografía, los mismos colores y las mismas fotos que la tienda, así se reconoce que son de Paw Royalty.",
+          en: "Each one goes out at a different moment: the first order, the subscription and the welcome to a formula. They use the same typeface, colors and photos as the store, so it’s clear they come from Paw Royalty.",
+          es: "Cada uno acompaña un momento distinto: la primera compra, la suscripción y la bienvenida a una fórmula. Usan la misma tipografía, los mismos colores y las mismas fotos que la tienda, así se reconoce que son de Paw Royalty.",
         },
       ],
       layout: "three",
@@ -211,11 +211,11 @@ export const pawRoyalty: StandardCase = {
         {
           kind: "screenshot",
           src: "/work/paw-royalty/email-launch.webp",
-          width: 600,
-          height: 2518,
+          width: 599,
+          height: 2987,
           caption: {
-            en: "Launch campaign with the best sellers and a first-order code.",
-            es: "Campaña de lanzamiento con los más vendidos y un código para la primera compra.",
+            en: "To get the first order. It introduces the best sellers and gives a code to try them.",
+            es: "Para conseguir la primera compra. Presenta los más vendidos y da un código para probarlos.",
           },
           ratio: "9/16",
           label: "Email · HubSpot",
@@ -224,10 +224,10 @@ export const pawRoyalty: StandardCase = {
           kind: "screenshot",
           src: "/work/paw-royalty/email-subscribe-and-save.webp",
           width: 600,
-          height: 2229,
+          height: 2518,
           caption: {
-            en: "Subscribe & Save email with one button per formula.",
-            es: "Email de Subscribe & Save con un botón por fórmula.",
+            en: "To get people to subscribe. Each formula has its own button, so they go straight to the one they want.",
+            es: "Para sumar suscripciones. Cada fórmula tiene su botón y lleva directo a la que se necesita.",
           },
           ratio: "9/16",
           label: "Email · HubSpot",
@@ -235,11 +235,11 @@ export const pawRoyalty: StandardCase = {
         {
           kind: "screenshot",
           src: "/work/paw-royalty/email-calming-welcome.webp",
-          width: 599,
-          height: 2987,
+          width: 600,
+          height: 2229,
           caption: {
-            en: "Welcome email for the Calming formula, with ingredients and reviews.",
-            es: "Email de bienvenida para la fórmula Calming, con ingredientes y reseñas.",
+            en: "To welcome people with one formula, Calming. It gives a first-order discount, explains the ingredients and shows reviews.",
+            es: "Para dar la bienvenida con una fórmula, Calming. Da un descuento en la primera compra, explica los ingredientes y muestra reseñas.",
           },
           ratio: "9/16",
           label: "Email · HubSpot",

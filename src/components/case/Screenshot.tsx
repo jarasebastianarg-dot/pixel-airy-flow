@@ -16,8 +16,8 @@ type Props = {
 };
 
 /**
- * A long page seen through a window. The whole one opens over the page, so the mouse wheel
- * never gets caught inside a screenshot. src/motion/scenes.ts moves it a little as the reader scrolls.
+ * The start of a long page, seen through a window that stays still. The whole one opens over the
+ * page, so the mouse wheel never moves two things at once.
  */
 export function Screenshot({ src, alt, width, height, label, className = "", style }: Props) {
   const { t } = useLanguage();

@@ -52,7 +52,6 @@ export function start(arrival: Arrival) {
       openSummary(main);
       explainWork(main);
       openPhotos(main);
-      moveScreenshots(main);
     });
   } catch (error) {
     console.error(error);
@@ -503,7 +502,7 @@ function explainWork(main: HTMLElement) {
     );
   }
 
-  // Paw Royalty: the subscription leaves its place in the screenshot and comes to the front
+  // Paw Royalty and Folkways: a detail leaves its place in the product page and comes to the front
   const page = main.querySelector<HTMLElement>(".lift-page");
   const detail = main.querySelector<HTMLElement>(".lift-detail");
   if (page && detail && isBelow(page)) {
@@ -512,6 +511,10 @@ function explainWork(main: HTMLElement) {
       (timeline) => {
         const shot = rect(page.querySelector("img")!);
         const front = rect(detail);
+        // Where the detail is inside the page, as shares of its width (see Lift.tsx)
+        const [x, y, width] = [detail.dataset.x, detail.dataset.y, detail.dataset.width].map(
+          Number,
+        );
         timeline.fromTo(
           page,
           { y: 90 },
@@ -521,10 +524,9 @@ function explainWork(main: HTMLElement) {
         timeline.fromTo(
           detail,
           {
-            // Where the subscription is inside the screenshot, as a share of its width
-            x: shot.left + shot.width * 0.655 - (front.left + front.width / 2),
-            y: shot.top + shot.width * 0.297 - (front.top + front.height / 2),
-            scale: (shot.width * 0.27) / front.width,
+            x: shot.left + shot.width * x - (front.left + front.width / 2),
+            y: shot.top + shot.width * y - (front.top + front.height / 2),
+            scale: (shot.width * width) / front.width,
             boxShadow: "0 0 0 rgba(3,14,26,0)",
           },
           {
@@ -599,21 +601,5 @@ function openPhotos(main: HTMLElement) {
     row = top;
     const delay = place * 0.09;
     when(photo, (timeline) => cutIn(timeline, photo, delay), { hide: [photo], at: 94 });
-  }
-}
-
-/** A long page inside a window moves on with the reader, so more of it is seen */
-function moveScreenshots(main: HTMLElement) {
-  for (const shot of visible(main, ".shot-window")) {
-    ScrollTrigger.create({
-      trigger: shot,
-      start: "top 55%",
-      end: "bottom 10%",
-      scrub: true,
-      onUpdate: ({ progress }) => {
-        const hidden = shot.scrollHeight - shot.clientHeight;
-        shot.scrollTop = progress * Math.max(0, Math.min(hidden, shot.clientHeight * 1.1));
-      },
-    });
   }
 }

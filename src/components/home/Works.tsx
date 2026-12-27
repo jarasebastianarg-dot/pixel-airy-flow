@@ -9,23 +9,15 @@ import { getCase, type CaseStudy } from "@/lib/caseStudies";
 
 type Kind = Exclude<keyof Dict["works"]["filters"], "all">;
 
-/**
- * Order on the home. It starts with the project closest to what the site sells, a brand and its
- * store, and alternates wide and narrow photos (src/styles/home.css).
- */
-const works: { slug: CaseStudy["slug"]; kinds: Kind[]; more: string; cover?: string }[] = [
-  { slug: "paw-royalty", kinds: ["brand", "store", "campaigns"], more: "more-paw-royalty" },
-  { slug: "xtendo-global", kinds: ["brand", "campaigns"], more: "more-xtendo" },
-  { slug: "build", kinds: ["brand"], more: "more-build" },
-  { slug: "b-way", kinds: ["packaging", "store"], more: "more-b-way" },
-  { slug: "folkways", kinds: ["store", "campaigns"], more: "more-folkways" },
-  {
-    slug: "elevate-local",
-    kinds: ["brand"],
-    more: "more-elevate-local",
-    // The cover of the case is very wide, and the narrow card would cut the logo
-    cover: "/work/home/elevate-local.webp",
-  },
+/** Order on the home. It starts with the project closest to what the site sells: a brand and its store. */
+const works: { slug: CaseStudy["slug"]; kinds: Kind[]; cover?: string }[] = [
+  { slug: "paw-royalty", kinds: ["brand", "store", "campaigns"] },
+  { slug: "xtendo-global", kinds: ["brand", "campaigns"] },
+  { slug: "build", kinds: ["brand"] },
+  { slug: "b-way", kinds: ["packaging", "store"] },
+  { slug: "folkways", kinds: ["store", "campaigns"] },
+  // The cover of the case is very wide, and the card would cut the logo
+  { slug: "elevate-local", kinds: ["brand"], cover: "/work/home/elevate-local.webp" },
 ];
 
 /** The case studies, which visitors can narrow down to what they need */
@@ -59,8 +51,8 @@ export function Works() {
         </div>
       </div>
 
-      <div className="works" data-all={kind === "all" || undefined}>
-        {shown.map(({ slug, more, cover }) => {
+      <div className="works">
+        {shown.map(({ slug, cover }) => {
           const study = getCase(slug);
           const copy = w.items[slug];
           return (
@@ -70,19 +62,10 @@ export function Works() {
                   src={cover ?? study.cover}
                   alt={study.client}
                   width={1600}
-                  height={1000}
+                  height={1200}
                   loading="lazy"
                   decoding="async"
                   className="work-main bg-card"
-                />
-                <img
-                  src={`/work/home/${more}.webp`}
-                  alt=""
-                  width={1200}
-                  height={750}
-                  loading="lazy"
-                  decoding="async"
-                  className="work-more"
                 />
                 <span aria-hidden className="work-go">
                   <ArrowRight />

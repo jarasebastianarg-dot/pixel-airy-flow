@@ -132,8 +132,8 @@ export const folkways: StandardCase = {
       },
       text: [
         {
-          en: "You can see where each wine comes from and which grape it’s made from. The details are entered once in Shopify and show up on the page automatically. The subscription sits next to the one-time purchase.",
-          es: "Ahora se ve de dónde viene cada vino y con qué uva está hecho. Los datos se cargan una vez en Shopify y aparecen solos en la página. La suscripción quedó al lado de la compra única.",
+          en: "Someone picking a wine wants to know where it comes from and which grape it’s made from. Now they see it without leaving the page, and they can subscribe right there.",
+          es: "Quien elige un vino quiere saber de dónde viene y con qué uva está hecho. Ahora lo ve sin salir de la página, y ahí mismo se puede suscribir.",
         },
       ],
       layout: "three",
@@ -146,8 +146,8 @@ export const folkways: StandardCase = {
       },
       text: [
         {
-          en: "There’s a cashback email to bring customers back for another order, plus campaigns for the wine club and the holidays. I designed them to match the store.",
-          es: "Hay un email de cashback para que quien ya compró vuelva a comprar, y campañas para el club de vinos y las fiestas. Los diseñé con el mismo estilo de la tienda.",
+          en: "Each email has one job: bring customers back, get them into the wine club or help them send a gift on time. I designed them to match the store, with one clear next step in each.",
+          es: "Cada email tiene un objetivo: que el cliente vuelva a comprar, que se sume al club de vinos o que llegue a tiempo con un regalo. Los diseñé con el estilo de la tienda y con un paso claro para seguir en cada uno.",
         },
       ],
       layout: "three",
@@ -158,8 +158,8 @@ export const folkways: StandardCase = {
           width: 1200,
           height: 5884,
           caption: {
-            en: "Cashback reminder. It shows the balance, three ways to spend it and one button, with the store's photos and type.",
-            es: "Recordatorio de cashback. Muestra el saldo, tres formas de usarlo y un solo botón, con las fotos y la tipografía de la tienda.",
+            en: "To bring customers back. It reminds them of the cashback they have left and shows three ways to spend it.",
+            es: "Para que vuelvan a comprar. Les recuerda el cashback que tienen a favor y les muestra tres formas de usarlo.",
           },
           ratio: "9/16",
           label: "Email · Cashback",
@@ -170,8 +170,8 @@ export const folkways: StandardCase = {
           width: 1200,
           height: 4546,
           caption: {
-            en: "Wine club campaign with the 10% discount and the two plans side by side.",
-            es: "Campaña del club de vinos con el 10% de descuento y los dos planes uno al lado del otro.",
+            en: "To turn buyers into members. It opens with the 10% discount and compares the two club plans.",
+            es: "Para que un comprador se haga socio. Arranca con el 10% de descuento y compara los dos planes del club.",
           },
           ratio: "9/16",
           label: "Email · Wine Club",
@@ -182,8 +182,8 @@ export const folkways: StandardCase = {
           width: 1200,
           height: 5478,
           caption: {
-            en: "Holiday campaign with the gift boxes, the gift certificate and the shipping cut-off dates.",
-            es: "Campaña de fiestas con las cajas de regalo, el gift certificate y las fechas límite de envío.",
+            en: "To sell gifts for the holidays. It shows the boxes, the gift certificate and the last day to order.",
+            es: "Para vender regalos en las fiestas. Muestra las cajas, el gift certificate y hasta cuándo se puede pedir.",
           },
           ratio: "9/16",
           label: "Email · Holiday",
@@ -191,6 +191,27 @@ export const folkways: StandardCase = {
       ],
     },
   ],
+};
+
+/** The detail lifted out of the product page */
+export const details = {
+  title: { en: "Grape, country and region, at a glance", es: "Uva, país y región, a la vista" },
+  text: {
+    en: "The team enters them once in Shopify and the page shows them on its own.",
+    es: "El equipo los carga una sola vez en Shopify y la página los muestra sola.",
+  },
+  note: {
+    en: "My page design, recreated here with a wine from the catalog. Price not shown.",
+    es: "Mi diseño de la página, recreado acá con un vino del catálogo. Sin el precio.",
+  },
+  pageAlt: {
+    en: "Folkways product page with a bottle of Akutain Rioja Cosecha",
+    es: "Página de producto de Folkways con una botella de Akutain Rioja Cosecha",
+  },
+  detailAlt: {
+    en: "Wine details. Country: Spain. Grape: Garnacha, Tempranillo. Region: Rioja",
+    es: "Datos del vino. País: España. Uva: Garnacha, Tempranillo. Región: Rioja",
+  },
 };
 
 /** Three real wines of the catalog, each with its own data */

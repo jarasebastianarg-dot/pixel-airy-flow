@@ -29,29 +29,33 @@ export const dictionary = {
       headline: "I design your brand's identity and the website that sells it.",
       lead: "Logo, brand manual, packaging, Shopify store, landing pages and emails. You work with one person from the first sketch to launch.",
       call: "or ask for a 20-minute call",
-      proof:
-        "Today I lead the brand at Xtendo Global, a company of 1,700+ people in 16 countries. I have worked with brands in the US, Europe and Argentina.",
       portraitAlt: "Portrait of Sebastián Jara",
+      works: { "paw-royalty": "Brand and online store", "b-way": "Packaging" },
     },
-    doors: {
-      heading: "What are you looking for?",
+    does: {
+      heading: "What I do",
       items: [
+        { title: "Brands", text: "Logo, brand manual, templates and packaging." },
         {
-          to: "/#services",
-          title: "A brand or a website for my business",
-          text: "Three packages with starting prices, a delivery date and a contract.",
+          title: "Websites and stores",
+          text: "I design landing pages and Shopify stores, and I build them too.",
         },
         {
-          to: "/for-agencies",
-          title: "A designer for my studio or agency",
-          text: "I take the whole project, or the part your team can’t get to.",
-        },
-        {
-          to: "/about",
-          title: "Someone to join my team",
-          text: "My experience, the cases to look at first and my CV.",
+          title: "Emails and automation",
+          text: "HubSpot emails and campaigns, and AI workflows that save the team time.",
         },
       ],
+    },
+    own: {
+      heading: "Passion projects",
+      intro: "Things I build on my own, because I needed them or wanted to learn how.",
+      items: {
+        finance: {
+          kind: "App",
+          title: "An app to manage my money",
+          text: "I wanted my expenses, due dates and investments in one place, so I built it.",
+        },
+      },
     },
     band: ["Branding", "Web design", "AI automations"],
     works: {
@@ -104,7 +108,8 @@ export const dictionary = {
       intro:
         "Reference prices so you know where each project starts. The final number depends on what you need, and you get it in writing before we start.",
       from: "From",
-      relatedCase: "Related case:",
+      agencies: "Are you a studio or an agency?",
+      agenciesLink: "See how we’d work together",
       note: "Prices in US dollars. 50% to start and 50% on delivery, with a signed contract.",
       detail: "More detail:",
       detailLinks: {
@@ -361,29 +366,34 @@ export const dictionary = {
       headline: "Diseño la identidad de tu marca y la web que la vende.",
       lead: "Logo, manual, packaging, tienda Shopify, landings y emails. Trabajás con una sola persona, del primer boceto a la publicación.",
       call: "o pedime una llamada de 20 minutos",
-      proof:
-        "Hoy lidero la marca de Xtendo Global, una empresa de más de 1.700 personas en 16 países. Trabajé con marcas de Estados Unidos, Europa y Argentina.",
       portraitAlt: "Retrato de Sebastián Jara",
+      works: { "paw-royalty": "Marca y tienda online", "b-way": "Packaging" },
     },
-    doors: {
-      heading: "¿Qué estás buscando?",
+    does: {
+      heading: "Qué hago",
       items: [
+        { title: "Marcas", text: "Logo, manual, plantillas y packaging." },
         {
-          to: "/#services",
-          title: "Una marca o una web para mi negocio",
-          text: "Tres paquetes con precio desde, fecha de entrega y contrato.",
+          title: "Webs y tiendas",
+          text: "Diseño landings y tiendas en Shopify, y también las armo.",
         },
         {
-          to: "/for-agencies",
-          title: "Un diseñador para mi estudio o agencia",
-          text: "Tomo el proyecto entero, o la parte que tu equipo no llega a hacer.",
-        },
-        {
-          to: "/about",
-          title: "Alguien para sumar a mi equipo",
-          text: "Mi experiencia, los casos para mirar primero y mi CV.",
+          title: "Emails y automatización",
+          text: "Emails y campañas en HubSpot, y flujos con IA que le ahorran tiempo al equipo.",
         },
       ],
+    },
+    own: {
+      heading: "Proyectos propios",
+      intro:
+        "Cosas que construyo por mi cuenta, porque las necesitaba o quería aprender a hacerlas.",
+      items: {
+        finance: {
+          kind: "App",
+          title: "Una app para manejar mis finanzas",
+          text: "Quería tener gastos, vencimientos e inversiones en un solo lugar, así que la armé.",
+        },
+      },
     },
     band: ["Branding", "Diseño web", "AI automations"],
     works: {
@@ -435,7 +445,8 @@ export const dictionary = {
       intro:
         "Precios de referencia para que sepas por dónde arranca cada proyecto. El número final depende de lo que necesites, y te lo paso por escrito antes de empezar.",
       from: "Desde",
-      relatedCase: "Caso relacionado:",
+      agencies: "¿Sos un estudio o una agencia?",
+      agenciesLink: "Mirá cómo trabajaríamos",
       note: "Precios en dólares. 50% para empezar y 50% al entregar, con contrato firmado.",
       detail: "Más detalle:",
       detailLinks: {

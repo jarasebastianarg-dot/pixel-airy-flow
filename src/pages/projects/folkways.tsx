@@ -1,5 +1,6 @@
+import { Lift } from "@/components/case/Lift";
 import { StandardCasePage } from "@/components/case/StandardCasePage";
-import { folkways, wines } from "@/content/cases/folkways";
+import { details, folkways, wines } from "@/content/cases/folkways";
 import { useLocalized } from "@/i18n/text";
 
 export function FolkwaysProject() {
@@ -8,7 +9,37 @@ export function FolkwaysProject() {
       slug="folkways"
       content={folkways}
       service="shopify-stores"
-      special={<Wines />}
+      special={
+        <div className="flex flex-col gap-5">
+          <Details />
+          <Wines />
+        </div>
+      }
+    />
+  );
+}
+
+/** Grape, country and region, enlarged over the product page they belong to */
+function Details() {
+  const c = useLocalized(details);
+  return (
+    <Lift
+      title={c.title}
+      text={c.text}
+      note={c.note}
+      page={{
+        src: "/work/folkways/product-page.webp",
+        alt: c.pageAlt,
+        width: 1800,
+        height: 1590,
+      }}
+      detail={{
+        src: "/work/folkways/product-details.webp",
+        alt: c.detailAlt,
+        width: 1080,
+        height: 460,
+      }}
+      origin={{ x: 0.702, y: 0.403, width: 0.32 }}
     />
   );
 }
