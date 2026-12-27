@@ -75,7 +75,7 @@ function Media({ figure: f }: { figure: Localized<FigureContent> }) {
         width={f.width}
         height={f.height}
         label={f.label}
-        style={style}
+        ratio={f.ratio}
       />
     );
   }

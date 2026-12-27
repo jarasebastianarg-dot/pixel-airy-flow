@@ -312,6 +312,9 @@ export const dictionary = {
       now: "Now",
       next: "Next case",
       fullPage: "See full page",
+      scroll: "Scroll",
+      swipe: "Swipe",
+      scrollFor: "to see more",
       closeFullPage: "Close",
     },
     service: {
@@ -663,6 +666,9 @@ export const dictionary = {
       now: "Ahora",
       next: "Siguiente caso",
       fullPage: "Ver completa",
+      scroll: "Scrolleá",
+      swipe: "Deslizá",
+      scrollFor: "para ver más",
       closeFullPage: "Cerrar",
     },
     service: {
