@@ -9,7 +9,7 @@ export function PawRoyaltyProject() {
       slug="paw-royalty"
       content={pawRoyalty}
       service="shopify-stores"
-      coverClassName="max-h-[600px]"
+      coverClassName="max-h-[600px] bg-[#D3ECFF] sm:object-contain sm:object-bottom"
       special={<Subscription />}
     />
   );

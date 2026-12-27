@@ -8,6 +8,7 @@ export function FolkwaysProject() {
     <StandardCasePage
       slug="folkways"
       content={folkways}
+      coverClassName="max-h-[700px] object-[50%_44%]"
       service="shopify-stores"
       special={
         <div className="flex flex-col gap-5">

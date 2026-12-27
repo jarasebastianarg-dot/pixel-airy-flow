@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import type { StandardCase } from "@/content/cases/types";
 import { useLocalized } from "@/i18n/text";
 import { CaseLayout } from "./CaseLayout";
+import { EmailParts } from "./EmailParts";
 import { Figures } from "./Figures";
 import { SectionIntro } from "./SectionIntro";
 
@@ -20,6 +21,7 @@ export function StandardCasePage({ content, special, ...layout }: Props) {
         <section key={chapter.title} className="flex flex-col gap-8 px-2 pt-[72px] md:pt-24">
           <SectionIntro title={chapter.title} text={chapter.text} />
           {chapter.special ? special : null}
+          {chapter.emailPlan ? <EmailParts plan={chapter.emailPlan} /> : null}
           {chapter.figures || chapter.swatches ? <Figures chapter={chapter} /> : null}
         </section>
       ))}

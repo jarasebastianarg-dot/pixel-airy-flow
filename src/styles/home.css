@@ -165,28 +165,139 @@
   }
 }
 
+/* ── Results with their source ── */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 56px);
+  border-radius: 36px;
+  background: var(--foreground);
+  padding: clamp(28px, 4.5vw, 64px);
+  color: var(--background);
+}
+.results dl {
+  display: grid;
+  gap: 28px clamp(24px, 3vw, 48px);
+}
+.results dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 2px solid var(--brand);
+  padding-top: 20px;
+}
+.results dt {
+  max-width: 17em;
+  color: var(--inverse-muted);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.results .big {
+  font-size: clamp(64px, 7.6vw, 112px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+.results-source {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 40px;
+  color: var(--inverse-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.results-source a {
+  align-self: flex-start;
+  color: var(--background);
+  font-size: 17px;
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-underline-offset: 6px;
+}
+@media (width >= 48rem) {
+  .results dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* ── His own projects ── */
+.own-projects {
+  display: grid;
+  gap: 24px;
+}
 .own-project {
   display: grid;
-  gap: 32px;
-  overflow: hidden;
+  align-content: start;
+  gap: 28px;
   border-radius: 36px;
   background: var(--card);
-  padding: 28px 24px 24px;
+  padding: 16px 16px 32px;
 }
-.own-project > img {
+.own-project > :last-child {
+  padding-inline: 12px;
+}
+.own-picture {
+  position: relative;
   aspect-ratio: 4 / 3;
-  width: 100%;
-  border-radius: 20px;
-  object-fit: cover;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.own-site {
+  display: grid;
+  place-items: center;
+  background: var(--brand);
+}
+.own-site svg {
+  width: 46%;
+  overflow: visible;
+  fill: var(--ink);
+}
+.own-site line {
+  stroke: rgb(18 18 18 / 0.28);
+  stroke-width: 0.5;
+}
+.own-site button {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: inline-flex;
+  min-height: 44px;
+  cursor: pointer;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  padding-inline: 18px;
+  color: #f2f0eb;
+  font-size: 15px;
+  font-weight: 500;
+}
+/* The opening does not play for who asks for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .own-site button {
+    display: none;
+  }
 }
 @media (width >= 64rem) {
   .own-project {
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    padding: 20px 20px 40px;
+  }
+  .own-projects:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* On its own, the picture goes next to the text */
+  .own-project:only-child {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    align-content: center;
     align-items: center;
-    gap: clamp(28px, 3.4vw, 56px);
-    padding: 24px;
-    padding-left: clamp(32px, 4.5vw, 64px);
+    gap: clamp(28px, 4.5vw, 72px);
+    padding-block: 20px;
+  }
+  .own-project:only-child .own-picture {
+    aspect-ratio: 16 / 10;
   }
 }
 

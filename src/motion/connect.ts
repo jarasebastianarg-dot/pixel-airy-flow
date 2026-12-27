@@ -28,6 +28,7 @@ export function connectMotion(router: AnyRouter) {
   // What is moving gets to its place before its text or picture changes
   router.subscribe("onBeforeNavigate", () => {
     delete document.documentElement.dataset.opening;
+    delete document.documentElement.dataset.intro;
     scenes?.finishRunning();
   });
 

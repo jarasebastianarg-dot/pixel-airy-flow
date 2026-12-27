@@ -206,6 +206,52 @@ export const pawRoyalty: StandardCase = {
           es: "Cada uno acompaña un momento distinto: la primera compra, la suscripción y la bienvenida a una fórmula. Usan la misma tipografía, los mismos colores y las mismas fotos que la tienda, así se reconoce que son de Paw Royalty.",
         },
       ],
+      emailPlan: {
+        title: {
+          en: "How the subscription email is planned",
+          es: "Cómo está pensado el email de suscripción",
+        },
+        width: 600,
+        height: 333,
+        parts: [
+          {
+            src: "/work/paw-royalty/email-part-discount.webp",
+            alt: {
+              en: "Email title: Subscribe & Save 15% off",
+              es: "Título del email: Subscribe & Save 15% off",
+            },
+            title: { en: "The savings come first", es: "El ahorro se lee primero" },
+            text: {
+              en: "The 15% is above the products, in the biggest type.",
+              es: "El 15% está arriba de los productos, en la letra más grande.",
+            },
+          },
+          {
+            src: "/work/paw-royalty/email-part-code.webp",
+            alt: {
+              en: "Button Shop all supplements with the code Royal-Sub below",
+              es: "Botón Shop all supplements con el código Royal-Sub abajo",
+            },
+            title: { en: "The code sits under the button", es: "El código, debajo del botón" },
+            text: {
+              en: "What to do and what to type are in the same place.",
+              es: "Qué hacer y qué código usar están en el mismo lugar.",
+            },
+          },
+          {
+            src: "/work/paw-royalty/email-part-formulas.webp",
+            alt: {
+              en: "Two formulas, each with its Subscribe now button",
+              es: "Dos fórmulas, cada una con su botón Subscribe now",
+            },
+            title: { en: "One button per formula", es: "Un botón por fórmula" },
+            text: {
+              en: "People who already know which one they want go straight to it.",
+              es: "Quien ya sabe cuál quiere va directo a esa.",
+            },
+          },
+        ],
+      },
       layout: "three",
       figures: [
         {

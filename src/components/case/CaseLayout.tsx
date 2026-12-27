@@ -30,7 +30,7 @@ export function CaseLayout({
   content,
   service,
   coverSrcSet,
-  coverClassName = "max-h-[660px]",
+  coverClassName = "max-h-[700px]",
   cover,
   children,
 }: Props) {

@@ -35,6 +35,14 @@ export type Figure =
     })
   | { kind: "video"; src: string; poster: string; caption: Text; ratio: string };
 
+/** Three parts of an email, up close. All the pictures have the same size. */
+export type EmailPlan = {
+  title: Text;
+  width: number;
+  height: number;
+  parts: { src: string; alt: Text; title: Text; text: Text }[];
+};
+
 export type Chapter = {
   title: Text;
   text: Text[];
@@ -43,6 +51,7 @@ export type Chapter = {
   swatches?: { hex: string; ink: string; name: Text; use: Text }[];
   /** Where the page puts its own piece (the subscription, the wines) */
   special?: boolean;
+  emailPlan?: EmailPlan;
 };
 
 /** Paw Royalty, Folkways, B-WAY and Elevate Local: the same page with different content */

@@ -4,6 +4,7 @@
 @import "./styles/pages.css" layer(components);
 @import "./styles/home.css" layer(components);
 @import "./styles/motion.css";
+@import "./styles/opening.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -207,9 +208,9 @@ body:has(.brand-theme) {
   gap: 10px;
   border-radius: 14px;
   background-color: var(--brand);
-  padding: 16px clamp(20px, 6vw, 32px);
+  padding: 16px clamp(16px, 5vw, 32px);
   color: var(--ink);
-  font-size: clamp(16px, 4.3vw, 19px);
+  font-size: clamp(15px, 4.2vw, 19px);
   font-weight: 600;
   line-height: 1.3;
   cursor: pointer;

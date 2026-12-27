@@ -1,18 +1,21 @@
+import type { ReactNode } from "react";
+import { RotateCcw } from "lucide-react";
+import { logo, LogoGrid } from "@/components/site/Logo";
+import { focusRing } from "@/components/site/styles";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { Dict } from "@/i18n/dictionary";
-
-type Id = keyof Dict["own"]["items"];
+import { playOpening } from "@/lib/opening";
 
 /**
- * What he builds for himself. A project shows up here once it has a picture of the real thing;
- * without any, the section is not on the page. Never use a picture with his own amounts.
+ * What he builds for himself. The finance app (`own.items.finance`) shows up here once there is a
+ * picture of the real thing. Never use a picture with his own amounts.
  */
-const projects: { id: Id; src?: string; href?: string }[] = [{ id: "finance" }];
+const projects: { id: keyof Dict["own"]["items"]; picture: () => ReactNode }[] = [
+  { id: "site", picture: SitePicture },
+];
 
 export function OwnProjects() {
   const { t } = useLanguage();
-  const ready = projects.filter((project) => project.src);
-  if (!ready.length) return null;
   return (
     <section className="flex flex-col gap-7 pt-16 md:gap-9 md:pt-28">
       <div className="flex flex-wrap items-end justify-between gap-x-20 gap-y-4 px-2">
@@ -21,23 +24,44 @@ export function OwnProjects() {
           {t.own.intro}
         </p>
       </div>
-      {ready.map(({ id, src }) => {
-        const copy = t.own.items[id];
-        return (
-          <article key={id} className="own-project">
-            <div className="flex flex-col gap-4">
-              <p className="text-base text-muted-foreground">{copy.kind}</p>
-              <h3 className="brand-display text-balance text-[clamp(32px,3.6vw,52px)] leading-[1.02]">
-                {copy.title}
-              </h3>
-              <p className="max-w-[440px] text-xl leading-normal text-muted-foreground">
-                {copy.text}
-              </p>
-            </div>
-            <img src={src} alt={copy.title} width={1600} height={1200} loading="lazy" />
-          </article>
-        );
-      })}
+      <div className="own-projects">
+        {projects.map(({ id, picture: Picture }) => {
+          const copy = t.own.items[id];
+          return (
+            <article key={id} className="own-project">
+              <Picture />
+              <div className="flex flex-col gap-3">
+                <p className="text-base text-muted-foreground">{copy.kind}</p>
+                <h3 className="brand-display text-balance text-[clamp(30px,3vw,44px)] leading-[1.02]">
+                  {copy.title}
+                </h3>
+                <p className="max-w-[540px] text-lg leading-normal text-muted-foreground">
+                  {copy.text}
+                </p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </section>
+  );
+}
+
+/** The mark on its guides, as in the opening of the site, and a way to see the opening again */
+export function SitePicture() {
+  const { t } = useLanguage();
+  return (
+    <div className="own-picture own-site">
+      <svg viewBox={logo.viewBox} aria-hidden="true">
+        <LogoGrid />
+        <path d={logo.low} />
+        <path d={logo.bar} />
+        <path d={logo.high} />
+      </svg>
+      <button type="button" onClick={playOpening} className={focusRing}>
+        <RotateCcw aria-hidden className="h-4 w-4" />
+        {t.own.items.site.action}
+      </button>
+    </div>
   );
 }

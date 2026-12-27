@@ -31,7 +31,7 @@ export function SiteFooter() {
         ))}
       </nav>
       <div className="flex flex-col justify-end gap-2.5 text-subtle">
-        <Logo className="h-12 w-[70.5px]" />
+        <Logo className="h-12 w-[60.7px]" />
         <p>
           © {new Date().getFullYear()} {t.footer.legal}
         </p>

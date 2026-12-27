@@ -3,7 +3,9 @@ import { ArrowRight, Check, Linkedin, Mail } from "lucide-react";
 import { LocalLink } from "@/components/LocalLink";
 import { Faq } from "@/components/page/Faq";
 import { HeroWork } from "@/components/home/HeroWork";
+import { Opening } from "@/components/home/Opening";
 import { OwnProjects } from "@/components/home/OwnProjects";
+import { Results } from "@/components/home/Results";
 import { Works } from "@/components/home/Works";
 import { Arrow } from "@/components/site/Arrow";
 import { ContactForm, type Need } from "@/components/site/ContactForm";
@@ -110,12 +112,16 @@ export function HomePage() {
       id="top"
       className="brand-theme min-h-screen w-full overflow-x-clip bg-background text-foreground"
     >
+      <Opening />
       <SiteHeader />
 
       <main className="mx-auto flex max-w-[1408px] flex-col gap-6 px-6 pt-6">
         <Hero />
         <WhatIDo />
         <Works />
+        <div className="pt-10 md:pt-16">
+          <Results />
+        </div>
         <OwnProjects />
         <div className="pt-8 md:pt-16">
           <Marquee words={t.band} />

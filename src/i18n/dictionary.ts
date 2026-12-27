@@ -32,6 +32,8 @@ export const dictionary = {
       portraitAlt: "Portrait of Sebastián Jara",
       works: { "paw-royalty": "Brand and online store", "b-way": "Packaging" },
     },
+    /** Said while the mark is put together: lower cap, bar, upper cap */
+    opening: ["I design brands.", "I build websites.", "I automate work."],
     does: {
       heading: "What I do",
       items: [
@@ -46,6 +48,12 @@ export const dictionary = {
         },
       ],
     },
+    results: {
+      heading: "A webinar I designed and built, in numbers",
+      time: { value: "1 day", label: "to prepare a full webinar. It used to take 3 or 4" },
+      source: "Ventas Inteligentes webinar, Xtendo Global. HubSpot data, Aug 1 to Dec 24, 2026.",
+      link: "See the Xtendo case",
+    },
     own: {
       heading: "Passion projects",
       intro: "Things I build on my own, because I needed them or wanted to learn how.",
@@ -54,6 +62,12 @@ export const dictionary = {
           kind: "App",
           title: "An app to manage my money",
           text: "I wanted my expenses, due dates and investments in one place, so I built it.",
+        },
+        site: {
+          kind: "Web",
+          title: "This portfolio",
+          text: "I directed the design and built it with Claude. AI assistants can also look up my cases, services and experience, through an MCP server I added to the site.",
+          action: "Watch the opening again",
         },
       },
     },
@@ -369,6 +383,7 @@ export const dictionary = {
       portraitAlt: "Retrato de Sebastián Jara",
       works: { "paw-royalty": "Marca y tienda online", "b-way": "Packaging" },
     },
+    opening: ["Diseño marcas.", "Armo webs.", "Automatizo procesos."],
     does: {
       heading: "Qué hago",
       items: [
@@ -383,6 +398,13 @@ export const dictionary = {
         },
       ],
     },
+    results: {
+      heading: "Un webinar que diseñé y armé, en números",
+      time: { value: "1 día", label: "para armar un webinar completo. Antes llevaba 3 o 4" },
+      source:
+        "Webinar Ventas Inteligentes, Xtendo Global. Datos de HubSpot, del 1 de agosto al 24 de diciembre de 2026.",
+      link: "Ver el caso Xtendo",
+    },
     own: {
       heading: "Proyectos propios",
       intro:
@@ -392,6 +414,12 @@ export const dictionary = {
           kind: "App",
           title: "Una app para manejar mis finanzas",
           text: "Quería tener gastos, vencimientos e inversiones en un solo lugar, así que la armé.",
+        },
+        site: {
+          kind: "Web",
+          title: "Este portfolio",
+          text: "Dirigí el diseño y lo armé con Claude. Además, los asistentes de IA pueden consultar mis casos, servicios y experiencia, por un servidor MCP que sumé al sitio.",
+          action: "Ver la entrada otra vez",
         },
       },
     },

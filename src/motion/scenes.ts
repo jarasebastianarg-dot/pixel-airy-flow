@@ -481,7 +481,7 @@ function explainWork(main: HTMLElement) {
     const pages = visible(manual, "figure");
     when(manual, (timeline) => deal(timeline, pages), { hide: pages });
   }
-  for (const card of visible(main, ".numbers > *")) {
+  for (const card of visible(main, ".numbers > *, .results dl > div")) {
     if (!isBelow(card)) continue;
     const figures = visible(card, ".big, .number");
     const bars = visible(card, ".numbers-bar");

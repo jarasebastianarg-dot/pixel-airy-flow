@@ -150,6 +150,52 @@ export const folkways: StandardCase = {
           es: "Cada email tiene un objetivo: que el cliente vuelva a comprar, que se sume al club de vinos o que llegue a tiempo con un regalo. Los diseñé con el estilo de la tienda y con un paso claro para seguir en cada uno.",
         },
       ],
+      emailPlan: {
+        title: {
+          en: "How the cashback email is planned",
+          es: "Cómo está pensado el email de cashback",
+        },
+        width: 1200,
+        height: 665,
+        parts: [
+          {
+            src: "/work/folkways/email-part-title.webp",
+            alt: {
+              en: "Email title: Your next bottle has $22.30 waiting",
+              es: "Título del email: Your next bottle has $22.30 waiting",
+            },
+            title: { en: "The balance goes in the title", es: "El saldo va en el título" },
+            text: {
+              en: "The first thing they read is how much they have to spend.",
+              es: "Lo primero que se lee es cuánta plata hay a favor.",
+            },
+          },
+          {
+            src: "/work/folkways/email-part-credit.webp",
+            alt: {
+              en: "Cashback credit of $22.30 with the button Shop with cashback",
+              es: "Crédito de $22.30 con el botón Shop with cashback",
+            },
+            title: { en: "The amount and the button, together", es: "El monto y el botón, juntos" },
+            text: {
+              en: "One big number and one button, so the next step is clear.",
+              es: "Un número grande y un solo botón, así el paso siguiente queda claro.",
+            },
+          },
+          {
+            src: "/work/folkways/email-part-ideas.webp",
+            alt: {
+              en: "Three ideas on how to spend the cashback",
+              es: "Tres ideas para usar el cashback",
+            },
+            title: { en: "Three ideas to spend it", es: "Tres ideas para gastarlo" },
+            text: {
+              en: "They help people who don’t know what to buy yet.",
+              es: "Ayudan a quien todavía no sabe qué comprar.",
+            },
+          },
+        ],
+      },
       layout: "three",
       figures: [
         {

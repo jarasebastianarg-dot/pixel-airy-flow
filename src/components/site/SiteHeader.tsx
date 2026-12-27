@@ -43,7 +43,7 @@ export function SiteHeader() {
           onClick={close}
           className="logo-link flex min-h-11 items-center gap-3.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
-          <Logo className="h-[30px] w-11 md:h-10 md:w-[58.8px]" />
+          <Logo className="h-[30px] w-[37.9px] md:h-10 md:w-[50.6px]" />
           <span className="whitespace-nowrap text-[15px] font-medium tracking-[-0.02em] max-[359px]:sr-only md:text-[17px]">
             Sebastián Jara
           </span>
