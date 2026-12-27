@@ -1,5 +1,5 @@
 /** The slanted bar of the logo, which is behind every movement of the site */
-const ANGLE = 22.35;
+const ANGLE = 28.07;
 /** How much the bar leans, per pixel of height */
 export const LEAN = Math.tan((ANGLE * Math.PI) / 180);
 export { ANGLE };

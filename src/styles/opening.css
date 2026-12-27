@@ -23,8 +23,8 @@
     /* One pixel, in units of the drawing */
     --thin: 0.7;
     --small-height: 30px;
-    --small-width: 37.9px;
-    --menu-x: 34.95px;
+    --small-width: 44px;
+    --menu-x: 38px;
     --menu-y: 35px;
     --mark-x: 50cqw;
     --mark-y: 36cqh;
@@ -47,7 +47,7 @@
   /* The dark ground leaves with the orange bar on its edge */
   .opening-ground {
     position: absolute;
-    inset: 0 calc(-22cqh - 20cqw);
+    inset: 0 calc(-28cqh - 20cqw);
     border-left: max(56px, 13cqw) solid var(--brand);
     background: var(--ink);
     animation: photo-cut 0.95s var(--cross) 2.1s both;
@@ -144,8 +144,8 @@
       --times: 7;
       --thin: 0.4;
       --small-height: 40px;
-      --small-width: 50.6px;
-      --menu-x: calc(max(0px, (100cqw - 1408px) / 2) + 57.3px);
+      --small-width: 58.7px;
+      --menu-x: calc(max(0px, (100cqw - 1408px) / 2) + 61.35px);
       --mark-x: 31cqw;
       --mark-y: 50cqh;
     }

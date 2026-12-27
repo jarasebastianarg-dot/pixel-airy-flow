@@ -147,7 +147,7 @@
   --brand: oklch(0.6835 0.21 38); /* #FF5B1F */
   --brand-hover: oklch(0.7176 0.1822 40); /* #FF7440 */
   --ink: oklch(0.1822 0 0); /* #121212 */
-  --slant: -22.35deg; /* angle of the bar in the logo */
+  --slant: -28.07deg; /* angle of the bar in the logo */
 }
 
 .brand-theme,

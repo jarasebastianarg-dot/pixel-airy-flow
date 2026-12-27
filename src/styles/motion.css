@@ -244,10 +244,10 @@
     }
     /* The caps slide along the bar, so the gaps of the logo stay even */
     .logo-link:hover path:nth-child(1) {
-      transform: translate(-5px, 12px);
+      transform: translate(-6.4px, 12px);
     }
     .logo-link:hover path:nth-child(2) {
-      transform: translate(5px, -12px);
+      transform: translate(6.4px, -12px);
     }
   }
 
@@ -258,7 +258,7 @@
   [data-opening]:not([data-intro]) .photo-cut::after {
     content: "";
     position: absolute;
-    inset: 0 -45%;
+    inset: 0 -52%;
     border-left: clamp(18px, 3vw, 48px) solid var(--brand);
     background: var(--cut-panel, var(--card));
     pointer-events: none;
@@ -339,13 +339,13 @@
 @keyframes logo-side {
   from {
     opacity: 0;
-    transform: translate(calc(var(--side, 1) * -20px), calc(var(--side, 1) * 48px));
+    transform: translate(calc(var(--side, 1) * -25.6px), calc(var(--side, 1) * 48px));
   }
 }
 @keyframes logo-bar {
   from {
     opacity: 0;
-    transform: translate(-41px, 100px);
+    transform: translate(-53.3px, 100px);
   }
 }
 @keyframes build-piece {

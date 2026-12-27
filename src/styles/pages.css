@@ -46,7 +46,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   margin-top: 24px;
   overflow: hidden;
   border-radius: 36px;
@@ -71,6 +71,10 @@
   gap: 10px;
   max-width: 290px;
 }
+/* The bar leans over this side, more so at the bottom */
+.summary-work > div:last-child {
+  max-width: min(290px, calc(100% - 215px));
+}
 .summary-work p {
   font-size: 26px;
   font-weight: 500;
@@ -85,7 +89,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 48px;
-  padding: 40px 48px 40px 72px;
+  padding: 40px 48px 40px 104px;
   color: var(--background);
 }
 /* ::before is the panel and ::after the bar. src/motion/scenes.ts slides them with --panel-x/y and --bar-x/y. */
@@ -100,13 +104,13 @@
   transform-origin: 0 100%;
 }
 .summary-result::before {
-  left: -130px;
+  left: -140px;
   right: -240px;
   background: var(--foreground);
   translate: var(--panel-x, 0px) var(--panel-y, 0px);
 }
 .summary-result::after {
-  left: -166px;
+  left: -176px;
   width: 24px;
   background: var(--brand);
   translate: var(--bar-x, 0px) var(--bar-y, 0px);
@@ -129,16 +133,16 @@
 }
 @media (1080px < width <= 1340px) {
   .summary-work > div:last-child {
-    max-width: min(290px, calc(100% - 96px));
+    max-width: min(290px, calc(100% - 140px));
   }
   .summary-result {
-    padding-inline: 138px 36px;
+    padding-inline: 158px 36px;
   }
   .summary-result::before {
-    left: -60px;
+    left: -90px;
   }
   .summary-result::after {
-    left: -92px;
+    left: -122px;
   }
   .summary-headline {
     font-size: clamp(38px, 3.6vw, 48px);
@@ -155,7 +159,8 @@
     gap: 32px;
     padding: 36px 36px 44px;
   }
-  .summary-work > div {
+  .summary-work > div,
+  .summary-work > div:last-child {
     max-width: none;
   }
   .summary-result {
