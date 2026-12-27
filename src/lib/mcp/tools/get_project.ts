@@ -1,6 +1,7 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import { projects } from "./list_projects";
+import { projects } from "../projects";
+import { readOnly, reply } from "../reply";
 
 export default defineTool({
   name: "get_project",
@@ -12,7 +13,7 @@ export default defineTool({
       .min(1)
       .describe("Project slug, e.g. 'folkways'. Use list_projects to discover slugs."),
   },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  annotations: readOnly,
   handler: ({ slug }) => {
     const project = projects.find((p) => p.slug === slug.toLowerCase().trim());
     if (!project) {
@@ -21,9 +22,6 @@ export default defineTool({
         isError: true,
       };
     }
-    return {
-      content: [{ type: "text", text: JSON.stringify(project, null, 2) }],
-      structuredContent: { project },
-    };
+    return reply({ project });
   },
 });

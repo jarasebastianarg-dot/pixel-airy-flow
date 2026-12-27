@@ -6,6 +6,9 @@ import type { CaseStudy } from "@/lib/caseStudies";
  * and answers it with facts from real projects. Copy lives here in EN and ES.
  */
 
+/** The case shown on a service or topic page, told for that search */
+export type FeaturedCopy = { title: string; start: string; contribution: string; result: string };
+
 type Copy = {
   /** Short name used in nav, cards and breadcrumbs */
   name: string;
@@ -16,18 +19,32 @@ type Copy = {
   /** H1 */
   headline: string;
   intro: string;
+  price: { amount: string; time: string; revisions: string };
   forWho: string[];
   deliverables: string[];
-  proof: string;
+  featured: FeaturedCopy;
   faq: { q: string; a: string }[];
 };
 
 export type Service = {
-  slug: "brand-identity" | "shopify-stores" | "landing-pages-email" | "ai-design-workflows";
+  slug:
+    | "brand-identity"
+    | "shopify-stores"
+    | "landing-pages-email"
+    | "ai-design-workflows"
+    | "packaging-design";
+  featured: CaseStudy["slug"];
+  /** Photo for the featured case, when it is not the cover of the case */
+  featuredImage?: string;
+  /** Image for shared links, when it is not the one of the home */
+  ogImage?: string;
+  /** Other cases, under the featured one */
   related: CaseStudy["slug"][];
   tools: string[];
   /** Schema.org serviceType */
   serviceType: string;
+  /** false: quoted case by case, so the page says "Price" instead of "From" */
+  fixedPrice?: false;
   en: Copy;
   es: Copy;
 };
@@ -35,17 +52,19 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "brand-identity",
-    related: ["xtendo-global", "elevate-local", "paw-royalty"],
+    featured: "build",
+    related: ["xtendo-global", "elevate-local"],
     tools: ["Illustrator", "Photoshop", "InDesign", "Figma", "After Effects"],
     serviceType: "Brand identity design",
     en: {
       name: "Brand identity & brand manuals",
-      title: "Freelance Brand Identity Designer · Brand Manuals & Guidelines | Sebastián Jara",
+      title: "Freelance Brand Identity Designer | Sebastián Jara",
       description:
-        "Hire a freelance brand identity designer: logo systems, color, typography, brand manuals and templates your whole team can use. Remote from Buenos Aires, in English and Spanish.",
-      headline: "Brand identity and brand manuals that a whole company can actually use.",
+        "I design your logo, colors, type and photo style, and the brand manual and templates that help your team use them. From USD 600. Remote, English and Spanish.",
+      headline: "I design your brand identity and the manual that helps your team use it right.",
       intro:
-        "I design the visual identity of a brand (logo system, color, typography, photography and layouts) and write it down in a brand manual with ready-to-use templates. Then I make sure people use it: I train the team and, if needed, design the first campaigns, landing pages or packaging myself.",
+        "You get the logo, colors, typeface and photo style, explained in a brand manual, along with ready-to-use templates. I can also train your team and design the first campaigns, landing pages or packaging.",
+      price: { amount: "USD 600", time: "2 to 4 weeks", revisions: "2 revision rounds" },
       forWho: [
         "New brands that need an identity from zero.",
         "Companies with a logo but no visual system, where every team makes pieces its own way.",
@@ -57,18 +76,22 @@ export const services: Service[] = [
         "Typography system with sizes for titles and body text.",
         "Brand manual (PDF) with voice and tone, photography, web, social media and co-branding rules.",
         "Templates: presentations, social posts, documents, email signatures or business cards.",
-        "Optional: logo animation, sub-brands and team training.",
+        "Optional: packaging, logo animation, sub-brands and team training.",
       ],
-      proof:
-        "At Xtendo Global I turned a new logo with no visual direction into a 45-page brand manual and a library of 15+ templates used by 1,700+ people in 9 countries. For Elevate Local I designed a complete identity for a European agency, fully remote.",
+      featured: {
+        title: "A new brand for Build, a company that designs and builds trade show stands",
+        start: "The logo and sales material only talked about construction.",
+        contribution: "Logo, colors, typeface, sales deck and a brand video.",
+        result: "The deck they take to every client now shows that they design their stands, too.",
+      },
       faq: [
         {
           q: "How long does a brand identity project take?",
-          a: "It depends on the scope. A focused identity with its guidelines usually takes a few weeks; a full brand system with a long manual and templates takes longer. I give you a timeline with the proposal.",
+          a: "The identity with its short manual takes 2 to 4 weeks, with 2 revision rounds. The complete brand, with an extended manual, store and emails, takes 8 to 10. The exact date goes in the proposal and the contract.",
         },
         {
           q: "Do you only design the logo?",
-          a: "No. The logo is one part. I design the full system around it and the manual that explains how to use it, so the brand looks the same no matter who makes the piece.",
+          a: "No. I also design the colors, type and templates, and write the manual that explains how to use it all.",
         },
         {
           q: "Can you work with a logo we already have?",
@@ -78,12 +101,13 @@ export const services: Service[] = [
     },
     es: {
       name: "Identidad de marca y manuales",
-      title: "Diseñador de identidad de marca freelance · Manuales de marca | Sebastián Jara",
+      title: "Diseñador de identidad de marca freelance | Sebastián Jara",
       description:
-        "Diseñador de identidad de marca freelance: sistema de logo, color, tipografía, manual de marca y plantillas que todo el equipo puede usar. Remoto desde Buenos Aires, en español e inglés.",
-      headline: "Identidad y manuales de marca que toda una empresa puede usar de verdad.",
+        "Diseño tu logo, colores, tipografía y estilo de fotos, y el manual de marca con plantillas para que tu equipo lo use bien. Desde USD 600. Remoto.",
+      headline: "Diseño la identidad de tu marca y el manual para que tu equipo la use bien.",
       intro:
-        "Diseño la identidad visual de una marca (sistema de logo, color, tipografía, fotografía y diagramación) y la dejo por escrito en un manual con plantillas listas para usar. Después me aseguro de que se use: capacito al equipo y, si hace falta, diseño yo las primeras campañas, landing pages o packaging.",
+        "Te entrego el logo, los colores, la tipografía y el estilo de las fotos, explicados en un manual, con plantillas listas para usar. También puedo capacitar a tu equipo y diseñar las primeras campañas, landing pages o packaging.",
+      price: { amount: "USD 600", time: "2 a 4 semanas", revisions: "2 rondas de cambios" },
       forWho: [
         "Marcas nuevas que necesitan una identidad desde cero.",
         "Empresas con logo pero sin sistema visual, donde cada equipo hace las piezas a su manera.",
@@ -95,18 +119,23 @@ export const services: Service[] = [
         "Sistema tipográfico con tamaños para títulos y textos.",
         "Manual de marca (PDF) con tono de voz, fotografía, web, redes y co-branding.",
         "Plantillas: presentaciones, posteos, documentos, firmas de email o tarjetas.",
-        "Opcional: animación del logo, sub-marcas y capacitación del equipo.",
+        "Opcional: packaging, animación del logo, sub-marcas y capacitación del equipo.",
       ],
-      proof:
-        "En Xtendo Global convertí un logo nuevo sin dirección estética en un manual de marca de 45 páginas y una biblioteca de más de 15 plantillas que usan más de 1.700 personas en 9 países. Para Elevate Local diseñé la identidad completa de una agencia europea, 100% a distancia.",
+      featured: {
+        title: "La marca nueva de Build, una empresa que diseña y construye stands",
+        start: "El logo y el material de ventas hablaban solo de construcción.",
+        contribution: "Logo, colores, tipografía, presentación comercial y un video de marca.",
+        result:
+          "La presentación que llevan a cada cliente ahora muestra que también diseñan los stands.",
+      },
       faq: [
         {
           q: "¿Cuánto tarda un proyecto de identidad de marca?",
-          a: "Depende del alcance. Una identidad acotada con su manual suele llevar algunas semanas; un sistema de marca completo con un manual largo y plantillas lleva más. Te paso los plazos junto con la propuesta.",
+          a: "La identidad con su manual corto lleva de 2 a 4 semanas, con 2 rondas de cambios. La marca completa, con manual extendido, tienda y emails, lleva de 8 a 10. La fecha exacta queda en la propuesta y en el contrato.",
         },
         {
           q: "¿Solo diseñás el logo?",
-          a: "No. El logo es una parte. Diseño todo el sistema alrededor y el manual que explica cómo usarlo, para que la marca se vea igual sin importar quién haga la pieza.",
+          a: "No. También diseño los colores, la tipografía y las plantillas, y escribo el manual que explica cómo usar todo.",
         },
         {
           q: "¿Podés trabajar con un logo que ya tenemos?",
@@ -117,20 +146,22 @@ export const services: Service[] = [
   },
   {
     slug: "shopify-stores",
-    related: ["paw-royalty", "folkways", "b-way"],
+    featured: "paw-royalty",
+    related: ["folkways", "b-way"],
     tools: ["Shopify", "Liquid", "HTML / CSS", "HubSpot"],
     serviceType: "Shopify store design and development",
     en: {
       name: "Shopify store design & development",
-      title: "Shopify Store Design & Development · Freelance Shopify Designer | Sebastián Jara",
+      title: "Freelance Shopify Designer & Developer | Sebastián Jara",
       description:
-        "Freelance Shopify designer and developer: I design and build your Shopify store from zero or redesign the one you have, coded in Liquid, with subscriptions, B2B wholesale and HubSpot emails. Remote, in English and Spanish.",
-      headline: "Shopify stores designed and built from scratch, around how your customers shop.",
+        "I design and code custom Shopify stores in Liquid: new stores, redesigns, migrations, subscriptions and B2B wholesale. From USD 900. Remote.",
+      headline: "I design and code your Shopify store.",
       intro:
-        "I design the store and code it myself in Shopify Liquid, HTML and CSS, without bought themes or a pile of apps. That means the store looks the way it was designed, loads fast and is easy for your team to run. I also set up the emails that bring customers back.",
+        "I don’t use bought themes. I code the store in Shopify Liquid, HTML and CSS, so it matches the design and your team can edit it without installing an app for every little thing. I also set up the emails for your customers.",
+      price: { amount: "USD 900", time: "3 to 5 weeks", revisions: "3 revision rounds" },
       forWho: [
         "Brands launching their first Shopify store.",
-        "Stores that outgrew their theme and need a redesign that sells better.",
+        "Stores that outgrew their theme and need a redesign.",
         "Brands that need custom features: subscriptions, quizzes or a B2B wholesale section.",
       ],
       deliverables: [
@@ -138,10 +169,15 @@ export const services: Service[] = [
         "Theme coded in Liquid with native sections your team can edit.",
         "Store redesigns and rebuilds, including large catalogs.",
         "Subscribe & Save, product quizzes and B2B pricing for tagged customer accounts.",
-        "Email flows and campaigns in HubSpot, designed and built.",
+        "Email flows and campaigns in HubSpot (or the platform you already use), designed and built.",
       ],
-      proof:
-        "I launched Paw Royalty's store from zero for the US market, with Subscribe & Save, a wellness quiz and a B2B wholesale portal. I rebuilt the store of Folkways, a wine shop with 2,000+ products, and replaced its cart, upsell and pop-up apps with native sections. At B-WAY I ran three Shopify stores for the US, Brazil and Argentina.",
+      featured: {
+        title: "The online store for Paw Royalty, a pet supplement brand",
+        start: "They were getting ready to launch in the US and had no store.",
+        contribution:
+          "I designed and coded the store, with subscriptions, a quiz and a wholesale section.",
+        result: "They sell to pet owners and to retailers from the same site.",
+      },
       faq: [
         {
           q: "Do you use ready-made Shopify themes?",
@@ -163,15 +199,16 @@ export const services: Service[] = [
     },
     es: {
       name: "Diseño y armado de tiendas en Shopify",
-      title: "Diseño de tiendas Shopify · Diseñador web Shopify freelance | Sebastián Jara",
+      title: "Diseñador Shopify freelance en Argentina | Sebastián Jara",
       description:
-        "Diseñador web Shopify freelance: diseño y armo tu tienda Shopify desde cero o rediseño la que tenés, programada en Liquid, con suscripciones, venta mayorista B2B y emails en HubSpot. Remoto, en español e inglés.",
-      headline: "Tiendas Shopify diseñadas y armadas desde cero, pensadas para cómo compran tus clientes.",
+        "Diseño y programo tiendas Shopify a medida en Liquid: tiendas nuevas, rediseños, migraciones, suscripciones y venta mayorista. Desde USD 900.",
+      headline: "Diseño y programo tu tienda en Shopify.",
       intro:
-        "Diseño la tienda y la programo yo en Shopify Liquid, HTML y CSS, sin temas comprados ni una pila de apps. Así la tienda se ve como se diseñó, carga rápido y es fácil de manejar para tu equipo. También armo los emails que hacen volver a los clientes.",
+        "No uso temas comprados. Programo la tienda en Shopify Liquid, HTML y CSS, para que quede como la diseñamos y tu equipo pueda editarla sin instalar una app para cada cosa. También armo los emails para tus clientes.",
+      price: { amount: "USD 900", time: "3 a 5 semanas", revisions: "3 rondas de cambios" },
       forWho: [
         "Marcas que lanzan su primera tienda en Shopify.",
-        "Tiendas que quedaron chicas con su tema y necesitan un rediseño que venda más.",
+        "Tiendas que quedaron chicas con su tema y necesitan un rediseño.",
         "Marcas que necesitan funciones a medida: suscripciones, quizzes o una sección mayorista B2B.",
       ],
       deliverables: [
@@ -179,10 +216,15 @@ export const services: Service[] = [
         "Tema programado en Liquid con secciones nativas que tu equipo puede editar.",
         "Rediseño y rearmado de tiendas, incluso con catálogos grandes.",
         "Subscribe & Save, quizzes de producto y precios B2B para cuentas con tag.",
-        "Flujos y campañas de email en HubSpot, diseñados y armados.",
+        "Flujos y campañas de email en HubSpot (o la plataforma que ya uses), diseñados y armados.",
       ],
-      proof:
-        "Lancé desde cero la tienda de Paw Royalty para Estados Unidos, con Subscribe & Save, un quiz de bienestar y un portal mayorista B2B. Rearmé la tienda de Folkways, una tienda de vinos con más de 2.000 productos, y reemplacé sus apps de carrito, upsell y pop-ups por secciones nativas. En B-WAY manejé tres tiendas Shopify para Estados Unidos, Brasil y Argentina.",
+      featured: {
+        title: "La tienda online de Paw Royalty, una marca de suplementos para mascotas",
+        start: "Se preparaban para salir en Estados Unidos y no tenían tienda.",
+        contribution:
+          "Diseñé y programé la tienda, con suscripción, un quiz y una sección mayorista.",
+        result: "Venden a dueños de mascotas y a comercios desde el mismo sitio.",
+      },
       faq: [
         {
           q: "¿Usás temas de Shopify ya hechos?",
@@ -205,17 +247,20 @@ export const services: Service[] = [
   },
   {
     slug: "landing-pages-email",
-    related: ["xtendo-global", "paw-royalty", "folkways"],
-    tools: ["HubSpot", "Meta Ads", "Make"],
+    featured: "xtendo-global",
+    featuredImage: "/work/xtendo/webinar-landing-page.webp",
+    related: ["paw-royalty", "folkways"],
+    tools: ["HubSpot", "Figma", "Claude", "Make"],
     serviceType: "Landing page and email design",
     en: {
       name: "Landing pages & email in HubSpot",
-      title: "HubSpot Landing Page & Email Designer · Freelance | Sebastián Jara",
+      title: "HubSpot Landing Page & Email Designer | Sebastián Jara",
       description:
-        "Freelance landing page and email designer for HubSpot: webinar and campaign landing pages, forms and email flows, designed and built on your brand. Remote, in English and Spanish.",
-      headline: "Landing pages and emails in HubSpot, designed and built on your brand.",
+        "I design and build landing pages, forms and email flows in HubSpot, on your brand and ready to send. For webinars, campaigns and e-commerce.",
+      headline: "I design and build landing pages and emails in HubSpot.",
       intro:
-        "I design and build the pages and emails of your campaigns: the landing page with its form, the invitation and follow-up emails, and the social posts that send people there. All on the same brand system, so every campaign looks like the same company.",
+        "I take care of the whole campaign: the landing page with its form, the invitation and follow-up emails, and the social posts to promote it. Every piece uses your brand, and I hand it over up and running.",
+      price: { amount: "USD 900", time: "3 to 5 weeks", revisions: "3 revision rounds" },
       forWho: [
         "B2B companies that run webinars and campaigns in HubSpot.",
         "E-commerce brands that sell through email flows.",
@@ -224,16 +269,22 @@ export const services: Service[] = [
       deliverables: [
         "Campaign and webinar landing pages with forms connected to your CRM.",
         "Invitation, reminder and follow-up emails.",
-        "Email flows: welcome, cart, cashback and subscription.",
+        "Email flows in HubSpot (or the platform you already use): welcome, cart, cashback and subscription.",
         "Reusable templates so your team can launch the next campaign on its own.",
         "Campaigns in several languages (Spanish, Portuguese, English).",
       ],
-      proof:
-        "At Xtendo Global I design and build the webinar funnels in HubSpot. One invitation email reached a 48% open rate and a 9.6% click rate (bots excluded), and with AI the whole webinar workflow (deck, landing page, emails, promo and post-webinar pieces) now takes 1 day instead of 3 or 4. I also designed and built the HubSpot emails for Paw Royalty and Folkways.",
+      featured: {
+        title: "Webinars for Xtendo Global, a B2B company of 1,700+ people",
+        start: "Preparing a full webinar took 3 or 4 days.",
+        contribution:
+          "A workflow for making the deck, the landing page, the emails and the promo pieces.",
+        result:
+          "It now takes me 1 day. For the webinar on demand peaks, 23.7% of landing page visitors signed up.",
+      },
       faq: [
         {
           q: "Do you design or also build the pages?",
-          a: "Both. I design them and build them directly in HubSpot, so what goes live is exactly what was designed.",
+          a: "Both. I design them and build them in HubSpot, or in the platform you already use.",
         },
         {
           q: "Can you make campaigns in Spanish and Portuguese?",
@@ -241,18 +292,19 @@ export const services: Service[] = [
         },
         {
           q: "How fast can a landing page be ready?",
-          a: "With templates and AI for the first draft, a landing page can be ready in about a day once the content is defined.",
+          a: "The first project takes 3 to 5 weeks, because it includes design, build and 3 revision rounds. The campaigns that follow go out much faster, because the templates are already there.",
         },
       ],
     },
     es: {
       name: "Landing pages y emails en HubSpot",
-      title: "Diseñador de landing pages y emails en HubSpot · Freelance | Sebastián Jara",
+      title: "Landing pages y emails en HubSpot | Sebastián Jara",
       description:
-        "Diseñador freelance de landing pages y emails para HubSpot: landings de webinars y campañas, formularios y flujos de email, diseñados y armados con tu marca. Remoto, en español e inglés.",
-      headline: "Landing pages y emails en HubSpot, diseñados y armados con tu marca.",
+        "Diseño y armo landing pages, formularios y flujos de email en HubSpot, con tu marca y listos para usar. Para webinars, campañas y e-commerce.",
+      headline: "Diseño y armo landing pages y emails en HubSpot.",
       intro:
-        "Diseño y armo las páginas y los emails de tus campañas: la landing con su formulario, los emails de invitación y seguimiento, y los posteos que llevan a la gente ahí. Todo con el mismo sistema de marca, para que cada campaña se vea como la misma empresa.",
+        "Me ocupo de la campaña completa: la landing con su formulario, los emails de invitación y seguimiento, y los posteos para difundirla. Uso tu marca en todas las piezas y te dejo todo funcionando.",
+      price: { amount: "USD 900", time: "3 a 5 semanas", revisions: "3 rondas de cambios" },
       forWho: [
         "Empresas B2B que hacen webinars y campañas en HubSpot.",
         "Marcas de e-commerce que venden con flujos de email.",
@@ -261,16 +313,22 @@ export const services: Service[] = [
       deliverables: [
         "Landing pages de campañas y webinars con formularios conectados a tu CRM.",
         "Emails de invitación, recordatorio y seguimiento.",
-        "Flujos de email: bienvenida, carrito, cashback y suscripción.",
+        "Flujos de email en HubSpot (o la plataforma que ya uses): bienvenida, carrito, cashback y suscripción.",
         "Plantillas reutilizables para que tu equipo lance la próxima campaña solo.",
         "Campañas en varios idiomas (español, portugués, inglés).",
       ],
-      proof:
-        "En Xtendo Global diseño y armo los embudos de webinars en HubSpot. Un email de invitación llegó a 48% de apertura y 9,6% de clics (sin contar bots), y con IA todo el flujo de un webinar (presentación, landing, emails, piezas de promoción y post-webinar) ahora lleva 1 día en vez de 3 o 4. También diseñé y armé los emails en HubSpot de Paw Royalty y Folkways.",
+      featured: {
+        title: "Los webinars de Xtendo Global, una empresa B2B de más de 1.700 personas",
+        start: "Preparar un webinar completo llevaba 3 o 4 días.",
+        contribution:
+          "Un flujo de trabajo para hacer la presentación, la landing, los emails y la promoción.",
+        result:
+          "Ahora me lleva 1 día. En el webinar de picos de demanda se inscribió el 23,7% de quienes visitaron la landing.",
+      },
       faq: [
         {
           q: "¿Diseñás o también armás las páginas?",
-          a: "Las dos cosas. Las diseño y las armo directamente en HubSpot, así lo que sale publicado es exactamente lo que se diseñó.",
+          a: "Las dos cosas. Las diseño y las armo en HubSpot, o en la plataforma que ya uses.",
         },
         {
           q: "¿Podés hacer campañas en español y portugués?",
@@ -278,87 +336,212 @@ export const services: Service[] = [
         },
         {
           q: "¿En cuánto tiempo puede estar lista una landing?",
-          a: "Con plantillas e IA para el primer borrador, una landing puede estar lista en alrededor de un día una vez definido el contenido.",
+          a: "El primer proyecto lleva de 3 a 5 semanas, porque incluye diseño, armado y 3 rondas de cambios. Las campañas que siguen salen mucho más rápido, porque ya están las plantillas.",
         },
       ],
     },
   },
   {
     slug: "ai-design-workflows",
-    related: ["xtendo-global"],
-    tools: ["Claude", "Gemini", "Claude Design"],
+    featured: "xtendo-global",
+    related: [],
+    tools: ["Claude", "Canva", "Figma"],
     serviceType: "AI design workflow consulting",
+    fixedPrice: false,
     en: {
       name: "AI design workflows for teams",
-      title: "AI Brand Guidelines & Design Workflows for Teams (Claude, Gemini) | Sebastián Jara",
+      title: "AI Design Workflows for Teams | Sebastián Jara",
       description:
-        "I set up AI design workflows for teams: AI assistants trained on your brand manual, prompt books and training so anyone can create on-brand pieces faster. Remote, in English and Spanish.",
-      headline: "AI tools that let your whole team create on-brand pieces, faster.",
+        "I turn your brand rules into an AI design system, prompts and templates, and train your team to make on-brand pieces faster. Remote, English and Spanish.",
+      headline: "I build AI workflows that help your team design faster.",
       intro:
-        "I turn your brand manual into AI tools your team can use: an AI assistant that creates on-brand pieces from one sentence, a prompt book for designers and a guide for people who have never used AI. Then I train the team so the tools are actually used.",
+        "Starting from one document, your team makes a first version of the deck, landing page, emails and campaign pieces. The AI follows the rules in your brand manual, and a designer reviews everything and decides.",
+      price: {
+        amount: "Custom",
+        time: "Depends on the process",
+        revisions: "Price and timeline in writing after the brief",
+      },
       forWho: [
-        "Companies where the design team can't keep up with every request.",
-        "Teams outside design (sales, HR, marketing) that need on-brand pieces quickly.",
-        "Design teams that want to use AI without losing the brand's look.",
+        "Companies where the design team can’t keep up with requests.",
+        "Marketing teams that need more pieces per week at the same quality.",
+        "Design teams that want to use AI without losing the brand’s look.",
       ],
       deliverables: [
-        "An AI assistant (in Claude or the tool your team uses) trained on your brand manual and official logos.",
-        "A step-by-step guide for people who have never used AI.",
-        "A prompt book with visual rules and ready-to-use prompts for designers.",
-        "A plan B with editable templates when AI is not the right tool.",
-        "Team training sessions.",
+        "An AI workflow that turns one document into a deck, landing page, emails and campaign pieces, on brand.",
+        "Visual rules and ready-to-use prompts for your design team.",
+        "Editable templates for pieces where AI isn’t the right tool.",
+        "Team training.",
       ],
-      proof:
-        "At Xtendo Global I built a design system in Claude for my design team: faster pieces, better quality and fewer feedback rounds. I also made Canva templates for other areas, and with AI the whole webinar workflow went from 3-4 days to 1 day.",
+      featured: {
+        title: "An AI design system for the team at Xtendo Global",
+        start: "A new brand, with every piece designed from scratch.",
+        contribution:
+          "I turned the manual’s rules into a system in Claude and trained the designers on the team.",
+        result:
+          "They make pieces with AI that already follow the brand, so there’s less to correct.",
+      },
       faq: [
         {
-          q: "Do people need to know how to use AI?",
-          a: "No. The tool is designed for people who have never used AI: they ask in one sentence and get an image ready to publish, with a guide that explains every step.",
-        },
-        {
-          q: "Will the AI respect our brand?",
-          a: "It's trained on your brand manual and official logos, and the guide includes a checklist before publishing. There's also a plan B with templates for when the result isn't right.",
+          q: "Does AI design for you?",
+          a: "No. The ideas and decisions are mine. I use AI to work faster and to help the team follow the brand rules.",
         },
         {
           q: "Which AI tools do you use?",
-          a: "Mainly Gemini and Claude. I pick the one that fits the tools your company already uses.",
+          a: "Mostly Claude. I pick whatever fits the tools your company already uses.",
+        },
+        {
+          q: "Do we need a brand manual first?",
+          a: "It helps a lot. If you don’t have one, I write it first and build the system on top of it.",
         },
       ],
     },
     es: {
       name: "Flujos de diseño con IA para equipos",
-      title: "Flujos de diseño con IA y herramientas de marca para equipos (Claude, Gemini) | Sebastián Jara",
+      title: "Flujos de diseño con IA para equipos | Sebastián Jara",
       description:
-        "Armo flujos de diseño con IA para equipos: asistentes de IA entrenados con tu manual de marca, prompt books y capacitación para que cualquiera haga piezas de marca más rápido. Remoto, en español e inglés.",
-      headline: "Herramientas de IA para que todo tu equipo haga piezas de marca, más rápido.",
+        "Paso las reglas de tu marca a un sistema de diseño con IA, prompts y plantillas, y capacito a tu equipo para producir más rápido. Remoto.",
+      headline: "Armo flujos de trabajo con IA para que tu equipo diseñe más rápido.",
       intro:
-        "Convierto tu manual de marca en herramientas de IA que tu equipo puede usar: un asistente de IA que crea piezas de marca a partir de una frase, un prompt book para diseñadores y una guía para gente que nunca usó IA. Después capacito al equipo para que las herramientas se usen de verdad.",
+        "Con un documento de base, tu equipo arma una primera versión de la presentación, la landing, los emails y las piezas de la campaña. La IA sigue las reglas de tu manual de marca, y un diseñador revisa todo y decide.",
+      price: {
+        amount: "A medida",
+        time: "Según el proceso",
+        revisions: "Precio y plazo por escrito después del brief",
+      },
       forWho: [
         "Empresas donde el equipo de diseño no llega con todos los pedidos.",
-        "Equipos que no son de diseño (ventas, RR.HH., marketing) y necesitan piezas de marca rápido.",
+        "Equipos de marketing que necesitan más piezas por semana con la misma calidad.",
         "Equipos de diseño que quieren usar IA sin perder la estética de la marca.",
       ],
       deliverables: [
-        "Un asistente de IA (en Claude o la herramienta que use tu equipo) entrenado con tu manual de marca y los logos oficiales.",
-        "Una guía paso a paso para gente que nunca usó IA.",
-        "Un prompt book con reglas visuales y prompts listos para diseñadores.",
-        "Un plan B con plantillas editables para cuando la IA no es la herramienta indicada.",
-        "Capacitaciones para el equipo.",
+        "Un flujo con IA que convierte un documento en presentación, landing, emails y piezas de campaña, con tu marca.",
+        "Reglas visuales y prompts listos para tu equipo de diseño.",
+        "Plantillas editables para las piezas donde la IA no es la herramienta indicada.",
+        "Capacitación del equipo.",
       ],
-      proof:
-        "En Xtendo Global armé un sistema de diseño en Claude para mi equipo de diseño: piezas más rápidas, de mejor calidad y con menos rondas de cambios. También hice plantillas en Canva para otras áreas, y con IA todo el flujo de un webinar pasó de 3-4 días a 1 día.",
+      featured: {
+        title: "Un sistema de diseño con IA para el equipo de Xtendo Global",
+        start: "Una marca nueva, y cada pieza se diseñaba de cero.",
+        contribution:
+          "Pasé las reglas del manual a un sistema en Claude y capacité a los diseñadores del equipo.",
+        result: "Hacen piezas con IA que ya respetan la marca, y necesitan menos correcciones.",
+      },
       faq: [
         {
-          q: "¿La gente necesita saber usar IA?",
-          a: "No. La herramienta está pensada para gente que nunca usó IA: piden en una frase y reciben una imagen lista para publicar, con una guía que explica cada paso.",
-        },
-        {
-          q: "¿La IA respeta nuestra marca?",
-          a: "Está entrenada con tu manual de marca y los logos oficiales, y la guía incluye un checklist antes de publicar. También hay un plan B con plantillas para cuando el resultado no sale bien.",
+          q: "¿La IA diseña por vos?",
+          a: "No. Las ideas y las decisiones son mías. Uso la IA para producir más rápido y para que el equipo respete las reglas de la marca.",
         },
         {
           q: "¿Qué herramientas de IA usás?",
-          a: "Principalmente Gemini y Claude. Elijo la que encaja con las herramientas que tu empresa ya usa.",
+          a: "Principalmente Claude. Elijo la que encaja con lo que tu empresa ya usa.",
+        },
+        {
+          q: "¿Necesitamos tener un manual de marca antes?",
+          a: "Ayuda mucho. Si no tienen uno, lo escribo primero y armo el sistema sobre esa base.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "packaging-design",
+    ogImage: "/og/packaging.jpg",
+    featured: "b-way",
+    related: ["elevate-local", "build"],
+    tools: ["Illustrator", "Photoshop"],
+    serviceType: "Packaging design",
+    en: {
+      name: "Packaging & label design",
+      title: "Freelance Packaging & Label Designer | Sebastián Jara",
+      description:
+        "I design boxes and labels for your whole product line, with print-ready files, and review the proofs with your printer or factory. Remote, English and Spanish.",
+      headline: "I design packaging and labels, with print-ready files.",
+      intro:
+        "I design the box or label for each product and make sure the whole line reads as one brand. I work on the die-cut and check proofs with the printer or factory before anything goes to print.",
+      price: {
+        amount: "USD 450",
+        time: "Depends on the number of pieces",
+        revisions: "Agreed in writing",
+      },
+      forWho: [
+        "Brands launching their first product.",
+        "Brands with several products that don’t look like one line yet.",
+        "Brands that sell in stores and online, and need packaging that reads well in both.",
+      ],
+      deliverables: [
+        "Design of the main box or label, which you approve before I move on to the rest.",
+        "Adaptation to each product in the line, with its own color or graphic.",
+        "Printed interiors and accessory labels, if the product needs them.",
+        "Print files in vector PDF, with bleed and die lines, plus the editable files.",
+        "Proof checks with the printer or factory.",
+      ],
+      featured: {
+        title: "Packaging for every line at B-WAY, a barber tools brand",
+        start: "Clippers, trimmers and hair dryers, each line with its own box.",
+        contribution:
+          "I designed the boxes and worked with the factory in China, from the die-cut to the final print run.",
+        result:
+          "Each line has its own color and lettering, and they all share the logo, the typeface and a printed interior.",
+      },
+      faq: [
+        {
+          q: "Do you work with factories in other countries?",
+          a: "Yes. For B-WAY I worked directly with the factory in China, from approving the die-cut to the final print run.",
+        },
+        {
+          q: "Can I hire you for a single label?",
+          a: "Yes. Tell me what the product is and what size it needs to be, and I’ll send you a price in writing.",
+        },
+        {
+          q: "Can you design the brand and the store, too?",
+          a: "Yes. I can do the identity, the packaging and the Shopify store. If you already have a brand, I’ll work with it.",
+        },
+      ],
+    },
+    es: {
+      name: "Packaging y etiquetas",
+      title: "Diseñador de packaging y etiquetas | Sebastián Jara",
+      description:
+        "Diseño cajas y etiquetas para toda tu línea de productos, con archivos listos para imprenta, y reviso las pruebas con la imprenta o la fábrica.",
+      headline: "Diseño packaging y etiquetas, con los archivos listos para imprenta.",
+      intro:
+        "Diseño la caja o la etiqueta de cada producto y me ocupo de que toda la línea se reconozca como una sola marca. Trabajo sobre el troquel y reviso las pruebas con la imprenta o la fábrica antes de imprimir.",
+      price: {
+        amount: "USD 450",
+        time: "Según la cantidad de piezas",
+        revisions: "Acordados por escrito",
+      },
+      forWho: [
+        "Marcas que lanzan su primer producto.",
+        "Marcas con varios productos que hoy no parecen de la misma línea.",
+        "Marcas que venden en locales y online, y necesitan un envase que se lea bien en los dos lugares.",
+      ],
+      deliverables: [
+        "Diseño de la caja o etiqueta principal, que aprobás antes de seguir con el resto.",
+        "Adaptación a cada producto de la línea, con un color o un recurso propio.",
+        "Interior impreso y etiquetas de accesorios, si el producto los lleva.",
+        "Archivos para imprenta en PDF vectorial, con sangrado y troquel, más los editables.",
+        "Revisión de las pruebas con la imprenta o la fábrica.",
+      ],
+      featured: {
+        title: "El packaging de cada línea de B-WAY, una marca de herramientas para barberos",
+        start: "Máquinas, trimmers y secadores, cada línea con su propia caja.",
+        contribution:
+          "Diseñé las cajas y trabajé con la fábrica en China, desde el troquel hasta la impresión final.",
+        result:
+          "Cada línea tiene su color y su lettering, y todas comparten el logo, la tipografía y el interior impreso.",
+      },
+      faq: [
+        {
+          q: "¿Trabajás con fábricas de otros países?",
+          a: "Sí. Para B-WAY trabajé directo con la fábrica en China, desde que aprobábamos el troquel hasta la impresión final.",
+        },
+        {
+          q: "¿Puedo pedirte una sola etiqueta?",
+          a: "Sí. Contame qué producto es y en qué tamaño va, y te paso el precio por escrito.",
+        },
+        {
+          q: "¿También podés diseñar la marca y la tienda?",
+          a: "Sí. Puedo hacer la identidad, el packaging y la tienda en Shopify. Si ya tenés marca, trabajo sobre la que tenés.",
         },
       ],
     },
@@ -366,19 +549,3 @@ export const services: Service[] = [
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
-
-/** Shared "how we work" steps, shown on every service page */
-export const process = {
-  en: [
-    { t: "Intro call", b: "We talk about your business, your goals and what you need." },
-    { t: "Proposal", b: "You get a written proposal with scope, deliverables, timeline and price." },
-    { t: "Design and build", b: "I design, share progress at agreed checkpoints and build what's needed." },
-    { t: "Handoff", b: "You get the final files, guidelines or access, plus a walkthrough for your team." },
-  ],
-  es: [
-    { t: "Llamada inicial", b: "Hablamos de tu negocio, tus objetivos y lo que necesitás." },
-    { t: "Propuesta", b: "Te mando una propuesta por escrito con alcance, entregables, plazos y precio." },
-    { t: "Diseño y desarrollo", b: "Diseño, te muestro avances en las fechas acordadas y armo lo que haga falta." },
-    { t: "Entrega", b: "Recibís los archivos finales, manuales o accesos, y una explicación para tu equipo." },
-  ],
-};
