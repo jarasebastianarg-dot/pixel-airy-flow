@@ -33,6 +33,35 @@ export const xtendoGlobal = {
       es: "Eso incluye la presentación, la landing, los emails y la promoción. Además, las otras áreas editan sus piezas en Canva con plantillas que armé yo.",
     },
   },
+  decisions: [
+    {
+      title: {
+        en: "Templates in Canva for the other teams",
+        es: "Plantillas en Canva para las otras áreas",
+      },
+      why: {
+        en: "The people using them aren’t designers. They change the text and the piece is already on brand.",
+        es: "Quienes las usan no son diseñadores. Cambian el texto y la pieza ya sale con la marca.",
+      },
+    },
+    {
+      title: {
+        en: "A design system in Claude for my team",
+        es: "Un sistema de diseño en Claude para mi equipo",
+      },
+      why: {
+        en: "Pieces start from the rules of the brand, so they need fewer corrections.",
+        es: "Las piezas arrancan con las reglas de la marca, así que necesitan menos correcciones.",
+      },
+    },
+    {
+      title: { en: "One workflow for the whole webinar", es: "Un solo flujo para todo el webinar" },
+      why: {
+        en: "Deck, landing page, emails and promotion come out of the same document, so nothing starts from zero.",
+        es: "Presentación, landing, emails y promoción salen del mismo documento, así nada empieza de cero.",
+      },
+    },
+  ],
   changes: {
     title: { en: "What changed at Xtendo", es: "Qué cambió en Xtendo" },
     rows: [

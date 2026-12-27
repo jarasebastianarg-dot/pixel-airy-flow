@@ -583,7 +583,7 @@ function explainWork(main: HTMLElement) {
  * their own (B-WAY and Elevate Local), the first row of pictures.
  */
 function openPhotos(main: HTMLElement) {
-  let photos = visible(main, "#works a img").filter(isBelow);
+  let photos = visible(main, "#works .work-main").filter(isBelow);
   const hasOwnScene = main.querySelector(".manual-pages, .build-pieces, .lift, .wines");
   if (main.querySelector(".summary") && !hasOwnScene) {
     const figures = visible(main, "figure img").filter(

@@ -2,9 +2,10 @@ import { useState } from "react";
 import { ArrowRight, Check, Linkedin, Mail } from "lucide-react";
 import { LocalLink } from "@/components/LocalLink";
 import { Faq } from "@/components/page/Faq";
+import { HeroPanels } from "@/components/home/HeroPanels";
+import { Works } from "@/components/home/Works";
 import { Arrow } from "@/components/site/Arrow";
 import { ContactForm, type Need } from "@/components/site/ContactForm";
-import { NoBreak } from "@/components/site/NoBreak";
 import { SectionLink } from "@/components/site/SectionLink";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -13,6 +14,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { dictionary, type Lang } from "@/i18n/dictionary";
 import { localizePath } from "@/i18n/locale";
 import { caseStudies, type CaseStudy } from "@/lib/caseStudies";
+import { takeNeed } from "@/lib/contactNeed";
 import { CV } from "@/lib/cv";
 import {
   EMAIL,
@@ -106,7 +108,7 @@ const sectionTitle = "brand-display text-[clamp(40px,5vw,64px)] leading-none";
 
 export function HomePage() {
   const { lang, t } = useLanguage();
-  const [need, setNeed] = useState<Need>("");
+  const [need, setNeed] = useState<Need>(takeNeed);
 
   return (
     <div
@@ -117,11 +119,14 @@ export function HomePage() {
 
       <main className="mx-auto flex max-w-[1408px] flex-col gap-6 px-6 pt-6">
         <Hero />
-        <Marquee words={t.band} />
+        <Doors />
         <Works />
+        <div className="pt-8 md:pt-16">
+          <Marquee words={t.band} />
+        </div>
         <Packages onPick={setNeed} />
 
-        <section className="flex flex-col gap-10 px-2 pt-28">
+        <section className="flex flex-col gap-10 px-2 pt-16 md:pt-28">
           <div className="flex flex-wrap items-end gap-x-20 gap-y-6">
             <h2 className={`flex-[1_1_480px] ${sectionTitle}`}>{t.process.heading}</h2>
             <p className="flex-[1_1_420px] text-lg leading-relaxed text-muted-foreground">
@@ -132,7 +137,7 @@ export function HomePage() {
             {t.process.steps.map((step, i) => (
               <li
                 key={step.title}
-                className={`flex flex-col gap-2.5 border-t-2 pb-2 pt-[22px] ${
+                className={`flex flex-col gap-2 border-t-2 pb-2 pt-4 sm:gap-2.5 sm:pt-[22px] ${
                   i === HIGHLIGHTED_STEP ? "border-brand" : "border-input"
                 }`}
               >
@@ -148,7 +153,7 @@ export function HomePage() {
 
         <section
           id="about"
-          className="mt-28 flex scroll-mt-24 flex-wrap items-end gap-x-20 gap-y-8 rounded-[36px] border border-input px-[clamp(24px,4.5vw,64px)] py-[clamp(32px,5vw,72px)]"
+          className="mt-16 flex md:mt-28 scroll-mt-24 flex-wrap items-end gap-x-20 gap-y-8 rounded-[36px] border border-input px-[clamp(24px,4.5vw,64px)] py-[clamp(32px,5vw,72px)]"
         >
           <h2 className={`flex-[1_1_480px] text-balance ${sectionTitle}`}>{t.about.heading}</h2>
           <div className="flex flex-[1_1_440px] flex-col gap-6">
@@ -166,7 +171,10 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="faq" className="flex scroll-mt-6 flex-wrap gap-x-20 gap-y-8 px-2 pb-24 pt-28">
+        <section
+          id="faq"
+          className="flex scroll-mt-6 flex-wrap gap-x-20 gap-y-8 px-2 pb-16 pt-16 md:pb-24 md:pt-28"
+        >
           <h2 className={`flex-[1_1_320px] ${sectionTitle}`}>{t.faq.heading}</h2>
           <div className="min-w-0 flex-[2_1_560px] border-t border-border max-sm:basis-full">
             <Faq items={t.faq.items} />
@@ -224,43 +232,62 @@ export function HomePage() {
 function Hero() {
   const { t } = useLanguage();
   return (
-    <section className="flex flex-col overflow-hidden rounded-[36px] bg-card lg:flex-row">
-      <div className="flex min-w-0 flex-1 flex-col justify-between gap-10 px-[clamp(24px,4.5vw,64px)] pb-10 pt-[clamp(32px,5vw,72px)]">
-        <div className="flex flex-col gap-7">
+    <section className="hero">
+      <div className="hero-text flex flex-col justify-between gap-8 px-[clamp(24px,4.5vw,64px)] pb-8 pt-[clamp(28px,4.2vw,60px)] lg:pb-11">
+        <div className="flex flex-col gap-5 lg:gap-7">
           <p className="text-base text-muted-foreground">{t.hero.who}</p>
-          <h1 className="brand-display text-balance text-[clamp(42px,5.6vw,80px)] leading-[0.98]">
+          <h1 className="brand-display max-w-[8.8em] text-[clamp(40px,5.1vw,76px)] leading-[0.98]">
             {t.hero.headline}
           </h1>
-          <p className="max-w-[560px] text-xl leading-normal text-muted-foreground">
+          <p className="max-w-[440px] text-lg leading-normal text-muted-foreground lg:text-xl">
             {t.hero.lead}
           </p>
-          <div data-cta="hero" className="flex flex-wrap items-center gap-x-7 gap-y-4">
-            <SectionLink to="/#contact" className={`brand-cta ${focusRing}`}>
-              {t.cta}
-              <ArrowRight aria-hidden className="h-5 w-5" />
-            </SectionLink>
-            <SectionLink to="/#contact" className={`tap brand-link text-lg ${focusRing}`}>
-              {t.hero.call}
-            </SectionLink>
-          </div>
         </div>
-        <p className="max-w-[640px] border-t border-border pt-5 text-[15px] leading-relaxed text-muted-foreground">
-          {t.hero.proof}
-        </p>
+        <div data-cta="hero" className="flex flex-col items-start gap-3.5">
+          <SectionLink to="/#contact" className={`brand-cta ${focusRing}`}>
+            {t.cta}
+            <ArrowRight aria-hidden className="h-5 w-5" />
+          </SectionLink>
+          <SectionLink to="/#contact" className={`tap brand-link text-[17px] ${focusRing}`}>
+            {t.hero.call}
+          </SectionLink>
+        </div>
       </div>
-      <div className="photo-cut h-[560px] lg:h-auto lg:min-h-[560px] lg:w-[420px] lg:shrink-0">
-        <img
-          src="/media/portrait-1200.webp"
-          srcSet="/media/portrait-800.webp 800w, /media/portrait-1200.webp 1200w"
-          // On a computer the photo fills the card's height, so it needs more pixels than its width
-          sizes="(min-width: 1024px) 720px, 100vw"
-          alt={t.hero.portraitAlt}
-          width={1200}
-          height={1200}
-          fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-top"
-        />
-      </div>
+      <HeroPanels />
+    </section>
+  );
+}
+
+/** The three kinds of visitor, each with the page made for them */
+function Doors() {
+  const { t } = useLanguage();
+  const d = t.doors;
+  return (
+    <section className="flex flex-col gap-6 px-2 pt-8 md:pt-10">
+      <p className="max-w-[900px] text-pretty text-lg leading-relaxed text-muted-foreground">
+        {t.hero.proof}
+      </p>
+      <nav aria-label={d.heading} className="grid md:grid-cols-3 md:gap-x-6">
+        {d.items.map((item) => (
+          <SectionLink
+            key={item.to}
+            to={item.to}
+            data-cta="door"
+            className={`group flex items-start justify-between gap-5 border-t border-input py-5 md:py-6 ${focusRing}`}
+          >
+            <span className="flex flex-col gap-2">
+              <span className="brand-display text-balance text-[clamp(23px,2vw,28px)] leading-[1.12] tracking-[-0.03em] transition-colors group-hover:text-accent-1">
+                {item.title}
+              </span>
+              <span className="text-[17px] leading-normal text-muted-foreground">{item.text}</span>
+            </span>
+            <ArrowRight
+              aria-hidden
+              className="mt-1 h-6 w-6 shrink-0 text-accent-1 transition-transform group-hover:translate-x-1"
+            />
+          </SectionLink>
+        ))}
+      </nav>
     </section>
   );
 }
@@ -290,61 +317,11 @@ function Marquee({ words }: { words: string[] }) {
   );
 }
 
-function Works() {
-  const { t } = useLanguage();
-  return (
-    <section id="works" className="flex scroll-mt-4 flex-col gap-8 pt-[72px]">
-      <div className="flex flex-wrap items-end justify-between gap-4 px-2">
-        <h2 className="brand-display text-[clamp(56px,7vw,96px)] leading-[0.9] tracking-[-0.055em]">
-          {t.works.heading}
-        </h2>
-        <p className="text-base text-muted-foreground">{t.works.intro}</p>
-      </div>
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {caseStudies.map((c) => {
-          const copy = t.works.items[c.slug];
-          return (
-            <LocalLink
-              key={c.slug}
-              to={c.href}
-              className={`group flex flex-col gap-3.5 rounded-[28px] ${focusRing}`}
-            >
-              <span className="work-shot">
-                <img
-                  src={c.cover}
-                  alt={c.client}
-                  width={1600}
-                  height={1000}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[16/10] w-full rounded-[28px] bg-card object-cover"
-                />
-                <span aria-hidden className="work-go">
-                  <ArrowRight />
-                </span>
-              </span>
-              <div className="flex flex-col gap-1.5 px-2">
-                <p className="flex justify-between gap-3 text-sm text-muted-foreground">
-                  <span>{c.client}</span>
-                  <span className="text-right">{copy.disciplines}</span>
-                </p>
-                <h3 className="brand-display text-2xl leading-[1.15] tracking-[-0.03em] transition-colors group-hover:text-accent-1">
-                  <NoBreak>{copy.headline}</NoBreak>
-                </h3>
-              </div>
-            </LocalLink>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
 function Packages({ onPick }: { onPick: (need: Need) => void }) {
   const { t } = useLanguage();
   const p = t.packages;
   return (
-    <section id="services" className="flex scroll-mt-6 flex-col gap-10 px-2 pt-28">
+    <section id="services" className="flex scroll-mt-6 flex-col gap-10 px-2 pt-16 md:pt-28">
       <div className="flex flex-wrap items-end gap-x-20 gap-y-6">
         <h2 className={`flex-[1_1_520px] ${sectionTitle}`}>{p.heading}</h2>
         <p className="flex-[1_1_380px] text-[17px] leading-relaxed text-muted-foreground">

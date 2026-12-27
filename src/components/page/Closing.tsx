@@ -8,7 +8,10 @@ import { getService } from "@/lib/services";
 /** Services a case can lead to, with their price */
 export type ClosingService = "brand-identity" | "shopify-stores" | "packaging-design";
 
-type Props = { kind: "case"; service: ClosingService } | { kind: "service" | "about" };
+type Props = ({ kind: "case"; service: ClosingService } | { kind: "service" | "about" }) & {
+  /** Runs when the visitor goes to the contact form */
+  onContact?: () => void;
+};
 
 /** The last block of every page: what to do next */
 export function Closing(props: Props) {
@@ -41,11 +44,15 @@ export function Closing(props: Props) {
         </p>
       </div>
       <div className="flex flex-col items-start gap-4">
-        <SectionLink to="/#contact" className={`brand-cta ${focusRing}`}>
+        <SectionLink to="/#contact" onClick={props.onContact} className={`brand-cta ${focusRing}`}>
           {about ? c.aboutCta : t.cta}
           <ArrowRight aria-hidden className="h-5 w-5" />
         </SectionLink>
-        <SectionLink to="/#contact" className={`brand-link text-lg ${focusRing}`}>
+        <SectionLink
+          to="/#contact"
+          onClick={props.onContact}
+          className={`brand-link text-lg ${focusRing}`}
+        >
           {c.call}
         </SectionLink>
       </div>

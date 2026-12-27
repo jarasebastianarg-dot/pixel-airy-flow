@@ -36,6 +36,35 @@ export const bWay: StandardCase = {
       es: "Armé y manejé esas dos tiendas, además de la de Argentina, y lideré el equipo como Brand Manager.",
     },
   },
+  decisions: [
+    {
+      title: {
+        en: "A color and lettering for each line",
+        es: "Un color y un lettering para cada línea",
+      },
+      why: {
+        en: "You can tell the products apart on the shelf, and the logo and typeface keep them in one brand.",
+        es: "En la góndola se distingue cada producto, y el logo y la tipografía los mantienen en una misma marca.",
+      },
+    },
+    {
+      title: { en: "Work directly with the factory", es: "Trabajar directo con la fábrica" },
+      why: {
+        en: "I followed each box with the factory in China, from the approved dieline to the final print.",
+        es: "Seguí cada caja con la fábrica en China, desde el troquel aprobado hasta la impresión final.",
+      },
+    },
+    {
+      title: {
+        en: "Set up a process so I could delegate",
+        es: "Ordenar el proceso para poder delegar",
+      },
+      why: {
+        en: "The company was restructuring. With a standard way of working, I could delegate and keep the quality.",
+        es: "La empresa se estaba reestructurando. Con una forma de trabajo común pude delegar sin perder calidad.",
+      },
+    },
+  ],
   changes: {
     title: { en: "What changed at B-WAY", es: "Qué cambió en B-WAY" },
     rows: [

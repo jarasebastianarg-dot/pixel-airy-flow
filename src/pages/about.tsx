@@ -7,6 +7,8 @@ import { focusRing, sectionTitle } from "@/components/site/styles";
 import { about } from "@/content/about";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useLocalized } from "@/i18n/text";
+import { caseStudies } from "@/lib/caseStudies";
+import { pickNeed } from "@/lib/contactNeed";
 import { CV } from "@/lib/cv";
 import { LINKEDIN } from "@/lib/seo";
 
@@ -60,6 +62,37 @@ export function AboutPage() {
           </div>
         ))}
       </dl>
+
+      <section className="flex flex-col gap-7 pt-14 md:pt-20">
+        <h2 className={`px-2 ${sectionTitle}`}>{c.start.title}</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {c.start.list.map((s) => (
+            <LocalLink
+              key={s.to}
+              to={s.to}
+              className={`group flex overflow-hidden rounded-[28px] bg-card max-md:items-stretch md:flex-col ${focusRing}`}
+            >
+              <img
+                src={caseStudies.find((study) => study.href === s.to)!.cover}
+                alt=""
+                width={1600}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+                className="w-[34%] shrink-0 object-cover md:aspect-[16/9] md:w-full"
+              />
+              <div className="flex flex-col gap-1.5 p-5 md:p-7">
+                <p className="text-[15px] text-muted-foreground">{s.need}</p>
+                <h3 className="brand-display text-[26px] leading-[1.12] tracking-[-0.03em] transition-colors group-hover:text-accent-1">
+                  {s.client}
+                  <Arrow />
+                </h3>
+                <p className="text-[17px] leading-[1.5] text-muted-foreground">{s.text}</p>
+              </div>
+            </LocalLink>
+          ))}
+        </div>
+      </section>
 
       <section className="flex flex-col gap-9 pt-16 md:pt-[88px]">
         <h2 className={`px-2 ${sectionTitle}`}>{c.skills.title}</h2>
@@ -163,7 +196,7 @@ export function AboutPage() {
       </section>
 
       <div className="mt-12">
-        <Closing kind="about" />
+        <Closing kind="about" onContact={() => pickNeed("role")} />
       </div>
     </PageLayout>
   );

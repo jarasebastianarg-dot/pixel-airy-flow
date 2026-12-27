@@ -9,6 +9,8 @@ export type CaseContent = {
   scope: Text;
   coverAlt: Text;
   summary: { start: Text; contribution: Text; result: Text; detail: Text };
+  /** Three choices that shaped the work, each with its reason */
+  decisions: { title: Text; why: Text }[];
   changes: {
     title: Text;
     rows: { label: Text; before: Text; now: Text }[];

@@ -1,0 +1,242 @@
+/* The first screen, the doors and the projects of the home. */
+
+/* ── First screen ──
+   Every panel leans like the bar of the logo and its picture leans back, so it stays straight.
+   --lean is how far the top of a panel is from its bottom. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  /* With "hidden", moving to a panel with the keyboard would scroll the card sideways */
+  overflow: clip;
+  border-radius: 36px;
+  background: var(--card);
+}
+.panels {
+  --height: 340px;
+  --lean: calc(var(--height) * 0.4111);
+  display: flex;
+  gap: 8px;
+  height: var(--height);
+  /* The first panel starts outside, so the lower corner is not empty */
+  margin-inline: calc(var(--lean) * -0.42) calc(var(--lean) * -0.62);
+}
+.panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  transform: skewX(var(--slant));
+}
+.panel > img {
+  position: absolute;
+  inset: 0 calc(var(--lean) / -2);
+  width: calc(100% + var(--lean));
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transform: skewX(calc(var(--slant) * -1));
+}
+.panel-bar {
+  flex: 0 0 14px;
+  border-radius: 5px;
+  background: var(--brand);
+}
+.panel-portrait {
+  flex-grow: 2.1;
+}
+.panel-portrait > img {
+  object-position: 50% 0;
+}
+.panel-name {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  border-radius: 8px;
+  background: var(--ink);
+  padding: 5px 10px;
+  color: oklch(0.9553 0.007 88.6);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: skewX(calc(var(--slant) * -1));
+}
+.panel-work:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+@media (width < 72rem) {
+  .panel-name {
+    display: none;
+  }
+}
+@media (width >= 40rem) and (width < 72rem) {
+  .panels {
+    --height: 460px;
+    gap: 10px;
+  }
+}
+@media (width >= 72rem) {
+  .panels {
+    --height: clamp(600px, 46vw, 700px);
+    /* A longer title makes the card taller, and the panels go with it */
+    --lean: calc(var(--height) * 0.46);
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    height: auto;
+    gap: 12px;
+    margin: 0;
+    padding-left: 49%;
+    /* The last panels go past the edge of the card */
+    margin-right: -12%;
+  }
+  .hero-text {
+    min-height: clamp(600px, 46vw, 700px);
+    /* The empty part of the text lies over the panels, which are links */
+    pointer-events: none;
+  }
+  .hero-text :is(a, h1, p) {
+    pointer-events: auto;
+  }
+  .panel {
+    border-radius: 20px;
+  }
+  .panel-bar {
+    flex-basis: 24px;
+    border-radius: 7px;
+  }
+  .panel-portrait {
+    flex-grow: 2.3;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (width >= 72rem) {
+  .panel-work {
+    transition: flex-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .panel-work > .panel-name {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .panel-work:is(:hover, :focus-visible) {
+    flex-grow: 2;
+  }
+  .panel-work:is(:hover, :focus-visible) > .panel-name {
+    opacity: 1;
+  }
+}
+
+/* ── Projects ── */
+.works {
+  display: grid;
+  gap: 40px 24px;
+}
+.work {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 28px;
+}
+.work-shot {
+  aspect-ratio: 16 / 10;
+}
+.work-shot > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.work-more {
+  display: none;
+}
+@media (width >= 48rem) {
+  .works {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 56px 24px;
+  }
+  .work {
+    grid-column: span 6;
+  }
+  /* A wide one and a narrow one in each row, and the next row the other way round */
+  .works[data-all] .work:is(:nth-child(4n + 1), :nth-child(4n)) {
+    grid-column: span 7;
+  }
+  .works[data-all] .work:is(:nth-child(4n + 2), :nth-child(4n + 3)) {
+    grid-column: span 5;
+  }
+  .works[data-all] .work-shot {
+    aspect-ratio: auto;
+    height: clamp(300px, 33vw, 470px);
+  }
+}
+/* The second picture comes in behind the slanted edge */
+@media (hover: hover) and (pointer: fine) {
+  .work-more {
+    display: block;
+    clip-path: polygon(-60% 0, 0% 0, -60% 100%, -60% 100%);
+    transition: clip-path 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .work:is(:hover, :focus-visible) .work-more {
+    clip-path: polygon(-60% 0, 160% 0, 100% 100%, -60% 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-more,
+  .panel-work {
+    transition: none;
+  }
+}
+
+/* ── What the visitor needs, in the contact form and in the projects ── */
+.need-option {
+  position: relative;
+  cursor: pointer;
+}
+.need-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+.need-option span,
+.filter {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  border: 1px solid var(--input);
+  border-radius: 999px;
+  padding: 8px 18px;
+  color: var(--foreground);
+  font-size: 16px;
+  line-height: 1.2;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.filter {
+  cursor: pointer;
+}
+:is(.need-option:hover span, .filter:hover) {
+  border-color: var(--subtle);
+}
+:is(.need-option input:checked + span, .filter[aria-pressed="true"]) {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+:is(.need-option input:focus-visible + span, .filter:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+@media (width < 40rem) {
+  .need-option span,
+  .filter {
+    min-height: 44px;
+    padding-inline: 13px;
+    font-size: 15px;
+  }
+}

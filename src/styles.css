@@ -2,6 +2,7 @@
 @source "../src";
 @import "tw-animate-css";
 @import "./styles/pages.css" layer(components);
+@import "./styles/home.css" layer(components);
 @import "./styles/motion.css";
 
 @custom-variant dark (&:is(.dark *));
@@ -254,7 +255,9 @@ body:has(.brand-theme) {
 }
 
 @keyframes brand-marquee {
-  to { transform: translateX(-50%); }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .dark {
@@ -304,7 +307,10 @@ body:has(.brand-theme) {
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
   }
 }

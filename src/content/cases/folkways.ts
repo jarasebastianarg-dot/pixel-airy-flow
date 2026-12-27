@@ -33,6 +33,35 @@ export const folkways: StandardCase = {
       es: "Reemplacé las apps del carrito, el upsell y los pop-ups por secciones que el equipo edita desde Shopify.",
     },
   },
+  decisions: [
+    {
+      title: { en: "Leave the look of the brand alone", es: "No tocar el estilo de la marca" },
+      why: {
+        en: "Folkways already had a solid identity. What needed work was how the store ran.",
+        es: "Folkways ya tenía una identidad armada. Lo que había que mejorar era cómo funcionaba la tienda.",
+      },
+    },
+    {
+      title: {
+        en: "Build sections instead of adding apps",
+        es: "Programar secciones en vez de sumar apps",
+      },
+      why: {
+        en: "The team edits them in Shopify, and the pages load less outside code.",
+        es: "El equipo las edita desde Shopify y las páginas cargan menos código externo.",
+      },
+    },
+    {
+      title: {
+        en: "Enter each wine’s details only once",
+        es: "Cargar los datos de cada vino una sola vez",
+      },
+      why: {
+        en: "With 2,000+ products, nobody can lay out page by page. Grape, country and region show up on their own.",
+        es: "Con más de 2.000 productos no se puede armar página por página. Uva, país y región aparecen solos.",
+      },
+    },
+  ],
   changes: {
     title: { en: "What changed at Folkways", es: "Qué cambió en Folkways" },
     rows: [

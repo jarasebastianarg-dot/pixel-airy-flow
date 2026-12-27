@@ -39,6 +39,38 @@ export const pawRoyalty: StandardCase = {
       es: "Quien compra para su mascota se puede suscribir con 15% de descuento. Los comercios entran con su cuenta y ven precios mayoristas.",
     },
   },
+  decisions: [
+    {
+      title: {
+        en: "Define the identity inside the store",
+        es: "Definir la identidad en la misma tienda",
+      },
+      why: {
+        en: "The brand was about to launch in the US. I settled titles, buttons and photos on the real pages.",
+        es: "La marca se preparaba para salir en Estados Unidos. Resolví títulos, botones y fotos en las páginas reales.",
+      },
+    },
+    {
+      title: {
+        en: "Put the subscription next to the price",
+        es: "Poner la suscripción al lado del precio",
+      },
+      why: {
+        en: "People choose it at the moment they decide to buy, without leaving the page.",
+        es: "Se elige en el momento de decidir la compra, sin salir de la página.",
+      },
+    },
+    {
+      title: {
+        en: "One store for pet owners and retailers",
+        es: "Una sola tienda para el público y los comercios",
+      },
+      why: {
+        en: "Retailers log in and see wholesale prices, so Paw Royalty looks after a single site.",
+        es: "Los comercios entran con su cuenta y ven precios mayoristas, así Paw Royalty mantiene un solo sitio.",
+      },
+    },
+  ],
   changes: {
     title: { en: "What changed at Paw Royalty", es: "Qué cambió en Paw Royalty" },
     rows: [

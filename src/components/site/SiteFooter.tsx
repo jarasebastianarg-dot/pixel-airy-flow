@@ -21,6 +21,9 @@ export function SiteFooter() {
       </nav>
       <nav aria-label={t.footer.topics} className="flex flex-col">
         <p className="pb-2.5 text-[13px] text-subtle">{t.footer.topics}</p>
+        <LocalLink to="/for-agencies" className={link}>
+          {t.footer.agencies}
+        </LocalLink>
         {landings.map((l) => (
           <LocalLink key={l.id} to={l.en.path} className={link}>
             {l[lang].keyword.charAt(0).toUpperCase() + l[lang].keyword.slice(1)}

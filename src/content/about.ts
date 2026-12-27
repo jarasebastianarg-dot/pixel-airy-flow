@@ -80,6 +80,38 @@ export const about = {
       },
     ],
   },
+  start: {
+    title: { en: "Which case to look at first", es: "Qué caso mirar primero" },
+    list: [
+      {
+        need: { en: "To lead a brand", es: "Para liderar una marca" },
+        client: "Xtendo Global",
+        text: {
+          en: "Manual, templates, team and webinars in a B2B company.",
+          es: "Manual, plantillas, equipo y webinars en una empresa B2B.",
+        },
+        to: "/projects/xtendo-global",
+      },
+      {
+        need: { en: "For e-commerce", es: "Para e-commerce" },
+        client: "Folkways",
+        text: {
+          en: "A Shopify store with 2,000+ products, coded in Liquid.",
+          es: "Una tienda Shopify con más de 2.000 productos, programada en Liquid.",
+        },
+        to: "/projects/folkways",
+      },
+      {
+        need: { en: "For product and packaging", es: "Para producto y packaging" },
+        client: "B-WAY",
+        text: {
+          en: "Packaging with the factory, stores in three countries and a team of 5.",
+          es: "Packaging con la fábrica, tiendas en tres países y un equipo de 5.",
+        },
+        to: "/projects/b-way",
+      },
+    ],
+  },
   experience: {
     title: { en: "Experience", es: "Experiencia" },
     jobs: [

@@ -36,7 +36,8 @@ export function connectMotion(router: AnyRouter) {
     "click",
     (e) => {
       const link = e.target instanceof Element ? e.target.closest("a[href*='/projects/']") : null;
-      photo = link?.querySelector("img") ?? null;
+      // The panels of the first screen are cut, so their picture cannot grow into the cover
+      photo = link && !link.matches("[data-panel]") ? link.querySelector("img") : null;
     },
     { capture: true },
   );

@@ -36,6 +36,32 @@ export const build = {
       es: "La llevan a cada cliente, con el logo nuevo y un video de marca. En el material anterior el equipo creativo casi no aparecía.",
     },
   },
+  decisions: [
+    {
+      title: {
+        en: "Change the logo, keep the essence",
+        es: "Cambiar el logo, conservar la esencia",
+      },
+      why: {
+        en: "They had made the previous brand themselves. We strengthened it so they would still recognize it.",
+        es: "La marca anterior la habían hecho ellos. La reforzamos sin perder lo que ya era suyo.",
+      },
+    },
+    {
+      title: { en: "A logo put together from pieces", es: "Un logo armado con piezas" },
+      why: {
+        en: "That is how a stand is built, so the logo already tells you what they do.",
+        es: "Así se construye un stand, y el logo ya cuenta a qué se dedican.",
+      },
+    },
+    {
+      title: { en: "Put the creative team up front", es: "Poner adelante al equipo creativo" },
+      why: {
+        en: "It is what sets them apart, and the previous material hardly mentioned it.",
+        es: "Es lo que los diferencia, y en el material anterior casi no aparecía.",
+      },
+    },
+  ],
   changes: {
     title: { en: "What changed at Build", es: "Qué cambió en Build" },
     rows: [
