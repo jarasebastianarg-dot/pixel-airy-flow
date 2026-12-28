@@ -2,7 +2,9 @@
 @source "../src";
 @import "tw-animate-css";
 @import "./styles/pages.css" layer(components);
+@import "./styles/home.css" layer(components);
 @import "./styles/motion.css";
+@import "./styles/opening.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -145,7 +147,7 @@
   --brand: oklch(0.6835 0.21 38); /* #FF5B1F */
   --brand-hover: oklch(0.7176 0.1822 40); /* #FF7440 */
   --ink: oklch(0.1822 0 0); /* #121212 */
-  --slant: -22.35deg; /* angle of the bar in the logo */
+  --slant: -28.07deg; /* angle of the bar in the logo */
 }
 
 .brand-theme,
@@ -206,9 +208,9 @@ body:has(.brand-theme) {
   gap: 10px;
   border-radius: 14px;
   background-color: var(--brand);
-  padding: 16px clamp(20px, 6vw, 32px);
+  padding: 16px clamp(16px, 5vw, 32px);
   color: var(--ink);
-  font-size: clamp(16px, 4.3vw, 19px);
+  font-size: clamp(15px, 4.2vw, 19px);
   font-weight: 600;
   line-height: 1.3;
   cursor: pointer;
@@ -254,7 +256,9 @@ body:has(.brand-theme) {
 }
 
 @keyframes brand-marquee {
-  to { transform: translateX(-50%); }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .dark {
@@ -304,7 +308,10 @@ body:has(.brand-theme) {
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
   }
 }

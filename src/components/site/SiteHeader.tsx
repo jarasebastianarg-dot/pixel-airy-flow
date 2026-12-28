@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useTheme } from "@/lib/theme";
 import { change } from "@/motion/change";
@@ -25,18 +25,10 @@ export function SiteHeader() {
     { to: "/about", label: t.nav.about },
   ];
 
-  const themeSwitch = (
-    <Switch
-      name="theme"
-      label={t.nav.themeLabel}
-      value={theme}
-      onChange={(next) => void change("theme", () => setTheme(next))}
-      options={[
-        { value: "light", label: t.nav.light },
-        { value: "dark", label: t.nav.dark },
-      ]}
-    />
-  );
+  const nextTheme = theme === "dark" ? "light" : "dark";
+  const themeLabel = theme === "dark" ? t.nav.toLight : t.nav.toDark;
+  const ThemeIcon = theme === "dark" ? Sun : Moon;
+  const toggleTheme = () => void change("theme", () => setTheme(nextTheme));
 
   return (
     <header
@@ -51,7 +43,7 @@ export function SiteHeader() {
           onClick={close}
           className="logo-link flex min-h-11 items-center gap-3.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
-          <Logo className="h-[30px] w-11 md:h-10 md:w-[58.8px]" />
+          <Logo className="h-[30px] w-11 md:h-10 md:w-[58.7px]" />
           <span className="whitespace-nowrap text-[15px] font-medium tracking-[-0.02em] max-[359px]:sr-only md:text-[17px]">
             Sebastián Jara
           </span>
@@ -71,7 +63,15 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <div className="hidden md:block">{themeSwitch}</div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeLabel}
+            title={themeLabel}
+            className="hidden h-12 w-12 cursor-pointer place-items-center rounded-full border border-input text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:grid"
+          >
+            <ThemeIcon aria-hidden className="h-[18px] w-[18px]" />
+          </button>
           <Switch
             name="lang"
             label={t.nav.langLabel}
@@ -134,7 +134,14 @@ export function SiteHeader() {
             {t.cta}
             <ArrowRight aria-hidden className="h-5 w-5" />
           </SectionLink>
-          <div className="mt-5 self-start md:hidden">{themeSwitch}</div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="mt-4 flex min-h-12 cursor-pointer items-center gap-3 self-start text-base text-muted-foreground md:hidden"
+          >
+            <ThemeIcon aria-hidden className="h-5 w-5" />
+            {themeLabel}
+          </button>
         </nav>
       ) : null}
     </header>

@@ -33,6 +33,32 @@ export const elevateLocal: StandardCase = {
       es: "Entregué el logo en cuatro versiones, los colores, la tipografía, un video y una guía que explica cómo usar todo.",
     },
   },
+  decisions: [
+    {
+      title: {
+        en: "Neutral colors, with no bright accent",
+        es: "Colores neutros, sin un color fuerte",
+      },
+      why: {
+        en: "The agency works with clinics, so I looked for something clean and calm.",
+        es: "La agencia trabaja con clínicas, así que busqué algo limpio y tranquilo.",
+      },
+    },
+    {
+      title: { en: "An E that works on its own", es: "Una E que funciona sola" },
+      why: {
+        en: "It is wider than the other letters and stands in for the name in small spaces.",
+        es: "Es más ancha que las otras letras y reemplaza al nombre cuando no hay lugar.",
+      },
+    },
+    {
+      title: { en: "Explain every round on video", es: "Explicar cada ronda en video" },
+      why: {
+        en: "We worked remotely. The client could see the design and hear why I had made each choice.",
+        es: "Trabajamos a distancia. El cliente podía ver el diseño y escuchar por qué había tomado cada decisión.",
+      },
+    },
+  ],
   changes: {
     title: { en: "What changed at Elevate Local", es: "Qué cambió en Elevate Local" },
     rows: [

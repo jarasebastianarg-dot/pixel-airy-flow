@@ -36,6 +36,35 @@ export const bWay: StandardCase = {
       es: "Armé y manejé esas dos tiendas, además de la de Argentina, y lideré el equipo como Brand Manager.",
     },
   },
+  decisions: [
+    {
+      title: {
+        en: "A color and lettering for each line",
+        es: "Un color y un lettering para cada línea",
+      },
+      why: {
+        en: "You can tell the products apart on the shelf, and the logo and typeface keep them in one brand.",
+        es: "En la góndola se distingue cada producto, y el logo y la tipografía los mantienen en una misma marca.",
+      },
+    },
+    {
+      title: { en: "Work directly with the factory", es: "Trabajar directo con la fábrica" },
+      why: {
+        en: "I followed each box with the factory in China, from the approved dieline to the final print.",
+        es: "Seguí cada caja con la fábrica en China, desde el troquel aprobado hasta la impresión final.",
+      },
+    },
+    {
+      title: {
+        en: "Set up a process so I could delegate",
+        es: "Ordenar el proceso para poder delegar",
+      },
+      why: {
+        en: "The company was restructuring. With a standard way of working, I could delegate and keep the quality.",
+        es: "La empresa se estaba reestructurando. Con una forma de trabajo común pude delegar sin perder calidad.",
+      },
+    },
+  ],
   changes: {
     title: { en: "What changed at B-WAY", es: "Qué cambió en B-WAY" },
     rows: [
@@ -202,29 +231,17 @@ export const bWay: StandardCase = {
           es: "También capacité a los brand educators que hacían las demostraciones en vivo.",
         },
       ],
-      layout: "two",
+      layout: "beside",
       figures: [
         {
-          kind: "photo",
-          src: "/work/b-way/barber-week-stand.webp",
-          width: 1152,
-          height: 864,
+          kind: "video",
+          src: "/work/b-way/barber-week-brazil.mp4",
+          poster: "/work/b-way/barber-week-brazil-poster.webp",
           caption: {
-            en: "The front of the stand at Barber Week Brazil.",
-            es: "La fachada del stand en la Barber Week de Brasil.",
+            en: "A walk around the stand at Barber Week Brazil. Faces are blurred.",
+            es: "Recorrido por el stand de la Barber Week de Brasil. Las caras están difuminadas.",
           },
-          ratio: "4/3",
-        },
-        {
-          kind: "photo",
-          src: "/work/b-way/barber-week-chairs.webp",
-          width: 1152,
-          height: 864,
-          caption: {
-            en: "The barber station, with the product displays behind it.",
-            es: "El puesto de barbería, con las vitrinas de producto atrás.",
-          },
-          ratio: "4/3",
+          ratio: "9/16",
         },
       ],
     },

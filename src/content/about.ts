@@ -8,11 +8,41 @@ export const about = {
     es: "Soy Sebastián Jara. Lidero marca y diseño en Xtendo Global.",
   },
   lead: {
-    en: "Xtendo is a B2B outsourcing and customer experience company. I studied graphic and multimedia design, and I also build the stores, landing pages and emails I design. Before Xtendo, I was Brand Manager at B-WAY, a barber tools brand with stores in Argentina, Brazil and the US.",
-    es: "Xtendo es una empresa B2B de outsourcing y atención al cliente. Estudié diseño gráfico y multimedial, y además de diseñar armo las tiendas, las landings y los emails. Antes fui Brand Manager de B-WAY, una marca de herramientas para barberos con tiendas en Argentina, Brasil y Estados Unidos.",
+    en: "I studied graphic and multimedia design. Besides designing, I build the stores, landing pages and emails myself.",
+    es: "Estudié diseño gráfico y multimedial. Además de diseñar, armo yo mismo las tiendas, las landings y los emails.",
   },
   cv: { en: "Download CV", es: "Descargar CV" },
   portraitAlt: { en: "Portrait of Sebastián Jara", es: "Retrato de Sebastián Jara" },
+  /** Where he works and where he comes from, in one look. The first one is the biggest. */
+  path: [
+    {
+      when: { en: "Now", es: "Hoy" },
+      role: "Brand & Design Strategy Lead",
+      where: "Xtendo Global",
+      text: {
+        en: "Brand, design and webinars in a B2B company with 1,700+ people in 16 countries.",
+        es: "Marca, diseño y webinars en una empresa B2B con más de 1.700 personas en 16 países.",
+      },
+    },
+    {
+      when: { en: "Also", es: "También" },
+      role: { en: "Brand & e‑commerce designer", es: "Diseñador de marca y e‑commerce" },
+      where: "Freelance",
+      text: {
+        en: "Brands and Shopify stores, such as Paw Royalty and Folkways.",
+        es: "Marcas y tiendas en Shopify, como Paw Royalty y Folkways.",
+      },
+    },
+    {
+      when: { en: "Before", es: "Antes" },
+      role: "Brand Manager",
+      where: "B-WAY",
+      text: {
+        en: "Barber tools in Argentina, Brazil and the US. The team grew from 2 to 5.",
+        es: "Herramientas para barberos en Argentina, Brasil y Estados Unidos. El equipo pasó de 2 a 5.",
+      },
+    },
+  ],
   facts: [
     {
       label: { en: "Experience", es: "Experiencia" },
@@ -42,41 +72,79 @@ export const about = {
   ],
   skills: {
     title: { en: "What I specialize in", es: "En qué me especializo" },
+    tools: { en: "Tools", es: "Herramientas" },
     list: [
       {
         name: { en: "Brand and design", es: "Marca y diseño" },
         text: {
-          en: "Branding, visual identity, brand guidelines, design systems, packaging, motion graphics and sales decks. Figma, Adobe CC and Canva.",
-          es: "Branding, identidad visual, manuales de marca (brand guidelines), sistemas de diseño, packaging, motion graphics y presentaciones comerciales. Figma, Adobe CC y Canva.",
+          en: "Branding, visual identity, brand guidelines, design systems, packaging, motion graphics and sales decks.",
+          es: "Branding, identidad visual, manuales de marca (brand guidelines), sistemas de diseño, packaging, motion graphics y presentaciones comerciales.",
         },
+        tools: ["Figma", "Adobe CC", "Canva"],
       },
       {
-        name: { en: "Web and e-commerce", es: "Web y e-commerce" },
+        name: { en: "Web and e‑commerce", es: "Web y e‑commerce" },
         text: {
-          en: "UI/UX design, online stores and landing pages. Shopify (Liquid, HTML and CSS) and Tiendanube.",
-          es: "Diseño UI/UX, tiendas online y landing pages. Shopify (Liquid, HTML y CSS) y Tiendanube.",
+          en: "UI/UX design, online stores and landing pages. I design them and I code them.",
+          es: "Diseño UI/UX, tiendas online y landing pages. Las diseño y las programo.",
         },
+        tools: ["Shopify", "Liquid", "HTML", "CSS", "Tiendanube"],
       },
       {
         name: { en: "Marketing and CRM", es: "Marketing y CRM" },
         text: {
-          en: "Email marketing, lifecycle, lead nurturing and webinar funnels in HubSpot, with their landing pages and workflows. Campaign landing pages and LinkedIn content.",
-          es: "Email marketing, lifecycle, lead nurturing y embudos de webinars en HubSpot, con sus landings y workflows. Landings para campañas y contenido para LinkedIn.",
+          en: "Email marketing, lifecycle, lead nurturing and webinar funnels, with their landing pages and workflows. LinkedIn content.",
+          es: "Email marketing, lifecycle, lead nurturing y embudos de webinars, con sus landings y workflows. Contenido para LinkedIn.",
         },
+        tools: ["HubSpot"],
       },
       {
         name: { en: "AI for design work", es: "IA aplicada al diseño" },
         text: {
-          en: "Design systems and workflows with AI, prompt engineering and team training. Claude, ChatGPT, Gemini, NotebookLM, Make and n8n.",
-          es: "Sistemas de diseño y flujos de trabajo con IA, prompt engineering y capacitación de equipos. Claude, ChatGPT, Gemini, NotebookLM, Make y n8n.",
+          en: "Design systems and workflows with AI, prompt engineering and team training.",
+          es: "Sistemas de diseño y flujos de trabajo con IA, prompt engineering y capacitación de equipos.",
         },
+        tools: ["Claude", "ChatGPT", "Gemini", "NotebookLM", "Make", "n8n"],
       },
       {
         name: { en: "Leadership", es: "Liderazgo" },
         text: {
-          en: "Design and marketing teams, direct work with executives, overseas suppliers and launches in several countries. Project management in Monday.com.",
-          es: "Equipos de diseño y de marketing, trabajo directo con dirección, proveedores en el exterior y lanzamientos en varios países. Gestión en Monday.com.",
+          en: "Design and marketing teams, direct work with executives, overseas suppliers and launches in several countries.",
+          es: "Equipos de diseño y de marketing, trabajo directo con dirección, proveedores en el exterior y lanzamientos en varios países.",
         },
+        tools: ["Monday.com"],
+      },
+    ],
+  },
+  start: {
+    title: { en: "Which case to look at first", es: "Qué caso mirar primero" },
+    list: [
+      {
+        need: { en: "To lead a brand", es: "Para liderar una marca" },
+        client: "Xtendo Global",
+        text: {
+          en: "Manual, templates, team and webinars in a B2B company.",
+          es: "Manual, plantillas, equipo y webinars en una empresa B2B.",
+        },
+        to: "/projects/xtendo-global",
+      },
+      {
+        need: { en: "For e-commerce", es: "Para e-commerce" },
+        client: "Folkways",
+        text: {
+          en: "A Shopify store with 2,000+ products, coded in Liquid.",
+          es: "Una tienda Shopify con más de 2.000 productos, programada en Liquid.",
+        },
+        to: "/projects/folkways",
+      },
+      {
+        need: { en: "For product and packaging", es: "Para producto y packaging" },
+        client: "B-WAY",
+        text: {
+          en: "Packaging with the factory, stores in three countries and a team of 5.",
+          es: "Packaging con la fábrica, tiendas en tres países y un equipo de 5.",
+        },
+        to: "/projects/b-way",
       },
     ],
   },
@@ -110,7 +178,7 @@ export const about = {
       },
       {
         period: { en: "Oct 2025 · now", es: "Oct 2025 · hoy" },
-        role: { en: "Brand & E-commerce Designer", es: "Diseñador de marca y e‑commerce" },
+        role: { en: "Brand & E‑commerce Designer", es: "Diseñador de marca y e‑commerce" },
         company: { en: "Freelance · remote", es: "Freelance · remoto" },
         points: [
           {

@@ -5,7 +5,7 @@ import { PageLayout } from "@/components/page/PageLayout";
 import { Arrow } from "@/components/site/Arrow";
 import { NoBreak } from "@/components/site/NoBreak";
 import { SectionLink } from "@/components/site/SectionLink";
-import { focusRing } from "@/components/site/styles";
+import { focusRing, sectionTitle } from "@/components/site/styles";
 import type { CaseContent } from "@/content/cases/types";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useLocalized, type Localized } from "@/i18n/text";
@@ -30,7 +30,7 @@ export function CaseLayout({
   content,
   service,
   coverSrcSet,
-  coverClassName = "max-h-[660px]",
+  coverClassName = "max-h-[700px]",
   cover,
   children,
 }: Props) {
@@ -92,6 +92,7 @@ export function CaseLayout({
       </section>
 
       <Summary content={c.summary} />
+      <Decisions list={c.decisions} />
       {children}
       <Changes content={c.changes} />
       <div className="mt-10">
@@ -126,6 +127,32 @@ function Summary({ content: c }: { content: Localized<CaseContent["summary"]> })
           <p className="summary-detail">{c.detail}</p>
         </div>
       </div>
+    </section>
+  );
+}
+
+/** The thinking behind the work, which the finished pieces cannot show on their own */
+function Decisions({ list }: { list: Localized<CaseContent["decisions"]> }) {
+  const { t } = useLanguage();
+  return (
+    <section className="flex flex-col gap-7 px-2 pt-14 md:gap-9 md:pt-20">
+      <h2 className={sectionTitle}>{t.case.decisions}</h2>
+      <ol className="grid gap-x-10 md:grid-cols-3">
+        {list.map((d) => (
+          <li
+            key={d.title}
+            className="grid grid-cols-[14px_1fr] gap-x-4 border-t border-input py-6 md:pb-2"
+          >
+            <span aria-hidden className="slant ml-1 mt-[5px] h-5 w-[7px]" />
+            <div className="flex flex-col gap-2.5">
+              <h3 className="brand-display text-balance text-2xl leading-[1.15] tracking-[-0.03em]">
+                {d.title}
+              </h3>
+              <p className="text-[17px] leading-[1.55] text-muted-foreground">{d.why}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

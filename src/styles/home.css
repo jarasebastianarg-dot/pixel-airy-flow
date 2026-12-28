@@ -1,0 +1,369 @@
+/* The first screen, what he does, and the projects of the home. */
+
+/* ── First screen: text, portrait and two whole projects ── */
+.hero {
+  display: grid;
+  gap: 32px;
+  border-radius: 36px;
+  background: var(--card);
+  padding: 28px 20px 20px;
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding-inline: 4px;
+}
+.hero-work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+}
+.hero-portrait {
+  grid-column: 1 / -1;
+  aspect-ratio: 1;
+  border-radius: 24px;
+}
+.hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.hero-project {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 20px;
+}
+.hero-project .work-shot {
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+}
+.hero-project img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-xtendo-global {
+  grid-column: 1 / -1;
+}
+/* The hand comes in from the bottom edge, over the ground of the photo */
+.hero-paw-royalty .work-shot {
+  background: #d3ecff;
+}
+.hero-paw-royalty img {
+  object-fit: contain;
+  object-position: bottom;
+}
+.hero-folkways img {
+  object-position: 50% 46%;
+}
+.hero-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  padding-inline: 4px;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.hero-caption strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+@media (width < 40rem) {
+  .hero-project:not(.hero-xtendo-global) .work-shot {
+    aspect-ratio: 4 / 3;
+  }
+  .hero-project:not(.hero-xtendo-global) strong {
+    flex-basis: 100%;
+  }
+}
+@media (width >= 40rem) {
+  .hero-work {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  /* As tall as the three projects next to it */
+  .hero-portrait {
+    grid-area: 1 / 1 / 4 / 2;
+    aspect-ratio: auto;
+  }
+  .hero-portrait img {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-xtendo-global {
+    grid-column: auto;
+  }
+}
+@media (width >= 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    gap: clamp(28px, 3.4vw, 56px);
+    padding: 24px;
+    padding-left: clamp(32px, 4.5vw, 64px);
+  }
+  .hero-text {
+    padding: clamp(20px, 2.6vw, 38px) 0 20px;
+  }
+}
+
+/* ── Who he is and what he does ── */
+.what-i-do {
+  display: grid;
+  gap: 40px;
+  padding: 48px 8px 0;
+}
+.what-i-do-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 20px;
+  border-top: 1px solid var(--input);
+  padding: 24px 4px;
+  font-size: clamp(28px, 2.9vw, 42px);
+}
+.what-i-do-item:last-child {
+  border-bottom: 1px solid var(--input);
+}
+.what-i-do-item h3 {
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.what-i-do-item p {
+  grid-column: 2;
+  color: var(--muted-foreground);
+  font-size: 18px;
+  line-height: 1.5;
+}
+@media (width >= 64rem) {
+  .what-i-do {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(40px, 6vw, 96px);
+    padding-top: 88px;
+  }
+}
+
+/* ── Projects: all the same size ── */
+.works {
+  display: grid;
+  gap: 40px 24px;
+}
+.work {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 28px;
+}
+.work > .work-shot {
+  aspect-ratio: 4 / 3;
+}
+.work > .work-shot > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (width >= 48rem) {
+  .works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px 24px;
+  }
+}
+
+/* ── Results with their source ── */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 56px);
+  border-radius: 36px;
+  background: var(--foreground);
+  padding: clamp(28px, 4.5vw, 64px);
+  color: var(--background);
+}
+.results dl {
+  display: grid;
+  gap: 28px clamp(24px, 3vw, 48px);
+}
+.results dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 2px solid var(--brand);
+  padding-top: 20px;
+}
+.results dt {
+  max-width: 17em;
+  color: var(--inverse-muted);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.results .big {
+  font-size: clamp(64px, 7.6vw, 112px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+.results-source {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 40px;
+  color: var(--inverse-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.results-source a {
+  align-self: flex-start;
+  color: var(--background);
+  font-size: 17px;
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-underline-offset: 6px;
+}
+@media (width >= 48rem) {
+  .results dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ── His own projects ── */
+.own-projects {
+  display: grid;
+  gap: 24px;
+}
+.own-project {
+  display: grid;
+  align-content: start;
+  gap: 28px;
+  border-radius: 36px;
+  background: var(--card);
+  padding: 16px 16px 32px;
+}
+.own-project > :last-child {
+  padding-inline: 12px;
+}
+.own-picture {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.own-site {
+  display: grid;
+  place-items: center;
+  background: var(--brand);
+}
+.own-site svg {
+  width: 46%;
+  overflow: visible;
+  fill: var(--ink);
+}
+.own-site line {
+  stroke: rgb(18 18 18 / 0.28);
+  stroke-width: 0.5;
+}
+.own-site button {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: inline-flex;
+  min-height: 44px;
+  cursor: pointer;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  padding-inline: 18px;
+  color: #f2f0eb;
+  font-size: 15px;
+  font-weight: 500;
+}
+/* The opening does not play for who asks for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .own-site button {
+    display: none;
+  }
+}
+@media (width >= 64rem) {
+  .own-project {
+    padding: 20px 20px 40px;
+  }
+  .own-projects:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* On its own, the picture goes next to the text */
+  .own-project:only-child {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    align-content: center;
+    align-items: center;
+    gap: clamp(28px, 4.5vw, 72px);
+    padding-block: 20px;
+  }
+  .own-project:only-child .own-picture {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ── What the visitor needs, in the contact form and in the projects ── */
+.need-option {
+  position: relative;
+  cursor: pointer;
+}
+.need-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+.need-option span,
+.filter {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  border: 1px solid var(--input);
+  border-radius: 999px;
+  padding: 8px 18px;
+  color: var(--foreground);
+  font-size: 16px;
+  line-height: 1.2;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.filter {
+  cursor: pointer;
+}
+:is(.need-option:hover span, .filter:hover) {
+  border-color: var(--subtle);
+}
+:is(.need-option input:checked + span, .filter[aria-pressed="true"]) {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+:is(.need-option input:focus-visible + span, .filter:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+@media (width < 40rem) {
+  .need-option span,
+  .filter {
+    min-height: 44px;
+    padding-inline: 13px;
+    font-size: 15px;
+  }
+}

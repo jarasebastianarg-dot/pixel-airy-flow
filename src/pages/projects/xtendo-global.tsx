@@ -103,7 +103,7 @@ function Templates({ content: c }: { content: Content["templates"] }) {
           ))}
         </div>
         <div className="flex flex-col justify-between gap-8 rounded-[28px] bg-foreground p-8 text-background">
-          <Logo className="h-12 w-[70.5px]" />
+          <Logo className="h-12 w-[70.4px]" />
           <div className="flex flex-col gap-3.5">
             <h3 className="brand-display text-balance text-[clamp(26px,2.3vw,34px)] leading-[1.08]">
               {c.aiTitle}

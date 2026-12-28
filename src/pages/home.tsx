@@ -2,9 +2,13 @@ import { useState } from "react";
 import { ArrowRight, Check, Linkedin, Mail } from "lucide-react";
 import { LocalLink } from "@/components/LocalLink";
 import { Faq } from "@/components/page/Faq";
+import { HeroWork } from "@/components/home/HeroWork";
+import { Opening } from "@/components/home/Opening";
+import { OwnProjects } from "@/components/home/OwnProjects";
+import { Results } from "@/components/home/Results";
+import { Works } from "@/components/home/Works";
 import { Arrow } from "@/components/site/Arrow";
 import { ContactForm, type Need } from "@/components/site/ContactForm";
-import { NoBreak } from "@/components/site/NoBreak";
 import { SectionLink } from "@/components/site/SectionLink";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -12,7 +16,7 @@ import { focusRing } from "@/components/site/styles";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { dictionary, type Lang } from "@/i18n/dictionary";
 import { localizePath } from "@/i18n/locale";
-import { caseStudies, type CaseStudy } from "@/lib/caseStudies";
+import { takeNeed } from "@/lib/contactNeed";
 import { CV } from "@/lib/cv";
 import {
   EMAIL,
@@ -91,12 +95,7 @@ export function homeHead(lang: Lang) {
   };
 }
 
-/** The three packages, each with the case study that shows it best */
-const packages = [
-  { id: "identity", related: "elevate-local" },
-  { id: "website", related: "folkways" },
-  { id: "complete", related: "paw-royalty" },
-] as const satisfies { id: Need; related: CaseStudy["slug"] }[];
+const packages = ["identity", "website", "complete"] as const satisfies Need[];
 
 /** Step of "How I work" with the orange line: the signed contract */
 const HIGHLIGHTED_STEP = 3;
@@ -106,22 +105,30 @@ const sectionTitle = "brand-display text-[clamp(40px,5vw,64px)] leading-none";
 
 export function HomePage() {
   const { lang, t } = useLanguage();
-  const [need, setNeed] = useState<Need>("");
+  const [need, setNeed] = useState<Need>(takeNeed);
 
   return (
     <div
       id="top"
       className="brand-theme min-h-screen w-full overflow-x-clip bg-background text-foreground"
     >
+      <Opening />
       <SiteHeader />
 
       <main className="mx-auto flex max-w-[1408px] flex-col gap-6 px-6 pt-6">
         <Hero />
-        <Marquee words={t.band} />
+        <WhatIDo />
         <Works />
+        <div className="pt-10 md:pt-16">
+          <Results />
+        </div>
+        <OwnProjects />
+        <div className="pt-8 md:pt-16">
+          <Marquee words={t.band} />
+        </div>
         <Packages onPick={setNeed} />
 
-        <section className="flex flex-col gap-10 px-2 pt-28">
+        <section className="flex flex-col gap-10 px-2 pt-16 md:pt-28">
           <div className="flex flex-wrap items-end gap-x-20 gap-y-6">
             <h2 className={`flex-[1_1_480px] ${sectionTitle}`}>{t.process.heading}</h2>
             <p className="flex-[1_1_420px] text-lg leading-relaxed text-muted-foreground">
@@ -132,7 +139,7 @@ export function HomePage() {
             {t.process.steps.map((step, i) => (
               <li
                 key={step.title}
-                className={`flex flex-col gap-2.5 border-t-2 pb-2 pt-[22px] ${
+                className={`flex flex-col gap-2 border-t-2 pb-2 pt-4 sm:gap-2.5 sm:pt-[22px] ${
                   i === HIGHLIGHTED_STEP ? "border-brand" : "border-input"
                 }`}
               >
@@ -147,26 +154,9 @@ export function HomePage() {
         </section>
 
         <section
-          id="about"
-          className="mt-28 flex scroll-mt-24 flex-wrap items-end gap-x-20 gap-y-8 rounded-[36px] border border-input px-[clamp(24px,4.5vw,64px)] py-[clamp(32px,5vw,72px)]"
+          id="faq"
+          className="flex scroll-mt-6 flex-wrap gap-x-20 gap-y-8 px-2 pb-16 pt-16 md:pb-24 md:pt-28"
         >
-          <h2 className={`flex-[1_1_480px] text-balance ${sectionTitle}`}>{t.about.heading}</h2>
-          <div className="flex flex-[1_1_440px] flex-col gap-6">
-            <p className="text-[19px] leading-relaxed text-muted-foreground">{t.about.bio}</p>
-            <div className="flex flex-wrap gap-x-8 gap-y-3.5 text-lg">
-              <LocalLink to="/about" className={`tap brand-link ${focusRing}`}>
-                {t.about.background}
-                <Arrow />
-              </LocalLink>
-              <a href={CV[lang]} download className={`tap brand-link ${focusRing}`}>
-                {t.about.cv}
-                <Arrow>↓</Arrow>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section id="faq" className="flex scroll-mt-6 flex-wrap gap-x-20 gap-y-8 px-2 pb-24 pt-28">
           <h2 className={`flex-[1_1_320px] ${sectionTitle}`}>{t.faq.heading}</h2>
           <div className="min-w-0 flex-[2_1_560px] border-t border-border max-sm:basis-full">
             <Faq items={t.faq.items} />
@@ -224,43 +214,62 @@ export function HomePage() {
 function Hero() {
   const { t } = useLanguage();
   return (
-    <section className="flex flex-col overflow-hidden rounded-[36px] bg-card lg:flex-row">
-      <div className="flex min-w-0 flex-1 flex-col justify-between gap-10 px-[clamp(24px,4.5vw,64px)] pb-10 pt-[clamp(32px,5vw,72px)]">
-        <div className="flex flex-col gap-7">
+    <section className="hero">
+      <div className="hero-text">
+        <div className="flex flex-col gap-5 lg:gap-7">
           <p className="text-base text-muted-foreground">{t.hero.who}</p>
-          <h1 className="brand-display text-balance text-[clamp(42px,5.6vw,80px)] leading-[0.98]">
+          <h1 className="brand-display text-[clamp(40px,4.7vw,72px)] leading-[0.98]">
             {t.hero.headline}
           </h1>
-          <p className="max-w-[560px] text-xl leading-normal text-muted-foreground">
+          <p className="max-w-[460px] text-lg leading-normal text-muted-foreground lg:text-xl">
             {t.hero.lead}
           </p>
-          <div data-cta="hero" className="flex flex-wrap items-center gap-x-7 gap-y-4">
-            <SectionLink to="/#contact" className={`brand-cta ${focusRing}`}>
-              {t.cta}
-              <ArrowRight aria-hidden className="h-5 w-5" />
-            </SectionLink>
-            <SectionLink to="/#contact" className={`tap brand-link text-lg ${focusRing}`}>
-              {t.hero.call}
-            </SectionLink>
-          </div>
         </div>
-        <p className="max-w-[640px] border-t border-border pt-5 text-[15px] leading-relaxed text-muted-foreground">
-          {t.hero.proof}
+        <div data-cta="hero" className="flex flex-col items-start gap-3.5">
+          <SectionLink to="/#contact" className={`brand-cta ${focusRing}`}>
+            {t.cta}
+            <ArrowRight aria-hidden className="h-5 w-5" />
+          </SectionLink>
+          <SectionLink to="/#contact" className={`tap brand-link text-[17px] ${focusRing}`}>
+            {t.hero.call}
+          </SectionLink>
+        </div>
+      </div>
+      <HeroWork />
+    </section>
+  );
+}
+
+/** Who he is and what he does, in one look */
+function WhatIDo() {
+  const { lang, t } = useLanguage();
+  return (
+    <section id="about" className="what-i-do scroll-mt-24">
+      <div className="flex flex-col items-start gap-6">
+        <h2 className={`max-w-[9.5em] text-balance ${sectionTitle}`}>{t.about.heading}</h2>
+        <p className="max-w-[540px] text-[19px] leading-relaxed text-muted-foreground">
+          {t.about.bio}
         </p>
+        <div className="flex flex-wrap gap-x-8 gap-y-3.5 text-lg">
+          <LocalLink to="/about" className={`tap brand-link ${focusRing}`}>
+            {t.about.background}
+            <Arrow />
+          </LocalLink>
+          <a href={CV[lang]} download className={`tap brand-link ${focusRing}`}>
+            {t.about.cv}
+            <Arrow>↓</Arrow>
+          </a>
+        </div>
       </div>
-      <div className="photo-cut h-[560px] lg:h-auto lg:min-h-[560px] lg:w-[420px] lg:shrink-0">
-        <img
-          src="/media/portrait-1200.webp"
-          srcSet="/media/portrait-800.webp 800w, /media/portrait-1200.webp 1200w"
-          // On a computer the photo fills the card's height, so it needs more pixels than its width
-          sizes="(min-width: 1024px) 720px, 100vw"
-          alt={t.hero.portraitAlt}
-          width={1200}
-          height={1200}
-          fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-top"
-        />
-      </div>
+      <ul aria-label={t.does.heading} className="flex flex-col">
+        {t.does.items.map((item) => (
+          <li key={item.title} className="what-i-do-item">
+            <span aria-hidden className="slant h-[0.78em] w-[0.3em]" />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -290,61 +299,11 @@ function Marquee({ words }: { words: string[] }) {
   );
 }
 
-function Works() {
-  const { t } = useLanguage();
-  return (
-    <section id="works" className="flex scroll-mt-4 flex-col gap-8 pt-[72px]">
-      <div className="flex flex-wrap items-end justify-between gap-4 px-2">
-        <h2 className="brand-display text-[clamp(56px,7vw,96px)] leading-[0.9] tracking-[-0.055em]">
-          {t.works.heading}
-        </h2>
-        <p className="text-base text-muted-foreground">{t.works.intro}</p>
-      </div>
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {caseStudies.map((c) => {
-          const copy = t.works.items[c.slug];
-          return (
-            <LocalLink
-              key={c.slug}
-              to={c.href}
-              className={`group flex flex-col gap-3.5 rounded-[28px] ${focusRing}`}
-            >
-              <span className="work-shot">
-                <img
-                  src={c.cover}
-                  alt={c.client}
-                  width={1600}
-                  height={1000}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[16/10] w-full rounded-[28px] bg-card object-cover"
-                />
-                <span aria-hidden className="work-go">
-                  <ArrowRight />
-                </span>
-              </span>
-              <div className="flex flex-col gap-1.5 px-2">
-                <p className="flex justify-between gap-3 text-sm text-muted-foreground">
-                  <span>{c.client}</span>
-                  <span className="text-right">{copy.disciplines}</span>
-                </p>
-                <h3 className="brand-display text-2xl leading-[1.15] tracking-[-0.03em] transition-colors group-hover:text-accent-1">
-                  <NoBreak>{copy.headline}</NoBreak>
-                </h3>
-              </div>
-            </LocalLink>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
 function Packages({ onPick }: { onPick: (need: Need) => void }) {
   const { t } = useLanguage();
   const p = t.packages;
   return (
-    <section id="services" className="flex scroll-mt-6 flex-col gap-10 px-2 pt-28">
+    <section id="services" className="flex scroll-mt-6 flex-col gap-10 px-2 pt-16 md:pt-28">
       <div className="flex flex-wrap items-end gap-x-20 gap-y-6">
         <h2 className={`flex-[1_1_520px] ${sectionTitle}`}>{p.heading}</h2>
         <p className="flex-[1_1_380px] text-[17px] leading-relaxed text-muted-foreground">
@@ -353,9 +312,8 @@ function Packages({ onPick }: { onPick: (need: Need) => void }) {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">
-        {packages.map(({ id, related }) => {
+        {packages.map((id) => {
           const item = p.items[id];
-          const relatedCase = caseStudies.find((c) => c.slug === related)!;
           return (
             <article
               key={id}
@@ -390,15 +348,6 @@ function Packages({ onPick }: { onPick: (need: Need) => void }) {
                 <span>{item.time}</span>
                 <span>{item.revisions}</span>
               </p>
-              <p className="border-t border-input pt-4 text-[15px] leading-normal text-foreground/90">
-                {p.relatedCase}{" "}
-                <LocalLink
-                  to={relatedCase.href}
-                  className={`tap text-foreground underline underline-offset-4 ${focusRing}`}
-                >
-                  {relatedCase.client}
-                </LocalLink>
-              </p>
               <SectionLink
                 to="/#contact"
                 data-cta={`package_${id}`}
@@ -415,6 +364,12 @@ function Packages({ onPick }: { onPick: (need: Need) => void }) {
 
       <div className="flex flex-col gap-5 text-[15px] leading-relaxed text-muted-foreground">
         <p>{p.note}</p>
+        <p>
+          {p.agencies}{" "}
+          <LocalLink to="/for-agencies" className={`tap brand-link text-foreground ${focusRing}`}>
+            {p.agenciesLink}
+          </LocalLink>
+        </p>
         <p className="flex flex-wrap gap-x-5 gap-y-5">
           {p.detail}
           {services.map((s) => (

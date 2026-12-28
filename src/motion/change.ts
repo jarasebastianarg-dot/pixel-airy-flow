@@ -91,7 +91,8 @@ function crossScreen(samePage: boolean) {
   const height = innerHeight;
   const lean = height * LEAN;
   const thickness = Math.max(40, width * 0.12);
-  const middle = width * 0.32 - lean / 2;
+  // Half way, the edge of the new page is right behind the middle of the bar
+  const middle = (width - lean - thickness) / 2;
   const page = (x: number) =>
     `polygon(${-lean}px 0px, ${x + lean}px 0px, ${x}px ${height}px, ${-lean}px ${height}px)`;
   const band = (from: number, to: number) =>

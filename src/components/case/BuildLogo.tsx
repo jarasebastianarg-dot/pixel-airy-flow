@@ -19,7 +19,7 @@ export function BuildLogo({ version = "name", color, dot = color, label, classNa
   return (
     <svg viewBox={viewBox[version]} role="img" aria-label={label} className={className}>
       {(version === "symbol" ? pieces.slice(0, 3) : pieces).map((d, i) => (
-        <path key={d} d={d} fill={i === (version === "symbol" ? 1 : DOT) ? dot : color} />
+        <Piece key={d} d={d} color={i === (version === "symbol" ? 1 : DOT) ? dot : color} />
       ))}
       {version === "tagline" ? (
         <text
@@ -37,6 +37,11 @@ export function BuildLogo({ version = "name", color, dot = color, label, classNa
       ) : null}
     </svg>
   );
+}
+
+/** The outline is part of the logo: it rounds the corners and leaves the thin joints between pieces */
+function Piece({ d, color }: { d: string; color: string }) {
+  return <path d={d} fill={color} stroke={color} strokeWidth="3.386" strokeLinejoin="round" />;
 }
 
 /** Index of the dot of the i. The first three pieces are the b. */
