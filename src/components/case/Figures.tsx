@@ -4,6 +4,7 @@ import { Screenshot } from "./Screenshot";
 
 const columns: Record<Chapter["layout"], string> = {
   one: "",
+  beside: "",
   two: "md:grid-cols-2",
   three: "md:grid-cols-3",
   gallery: "grid-cols-2 md:grid-cols-3",
@@ -76,6 +77,7 @@ function Media({ figure: f }: { figure: Localized<FigureContent> }) {
         height={f.height}
         label={f.label}
         ratio={f.ratio}
+        phone={f.whole?.phone}
       />
     );
   }

@@ -132,8 +132,8 @@ export const folkways: StandardCase = {
       },
       text: [
         {
-          en: "Someone picking a wine wants to know where it comes from and which grape it’s made from. Now they see it without leaving the page, and they can subscribe right there.",
-          es: "Quien elige un vino quiere saber de dónde viene y con qué uva está hecho. Ahora lo ve sin salir de la página, y ahí mismo se puede suscribir.",
+          en: "Someone picking a wine wants to know where it comes from and which grape it’s made from. Now they see it without leaving the page. And if they liked it, they can subscribe right there and save up to 15%.",
+          es: "Quien elige un vino quiere saber de dónde viene y con qué uva está hecho. Ahora lo ve sin salir de la página. Y si le gusta, ahí mismo se suscribe y ahorra hasta 15%.",
         },
       ],
       layout: "three",
@@ -150,7 +150,7 @@ export const folkways: StandardCase = {
           es: "Cada email tiene un objetivo: que el cliente vuelva a comprar, que se sume al club de vinos o que llegue a tiempo con un regalo. Los diseñé con el estilo de la tienda y con un paso claro para seguir en cada uno.",
         },
       ],
-      emailPlan: {
+      closeUp: {
         title: {
           en: "How the cashback email is planned",
           es: "Cómo está pensado el email de cashback",
@@ -257,6 +257,27 @@ export const details = {
   detailAlt: {
     en: "Wine details. Country: Spain. Grape: Garnacha, Tempranillo. Region: Rioja",
     es: "Datos del vino. País: España. Uva: Garnacha, Tempranillo. Región: Rioja",
+  },
+};
+
+/** The subscription, lifted out of the same page */
+export const subscription = {
+  title: {
+    en: "Subscribe & Save, right where people decide",
+    es: "Subscribe & Save, justo donde se decide la compra",
+  },
+  text: {
+    en: "It comes selected, with the savings in sight. Below it, what usually holds people back: shipping and commitment.",
+    es: "Aparece elegida, con el ahorro a la vista. Abajo responde lo que suele frenar: el envío y el compromiso.",
+  },
+  note: details.note,
+  pageAlt: {
+    en: "Purchase options on the Folkways product page",
+    es: "Opciones de compra en la página de producto de Folkways",
+  },
+  detailAlt: {
+    en: "Subscribe & Save, save up to 15%. Free shipping, no commitment, cancel anytime, exclusive wines",
+    es: "Subscribe & Save, hasta 15% de ahorro. Envío gratis, sin compromiso, se cancela cuando quieras, vinos exclusivos",
   },
 };
 

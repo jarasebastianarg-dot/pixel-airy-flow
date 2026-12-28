@@ -349,6 +349,10 @@
   cursor: zoom-in;
   outline-offset: -4px;
 }
+.shot-whole .shot-window {
+  position: static;
+  overflow: hidden;
+}
 /* The scrollbar of the browser, always in sight: a Mac hides it until something moves */
 .shot-window::-webkit-scrollbar {
   width: 12px;
@@ -516,6 +520,11 @@ html:has(.shot-dialog[open]) {
     border-radius: 18px;
     padding: 14px 20px;
   }
+}
+
+/* ── A tall video with its text next to it ── */
+.chapter-beside video {
+  max-height: 82svh;
 }
 
 /* ── Xtendo: the numbers of the webinar ── */

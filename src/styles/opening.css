@@ -4,7 +4,7 @@
  *   0.0 s   the guides and the outline are drawn
  *   0.5 s   "I design": the first cap fills in
  *   0.9 s   "I build": the bar goes up from the ground
- *   1.2 s   "I automate": the first cap makes the second one, which is the same shape turned around
+ *   1.2 s   "I automate": the second cap slides down its guide and closes the mark
  *   2.1 s   the bar opens the page and the mark goes to the menu
  */
 .opening {
@@ -93,11 +93,7 @@
     animation: opening-build 0.6s var(--cross) 0.75s backwards;
   }
   .opening-high {
-    /* Its own dark edge, so it can be followed over the bar */
-    stroke: rgb(18 18 18 / 0);
-    stroke-width: 5;
-    paint-order: stroke;
-    animation: opening-turn 0.8s var(--cross) 1.15s backwards;
+    animation: opening-land 0.7s var(--settle) 1.15s backwards;
   }
 
   .opening-words {
@@ -187,16 +183,14 @@
     clip-path: inset(0);
   }
 }
-@keyframes opening-turn {
+/* It comes from above, at the slant of the mark */
+@keyframes opening-land {
   from {
     opacity: 0;
-    stroke: #121212;
-    transform: rotate(-180deg);
+    transform: translate(42.667px, -80px);
   }
-  1%,
-  90% {
+  40% {
     opacity: 1;
-    stroke: #121212;
   }
 }
 @keyframes opening-word {

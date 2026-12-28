@@ -1,6 +1,6 @@
 import { Lift } from "@/components/case/Lift";
 import { StandardCasePage } from "@/components/case/StandardCasePage";
-import { details, folkways, wines } from "@/content/cases/folkways";
+import { details, folkways, subscription, wines } from "@/content/cases/folkways";
 import { useLocalized } from "@/i18n/text";
 
 export function FolkwaysProject() {
@@ -13,6 +13,7 @@ export function FolkwaysProject() {
       special={
         <div className="flex flex-col gap-5">
           <Details />
+          <Subscription />
           <Wines />
         </div>
       }
@@ -28,6 +29,7 @@ function Details() {
       title={c.title}
       text={c.text}
       note={c.note}
+      paper="#FAF4F0"
       page={{
         src: "/work/folkways/product-page.webp",
         alt: c.pageAlt,
@@ -41,6 +43,33 @@ function Details() {
         height: 460,
       }}
       origin={{ x: 0.702, y: 0.403, width: 0.32 }}
+    />
+  );
+}
+
+/** The subscription, enlarged over the lower part of the same page */
+function Subscription() {
+  const c = useLocalized(subscription);
+  return (
+    <Lift
+      title={c.title}
+      text={c.text}
+      note={c.note}
+      paper="#FAF4F0"
+      from={0.24}
+      page={{
+        src: "/work/folkways/product-page.webp",
+        alt: c.pageAlt,
+        width: 1800,
+        height: 1590,
+      }}
+      detail={{
+        src: "/work/folkways/product-subscription.webp",
+        alt: c.detailAlt,
+        width: 1080,
+        height: 440,
+      }}
+      origin={{ x: 0.702, y: 0.555, width: 0.31 }}
     />
   );
 }

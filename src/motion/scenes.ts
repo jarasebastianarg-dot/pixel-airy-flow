@@ -503,9 +503,10 @@ function explainWork(main: HTMLElement) {
   }
 
   // Paw Royalty and Folkways: a detail leaves its place in the product page and comes to the front
-  const page = main.querySelector<HTMLElement>(".lift-page");
-  const detail = main.querySelector<HTMLElement>(".lift-detail");
-  if (page && detail && isBelow(page)) {
+  for (const lift of main.querySelectorAll(".lift")) {
+    const page = lift.querySelector<HTMLElement>(".lift-page");
+    const detail = lift.querySelector<HTMLElement>(".lift-detail");
+    if (!page || !detail || !isBelow(page)) continue;
     when(
       page,
       (timeline) => {

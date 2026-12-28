@@ -4,8 +4,6 @@
  */
 export const logo = {
   viewBox: "0 0 146.667 100",
-  /** The upper cap is the lower one turned half a circle around this point */
-  center: { x: 73.333, y: 50 },
   low: "M20 100A20 20 0 0 1 2.353 70.588L13.333 50L46.667 50Z",
   bar: "M83.333 0L116.667 0L63.333 100L30 100Z",
   high: "M126.667 0A20 20 0 0 1 144.314 29.412L133.333 50L100 50Z",

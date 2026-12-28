@@ -14,6 +14,8 @@ type Props = {
   label: string;
   /** Shape of the window on a computer, such as "16/10". On a phone it is taller. */
   ratio?: string;
+  /** With a version for phones, the window shows all of the picture and does not scroll */
+  phone?: { src: string; width: number; height: number };
   className?: string;
 };
 
@@ -21,7 +23,16 @@ type Props = {
  * A long page seen through a window. It scrolls in its place, and a sign says so until the visitor
  * tries it. It never moves on its own. The whole picture also opens over the page.
  */
-export function Screenshot({ src, alt, width, height, label, ratio, className = "" }: Props) {
+export function Screenshot({
+  src,
+  alt,
+  width,
+  height,
+  label,
+  ratio,
+  phone,
+  className = "",
+}: Props) {
   const { t } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   const { view, long, atStart, pointed, seeMore } = useWindowScroll();
@@ -56,7 +67,7 @@ export function Screenshot({ src, alt, width, height, label, ratio, className = 
         </div>
         <div
           style={{ "--ratio": ratio, "--tall": height / width } as CSSProperties}
-          className={`shot-frame ${ratio ? "shot-ratio" : ""} ${className}`}
+          className={`shot-frame ${phone ? "shot-whole" : ratio ? "shot-ratio" : ""} ${className}`}
         >
           <div
             ref={view}
@@ -66,15 +77,25 @@ export function Screenshot({ src, alt, width, height, label, ratio, className = 
             onClick={open}
             className={`shot-window ${focusRing}`}
           >
-            <img
-              src={src}
-              alt={alt}
-              width={width}
-              height={height}
-              loading="lazy"
-              decoding="async"
-              className="h-auto w-full"
-            />
+            <picture>
+              {phone ? (
+                <source
+                  media="(width < 48rem)"
+                  srcSet={phone.src}
+                  width={phone.width}
+                  height={phone.height}
+                />
+              ) : null}
+              <img
+                src={src}
+                alt={alt}
+                width={width}
+                height={height}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full"
+              />
+            </picture>
           </div>
           {long && !pointed ? <div aria-hidden onClick={open} className="shot-pass" /> : null}
           {long ? (

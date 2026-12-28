@@ -21,16 +21,7 @@ export function Opening() {
         ))}
         <path className="opening-piece opening-low" d={logo.low} />
         <path className="opening-piece opening-bar" d={logo.bar} />
-        {/* Turns around the center of the mark */}
-        <g transform={`translate(${logo.center.x} ${logo.center.y})`}>
-          <g className="opening-high">
-            <path
-              className="opening-piece"
-              d={logo.high}
-              transform={`translate(${-logo.center.x} ${-logo.center.y})`}
-            />
-          </g>
-        </g>
+        <path className="opening-piece opening-high" d={logo.high} />
       </svg>
       <div className="opening-words brand-display">
         {[low, bar, high].map((words) => (

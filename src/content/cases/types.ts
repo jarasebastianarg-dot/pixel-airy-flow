@@ -22,7 +22,12 @@ type Picture = { src: string; width: number; height: number; caption: Text; rati
 
 export type Figure =
   /** A long page inside a browser window */
-  | (Picture & { kind: "screenshot"; label: Text })
+  | (Picture & {
+      kind: "screenshot";
+      label: Text;
+      /** Shows all of it, without scroll, and a version made for phones */
+      whole?: { phone: { src: string; width: number; height: number } };
+    })
   | (Picture & { kind: "photo" })
   /** A product shot on white, placed on the same gray as the others */
   | (Picture & { kind: "product" })
@@ -35,8 +40,8 @@ export type Figure =
     })
   | { kind: "video"; src: string; poster: string; caption: Text; ratio: string };
 
-/** Three parts of an email, up close. All the pictures have the same size. */
-export type EmailPlan = {
+/** Three parts of an email or a quiz, up close. All the pictures have the same size. */
+export type CloseUpContent = {
   title: Text;
   width: number;
   height: number;
@@ -46,12 +51,12 @@ export type EmailPlan = {
 export type Chapter = {
   title: Text;
   text: Text[];
-  layout: "one" | "two" | "three" | "gallery" | "logos" | "swatches";
+  layout: "one" | "beside" | "two" | "three" | "gallery" | "logos" | "swatches";
   figures?: Figure[];
   swatches?: { hex: string; ink: string; name: Text; use: Text }[];
   /** Where the page puts its own piece (the subscription, the wines) */
   special?: boolean;
-  emailPlan?: EmailPlan;
+  closeUp?: CloseUpContent;
 };
 
 /** Paw Royalty, Folkways, B-WAY and Elevate Local: the same page with different content */
