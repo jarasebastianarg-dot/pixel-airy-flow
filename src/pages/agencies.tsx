@@ -1,20 +1,18 @@
-import { ArrowRight } from "lucide-react";
 import { LocalLink } from "@/components/LocalLink";
 import { CaseCards } from "@/components/page/CaseCards";
 import { Checklist } from "@/components/page/Checklist";
 import { Closing } from "@/components/page/Closing";
 import { FaqSection } from "@/components/page/Faq";
 import { FeaturedCase } from "@/components/page/FeaturedCase";
+import { PageHero } from "@/components/page/PageHero";
 import { PageLayout } from "@/components/page/PageLayout";
 import { Arrow } from "@/components/site/Arrow";
-import { SectionLink } from "@/components/site/SectionLink";
 import { focusRing, sectionTitle } from "@/components/site/styles";
 import { agencies, agencyCases, agencyServices } from "@/content/agencies";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { Lang } from "@/i18n/dictionary";
 import { localizePath } from "@/i18n/locale";
 import { localize, useLocalized } from "@/i18n/text";
-import { pickNeed } from "@/lib/contactNeed";
 import { getService } from "@/lib/services";
 import { absoluteUrl, jsonLd, pageMeta, personSchema } from "@/lib/seo";
 
@@ -74,29 +72,15 @@ export function AgenciesPage() {
   const c = useLocalized(agencies);
   return (
     <PageLayout backTo="/">
-      <section className="flex flex-col gap-7 rounded-[36px] bg-card px-[22px] py-7 md:px-[clamp(24px,4.5vw,64px)] md:py-[clamp(32px,5vw,72px)]">
-        <p className="text-base leading-[1.3] text-muted-foreground">{c.name}</p>
-        <h1 className="brand-display max-w-[1080px] text-balance text-[40px] leading-[0.98] md:text-[clamp(44px,5.6vw,80px)]">
-          {c.headline}
-        </h1>
-        <p className="max-w-[760px] text-xl leading-normal text-muted-foreground">{c.intro}</p>
-        <div data-cta="agencies_top" className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <SectionLink
-            to="/#contact"
-            onClick={() => pickNeed("agency")}
-            className={`brand-cta ${focusRing}`}
-          >
-            {t.cta}
-            <ArrowRight aria-hidden className="h-5 w-5" />
-          </SectionLink>
-          <a
-            href="#case"
-            className={`brand-link inline-flex min-h-11 items-center text-[17px] ${focusRing}`}
-          >
-            {t.service.seeCase}
-          </a>
-        </div>
-      </section>
+      <PageHero
+        label={c.name}
+        title={c.headline}
+        intro={c.intro}
+        cta="agencies_top"
+        need="agency"
+        seeCase
+        picture="agencies"
+      />
 
       <section className="flex flex-col gap-7 px-2 pt-14">
         <h2 className={sectionTitle}>{c.when.title}</h2>
@@ -148,7 +132,7 @@ export function AgenciesPage() {
 
       <CaseCards slugs={agencyCases} />
       <FaqSection title={t.service.faq} items={c.faq} />
-      <Closing kind="service" onContact={() => pickNeed("agency")} />
+      <Closing kind="service" need="agency" />
     </PageLayout>
   );
 }

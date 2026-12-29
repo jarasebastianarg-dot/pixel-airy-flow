@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SectionLink } from "@/components/site/SectionLink";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { StickyCta } from "@/components/site/StickyCta";
 import { focusRing } from "@/components/site/styles";
 import { useLanguage } from "@/i18n/LanguageContext";
 
@@ -26,6 +27,7 @@ export function PageLayout({ backTo, children }: { backTo: string; children: Rea
         </p>
       </main>
       <SiteFooter />
+      <StickyCta />
     </div>
   );
 }

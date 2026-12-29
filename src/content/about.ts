@@ -4,7 +4,7 @@ export const about = {
     es: "Brand & Design Strategy Lead · Buenos Aires, remoto",
   },
   title: {
-    en: "I'm Sebastián Jara. I lead brand and design at Xtendo Global.",
+    en: "I’m Sebastián Jara. I lead brand and design at Xtendo Global.",
     es: "Soy Sebastián Jara. Lidero marca y diseño en Xtendo Global.",
   },
   lead: {

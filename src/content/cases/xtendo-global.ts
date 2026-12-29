@@ -3,8 +3,8 @@ import type { CaseContent } from "./types";
 export const xtendoGlobal = {
   eyebrow: { en: "Xtendo Global, brand system", es: "Xtendo Global, sistema de marca" },
   intro: {
-    en: "Xtendo Global is a B2B outsourcing and customer experience company with teams in 16 countries. I joined with the rebrand already under way, and today I lead brand and design.",
-    es: "Xtendo Global es una empresa B2B de outsourcing y atención al cliente, con equipos en 16 países. Entré con el cambio de marca ya empezado y hoy lidero marca y diseño.",
+    en: "Xtendo Global is a B2B outsourcing and customer experience company with teams in 16 countries. It had a new logo, but every piece was still made from scratch. I joined halfway through that rebrand, and today I lead brand and design.",
+    es: "Xtendo Global es una empresa B2B de outsourcing y atención al cliente, con equipos en 16 países. Tenía un logo nuevo, pero cada pieza se seguía haciendo de cero. Entré en medio de ese cambio de marca y hoy lidero marca y diseño.",
   },
   role: "Brand & Design Strategy Lead",
   scope: {
@@ -33,35 +33,6 @@ export const xtendoGlobal = {
       es: "Eso incluye la presentación, la landing, los emails y la promoción. Además, las otras áreas editan sus piezas en Canva con plantillas que armé yo.",
     },
   },
-  decisions: [
-    {
-      title: {
-        en: "Templates in Canva for the other teams",
-        es: "Plantillas en Canva para las otras áreas",
-      },
-      why: {
-        en: "The people using them aren’t designers. They change the text and the piece is already on brand.",
-        es: "Quienes las usan no son diseñadores. Cambian el texto y la pieza ya sale con la marca.",
-      },
-    },
-    {
-      title: {
-        en: "A design system in Claude for my team",
-        es: "Un sistema de diseño en Claude para mi equipo",
-      },
-      why: {
-        en: "Pieces start from the rules of the brand, so they need fewer corrections.",
-        es: "Las piezas arrancan con las reglas de la marca, así que necesitan menos correcciones.",
-      },
-    },
-    {
-      title: { en: "One workflow for the whole webinar", es: "Un solo flujo para todo el webinar" },
-      why: {
-        en: "Deck, landing page, emails and promotion come out of the same document, so nothing starts from zero.",
-        es: "Presentación, landing, emails y promoción salen del mismo documento, así nada empieza de cero.",
-      },
-    },
-  ],
   changes: {
     title: { en: "What changed at Xtendo", es: "Qué cambió en Xtendo" },
     rows: [
@@ -149,8 +120,18 @@ export const xtendoGlobal = {
       es: "Armé plantillas para que cada área haga sus piezas",
     },
     text: {
-      en: "There are 15+ of them, all editable in Canva, including case studies, LinkedIn carousels and job openings. Each team changes the text and the piece is already on brand.",
-      es: "Son más de 15 y se editan en Canva. Hay casos de éxito, carruseles de LinkedIn y búsquedas laborales, entre otras. Cada área cambia el texto y la pieza ya sale con la marca.",
+      en: "There are 15+ of them, all editable in Canva, including case studies, LinkedIn carousels and job openings.",
+      es: "Son más de 15 y se editan en Canva. Hay casos de éxito, carruseles de LinkedIn y búsquedas laborales, entre otras.",
+    },
+    decision: {
+      title: {
+        en: "Make them in Canva, not in a design program",
+        es: "Hacerlas en Canva y no en un programa de diseño",
+      },
+      why: {
+        en: "The people using them aren’t designers. They change the text and the piece is already on brand.",
+        es: "Quienes las usan no son diseñadores. Cambian el texto y la pieza ya sale con la marca.",
+      },
     },
     aiTitle: {
       en: "A design system in Claude for my team",
@@ -306,6 +287,13 @@ export const xtendoGlobal = {
     text: {
       en: "Many of Xtendo’s leads come from webinars. Marketing sends me a document with the topic and the script. With my Claude workflow I make the deck, the landing page, the emails and the promo pieces. I also edit the recording.",
       es: "Buena parte de los contactos comerciales de Xtendo llega por webinars. Marketing me pasa el tema y el guion en un documento. Con mi flujo de trabajo en Claude hago la presentación, la landing, los emails y las piezas de promoción. También edito la grabación.",
+    },
+    decision: {
+      title: { en: "One workflow for the whole webinar", es: "Un solo flujo para todo el webinar" },
+      why: {
+        en: "The deck, landing page, emails and promotion come out of the same document, so nothing starts from zero. That is how it went from 3 or 4 days to 1.",
+        es: "La presentación, la landing, los emails y la promoción salen del mismo documento, así nada empieza de cero. Por eso pasó de 3 o 4 días a 1.",
+      },
     },
     campaign: {
       en: "Webinar: how to handle demand peaks",

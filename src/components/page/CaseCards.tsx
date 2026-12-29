@@ -3,7 +3,8 @@ import { Arrow } from "@/components/site/Arrow";
 import { NoBreak } from "@/components/site/NoBreak";
 import { focusRing, sectionTitle } from "@/components/site/styles";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { getCase, type CaseStudy } from "@/lib/caseStudies";
+import { withPhoneVersion } from "@/lib/images";
+import { getCase, squareCover, type CaseStudy } from "@/lib/caseStudies";
 
 /** "Other cases" of a service or a topic, two side by side */
 export function CaseCards({ slugs }: { slugs: CaseStudy["slug"][] }) {
@@ -20,13 +21,15 @@ export function CaseCards({ slugs }: { slugs: CaseStudy["slug"][] }) {
             className={`group flex flex-col gap-3 rounded-3xl ${focusRing}`}
           >
             <img
-              src={c.cover}
+              src={squareCover(c).src}
+              srcSet={withPhoneVersion(squareCover(c).src, squareCover(c).width)}
+              sizes="(min-width: 768px) 50vw, 100vw"
               alt={c.client}
               width={1600}
               height={1000}
               loading="lazy"
               decoding="async"
-              className="aspect-[16/10] w-full rounded-3xl bg-card object-cover"
+              className="aspect-[16/10] w-full rounded-3xl bg-card object-cover outline outline-1 -outline-offset-1 outline-black/10"
             />
             <div className="flex flex-col gap-1 px-1.5">
               <p className="text-[13px] text-muted-foreground">

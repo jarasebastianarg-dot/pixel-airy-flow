@@ -29,6 +29,7 @@ export function StandardCasePage({ content, special, ...layout }: Props) {
           <SectionIntro
             title={chapter.title}
             text={chapter.text}
+            decision={chapter.decision}
             stacked={chapter.layout === "beside"}
           />
           {chapter.special ? special : null}

@@ -555,7 +555,7 @@ function explainWork(main: HTMLElement) {
   // Folkways: three bottles, and then their data
   const wines = main.querySelector(".wines");
   if (wines && isBelow(wines)) {
-    const bottles = visible(wines, ":scope > li");
+    const bottles = visible(wines, ":scope > article");
     when(
       wines,
       (timeline) => {

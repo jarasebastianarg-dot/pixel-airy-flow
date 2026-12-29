@@ -1,6 +1,7 @@
 import { LocalLink } from "@/components/LocalLink";
 import { focusRing } from "@/components/site/styles";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { withPhoneVersion } from "@/lib/images";
 import { getCase } from "@/lib/caseStudies";
 
 /**
@@ -38,7 +39,12 @@ export function HeroWork() {
             className={`group hero-project hero-${slug} ${focusRing}`}
           >
             <span className="work-shot">
-              <img {...picture} alt="" />
+              <img
+                {...picture}
+                srcSet={withPhoneVersion(picture.src, picture.width)}
+                sizes="(min-width: 1024px) 340px, (min-width: 640px) 40vw, 100vw"
+                alt=""
+              />
             </span>
             <span className="hero-caption">
               <strong>{client}</strong> {t.hero.works[slug]}

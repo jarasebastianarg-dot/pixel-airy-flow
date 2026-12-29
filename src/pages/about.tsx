@@ -8,7 +8,6 @@ import { about } from "@/content/about";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useLocalized } from "@/i18n/text";
 import { caseStudies } from "@/lib/caseStudies";
-import { pickNeed } from "@/lib/contactNeed";
 import { CV } from "@/lib/cv";
 import { LINKEDIN } from "@/lib/seo";
 
@@ -207,7 +206,7 @@ export function AboutPage() {
       </section>
 
       <div className="mt-12">
-        <Closing kind="about" onContact={() => pickNeed("role")} />
+        <Closing kind="about" need="role" />
       </div>
     </PageLayout>
   );

@@ -1,11 +1,12 @@
 import { useParams } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import { CaseCards } from "@/components/page/CaseCards";
 import { Checklist } from "@/components/page/Checklist";
 import { Closing } from "@/components/page/Closing";
 import { FaqSection } from "@/components/page/Faq";
 import { FeaturedCase } from "@/components/page/FeaturedCase";
+import { PageHero } from "@/components/page/PageHero";
 import { PageLayout } from "@/components/page/PageLayout";
+import { Topics } from "@/components/page/Topics";
 import { SectionLink } from "@/components/site/SectionLink";
 import { focusRing, sectionTitle } from "@/components/site/styles";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -47,6 +48,18 @@ export function serviceHead(slug: string, lang: Lang) {
             provider: { "@id": personSchema["@id"] },
             areaServed: ["Argentina", "United States", "Latin America", "Europe"],
             availableLanguage: ["English", "Spanish"],
+            ...(s.fixedPrice === false
+              ? null
+              : {
+                  offers: {
+                    "@type": "Offer",
+                    priceSpecification: {
+                      "@type": "PriceSpecification",
+                      minPrice: Number(s.en.price.amount.replace(/\D/g, "")),
+                      priceCurrency: "USD",
+                    },
+                  },
+                }),
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: c.name,
@@ -101,24 +114,15 @@ export function ServicePage() {
 
   return (
     <PageLayout backTo="/#services">
-      <section className="flex flex-col gap-7 rounded-[36px] bg-card px-[22px] py-7 md:px-[clamp(24px,4.5vw,64px)] md:py-[clamp(32px,5vw,72px)]">
-        <p className="text-base leading-[1.3] text-muted-foreground">{u.label}</p>
-        <h1 className="brand-display max-w-[1080px] text-balance text-[40px] leading-[0.98] md:text-[clamp(44px,5.6vw,80px)]">
-          {c.headline}
-        </h1>
-        <p className="max-w-[760px] text-xl leading-normal text-muted-foreground">{c.intro}</p>
-        <div data-cta="service_top" className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <SectionLink to="/#contact" className={`brand-cta ${focusRing}`}>
-            {t.cta}
-            <ArrowRight aria-hidden className="h-5 w-5" />
-          </SectionLink>
-          <a
-            href="#case"
-            className={`brand-link inline-flex min-h-11 items-center text-[17px] ${focusRing}`}
-          >
-            {u.seeCase}
-          </a>
-        </div>
+      <PageHero
+        label={u.label}
+        title={c.headline}
+        intro={c.intro}
+        cta="service_top"
+        need={service.need}
+        seeCase
+        picture={service.picture}
+      >
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-5">
           <h2 className="mr-1 text-sm text-muted-foreground">{u.tools}</h2>
           <ul className="flex flex-wrap gap-2">
@@ -129,7 +133,7 @@ export function ServicePage() {
             ))}
           </ul>
         </div>
-      </section>
+      </PageHero>
 
       <dl className="grid gap-x-8 gap-y-2 px-2 pt-2 md:grid-cols-3">
         {[
@@ -195,7 +199,8 @@ export function ServicePage() {
       </section>
 
       <FaqSection title={u.faq} items={c.faq} />
-      <Closing kind="service" />
+      <Topics service={service.slug} />
+      <Closing kind="service" need={service.need} />
     </PageLayout>
   );
 }

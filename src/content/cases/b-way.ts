@@ -6,8 +6,8 @@ export const bWay: StandardCase = {
     es: "B-WAY, packaging, e-commerce y eventos",
   },
   intro: {
-    en: "B-WAY makes clippers, trimmers and hair dryers for barbers. I worked there for two years from 2023, first as a product designer and then in charge of the brand.",
-    es: "B-WAY fabrica máquinas de corte, trimmers y secadores para barberos. Trabajé ahí dos años, desde 2023, primero como diseñador de producto y después a cargo de la marca.",
+    en: "B-WAY makes clippers, trimmers and hair dryers for barbers. When I joined in 2023, the design team was 2 people, the company was restructuring, and Brazil and the US had no online store yet. I started as a product designer and ended up in charge of the brand, over two years.",
+    es: "B-WAY fabrica máquinas de corte, trimmers y secadores para barberos. Cuando entré, en 2023, el equipo de diseño era de 2 personas, la empresa se estaba reestructurando, y Brasil y Estados Unidos todavía no tenían tienda online. Empecé como diseñador de producto y terminé a cargo de la marca. Estuve dos años.",
   },
   role: {
     en: "Product Designer, then Brand Manager",
@@ -22,7 +22,10 @@ export const bWay: StandardCase = {
     es: "Packaging de B-WAY para las líneas Urban, B10K, Sonic y Compact",
   },
   summary: {
-    start: { en: "A design team of 2", es: "Un equipo de diseño de 2 personas" },
+    start: {
+      en: "2 people in design, and no online store in Brazil or the US yet",
+      es: "2 personas en diseño, y Brasil y Estados Unidos todavía sin tienda online",
+    },
     contribution: {
       en: "Packaging, online stores, trade show stands and leading the team",
       es: "Packaging, tiendas online, stands y manejo del equipo",
@@ -36,35 +39,6 @@ export const bWay: StandardCase = {
       es: "Armé y manejé esas dos tiendas, además de la de Argentina, y lideré el equipo como Brand Manager.",
     },
   },
-  decisions: [
-    {
-      title: {
-        en: "A color and lettering for each line",
-        es: "Un color y un lettering para cada línea",
-      },
-      why: {
-        en: "You can tell the products apart on the shelf, and the logo and typeface keep them in one brand.",
-        es: "En la góndola se distingue cada producto, y el logo y la tipografía los mantienen en una misma marca.",
-      },
-    },
-    {
-      title: { en: "Work directly with the factory", es: "Trabajar directo con la fábrica" },
-      why: {
-        en: "I followed each box with the factory in China, from the approved dieline to the final print.",
-        es: "Seguí cada caja con la fábrica en China, desde el troquel aprobado hasta la impresión final.",
-      },
-    },
-    {
-      title: {
-        en: "Set up a process so I could delegate",
-        es: "Ordenar el proceso para poder delegar",
-      },
-      why: {
-        en: "The company was restructuring. With a standard way of working, I could delegate and keep the quality.",
-        es: "La empresa se estaba reestructurando. Con una forma de trabajo común pude delegar sin perder calidad.",
-      },
-    },
-  ],
   changes: {
     title: { en: "What changed at B-WAY", es: "Qué cambió en B-WAY" },
     rows: [
@@ -99,14 +73,24 @@ export const bWay: StandardCase = {
       },
       text: [
         {
-          en: "Each line has its own color and lettering. They all share the logo, the typeface and a printed interior, so on the shelf you can tell they’re the same brand.",
-          es: "Cada línea tiene su color y su lettering. Todas comparten el logo, la tipografía y el interior impreso, para que en la góndola se note que son de la misma marca.",
+          en: "They all share the logo, the typeface and a printed interior.",
+          es: "Todas las cajas comparten el logo, la tipografía y el interior impreso.",
         },
         {
           en: "I worked directly with the factory in China, from approving the die-cut to the final print run.",
           es: "Trabajé directo con la fábrica en China, desde que aprobábamos el troquel hasta la impresión final.",
         },
       ],
+      decision: {
+        title: {
+          en: "A color and lettering for each line",
+          es: "Un color y un lettering para cada línea",
+        },
+        why: {
+          en: "On the shelf you can tell each product apart, and you can still see they belong to the same brand.",
+          es: "En la góndola se distingue cada producto, y se nota que todos son de la misma marca.",
+        },
+      },
       layout: "gallery",
       figures: [
         {
@@ -244,6 +228,29 @@ export const bWay: StandardCase = {
           ratio: "9/16",
         },
       ],
+    },
+    {
+      title: {
+        en: "I went from designing to leading the team",
+        es: "Pasé de diseñar a liderar el equipo",
+      },
+      text: [
+        {
+          en: "After about nine months I became Brand Manager. The team grew from 2 to 5 people, who reported to me.",
+          es: "A los nueve meses, más o menos, pasé a ser Brand Manager. El equipo creció de 2 a 5 personas, todas a mi cargo.",
+        },
+      ],
+      decision: {
+        title: {
+          en: "Set up a process so I could delegate",
+          es: "Ordenar el proceso para poder delegar",
+        },
+        why: {
+          en: "With a standard way of working, I could hand over designs and keep the quality.",
+          es: "Con una forma de trabajo común pude pasar diseños a otros sin perder calidad.",
+        },
+      },
+      layout: "text",
     },
   ],
 };

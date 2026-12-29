@@ -12,6 +12,7 @@ import { ContactForm, type Need } from "@/components/site/ContactForm";
 import { SectionLink } from "@/components/site/SectionLink";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { StickyCta } from "@/components/site/StickyCta";
 import { focusRing } from "@/components/site/styles";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { dictionary, type Lang } from "@/i18n/dictionary";
@@ -119,10 +120,10 @@ export function HomePage() {
         <Hero />
         <WhatIDo />
         <Works />
-        <div className="pt-10 md:pt-16">
+        <OwnProjects />
+        <div className="pt-10 md:pt-24">
           <Results />
         </div>
-        <OwnProjects />
         <div className="pt-8 md:pt-16">
           <Marquee words={t.band} />
         </div>
@@ -178,10 +179,13 @@ export function HomePage() {
               <p className="text-[17px] text-muted-foreground">{t.contact.direct}</p>
               <a
                 href={`mailto:${EMAIL}`}
-                className={`tap brand-link inline-flex items-center gap-3 break-all ${focusRing}`}
+                className={`tap brand-link inline-flex items-center gap-3 ${focusRing}`}
               >
                 <Mail aria-hidden className="h-[22px] w-[22px] shrink-0 text-brand" />
-                {EMAIL}
+                <span>
+                  {EMAIL.split("@")[0]}
+                  <wbr />@{EMAIL.split("@")[1]}
+                </span>
               </a>
               <a
                 href={LINKEDIN}
@@ -207,6 +211,7 @@ export function HomePage() {
       </main>
 
       <SiteFooter />
+      <StickyCta />
     </div>
   );
 }

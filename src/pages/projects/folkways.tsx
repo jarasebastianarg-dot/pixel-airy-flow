@@ -1,4 +1,5 @@
 import { Lift } from "@/components/case/Lift";
+import { PhoneRow } from "@/components/case/PhoneRow";
 import { StandardCasePage } from "@/components/case/StandardCasePage";
 import { details, folkways, subscription, wines } from "@/content/cases/folkways";
 import { useLocalized } from "@/i18n/text";
@@ -87,9 +88,12 @@ function Wines() {
           {c.text}
         </p>
       </div>
-      <ul className="wines phone-row max-md:mx-0 max-md:px-[22px] md:grid md:grid-cols-3 md:gap-5">
+      <PhoneRow
+        label={c.title}
+        className="wines max-md:mx-0 max-md:px-[22px] md:grid md:grid-cols-3 md:gap-5"
+      >
         {c.list.map((wine) => (
-          <li key={wine.name} className="overflow-hidden rounded-[22px] bg-white text-ink">
+          <article key={wine.name} className="overflow-hidden rounded-[22px] bg-white text-ink">
             <img
               src={wine.src}
               alt={wine.alt}
@@ -115,9 +119,9 @@ function Wines() {
                 ))}
               </dl>
             </div>
-          </li>
+          </article>
         ))}
-      </ul>
+      </PhoneRow>
       <p className="px-[22px] text-sm text-muted-foreground md:-mt-4 md:px-0">{c.note}</p>
     </div>
   );

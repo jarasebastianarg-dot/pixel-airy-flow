@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { ArrowRight, Check, Copy, Mail } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { track } from "@/lib/analytics";
 import { copyText } from "@/lib/clipboard";
@@ -48,6 +48,8 @@ export function ContactForm({
   ]
     .filter(Boolean)
     .join("\n");
+
+  const gmail = `https://mail.google.com/mail/?${new URLSearchParams({ view: "cm", fs: "1", to: EMAIL, su: f.subject, body: text })}`;
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -206,6 +208,17 @@ export function ContactForm({
               {state === "failed" ? f.failed : f.readyBody}{" "}
               <span className="inline-block text-foreground [overflow-wrap:anywhere]">{EMAIL}</span>
             </p>
+            {/* For who reads the email on a website and has no email app that opens on its own */}
+            <a
+              href={gmail}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="gmail"
+              className="brand-link inline-flex min-h-11 items-center gap-2 text-[17px]"
+            >
+              <Mail aria-hidden className="h-4 w-4" />
+              {f.gmail}
+            </a>
             <button
               type="button"
               data-track="copy_message"

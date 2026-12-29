@@ -3,7 +3,8 @@ import { Arrow } from "@/components/site/Arrow";
 import { NoBreak } from "@/components/site/NoBreak";
 import { focusRing } from "@/components/site/styles";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { getCase, type CaseStudy } from "@/lib/caseStudies";
+import { withPhoneVersion } from "@/lib/images";
+import { getCase, squareCover, type CaseStudy } from "@/lib/caseStudies";
 import type { FeaturedCopy, Service } from "@/lib/services";
 
 type Props = {
@@ -19,6 +20,7 @@ type Props = {
 export function FeaturedCase({ slug, copy, image, service }: Props) {
   const { lang, t } = useLanguage();
   const work = getCase(slug);
+  const cover = squareCover(work);
   const rows = [
     [t.case.start, copy.start],
     [t.case.contribution, copy.contribution],
@@ -36,7 +38,9 @@ export function FeaturedCase({ slug, copy, image, service }: Props) {
         className="relative block overflow-hidden max-md:aspect-[16/11]"
       >
         <img
-          src={image ?? work.cover}
+          src={image ?? cover.src}
+          srcSet={image ? undefined : withPhoneVersion(cover.src, cover.width)}
+          sizes="(min-width: 768px) 50vw, 100vw"
           alt={copy.title}
           loading="lazy"
           decoding="async"

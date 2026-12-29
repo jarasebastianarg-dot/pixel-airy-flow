@@ -10,6 +10,7 @@ const columns: Record<Chapter["layout"], string> = {
   gallery: "grid-cols-2 md:grid-cols-3",
   logos: "sm:grid-cols-2 lg:grid-cols-4",
   swatches: "grid-cols-2 md:grid-cols-4",
+  text: "",
 };
 
 /** The pictures of one chapter, in the grid it asks for */

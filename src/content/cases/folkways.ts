@@ -6,8 +6,8 @@ export const folkways: StandardCase = {
     es: "Folkways, migración a Shopify y e-commerce",
   },
   intro: {
-    en: "Folkways is a wine store with an established brand. I kept its style and worked on how the store runs.",
-    es: "Folkways es una tienda de vinos con una marca ya armada. No le cambié el estilo. Trabajé en cómo funcionaba la tienda.",
+    en: "Folkways sells wine. It already had an established brand and more than 2,000 products. The hard part was the store itself: the cart, upsell and pop-ups ran on separate apps, and every wine still needed describing. I left the look of the brand alone and rebuilt how the store works.",
+    es: "Folkways vende vinos. Ya tenía una marca armada y más de 2.000 productos. Lo difícil era la tienda: el carrito, el upsell y los pop-ups dependían de apps separadas, y había que describir cada vino. No le toqué el estilo a la marca. Rehíce cómo funciona la tienda.",
   },
   role: { en: "UI design and Shopify development", es: "Diseño UI y desarrollo en Shopify" },
   scope: {
@@ -33,35 +33,6 @@ export const folkways: StandardCase = {
       es: "Reemplacé las apps del carrito, el upsell y los pop-ups por secciones que el equipo edita desde Shopify.",
     },
   },
-  decisions: [
-    {
-      title: { en: "Leave the look of the brand alone", es: "No tocar el estilo de la marca" },
-      why: {
-        en: "Folkways already had a solid identity. What needed work was how the store ran.",
-        es: "Folkways ya tenía una identidad armada. Lo que había que mejorar era cómo funcionaba la tienda.",
-      },
-    },
-    {
-      title: {
-        en: "Build sections instead of adding apps",
-        es: "Programar secciones en vez de sumar apps",
-      },
-      why: {
-        en: "The team edits them in Shopify, and the pages load less outside code.",
-        es: "El equipo las edita desde Shopify y las páginas cargan menos código externo.",
-      },
-    },
-    {
-      title: {
-        en: "Enter each wine’s details only once",
-        es: "Cargar los datos de cada vino una sola vez",
-      },
-      why: {
-        en: "With 2,000+ products, nobody can lay out page by page. Grape, country and region show up on their own.",
-        es: "Con más de 2.000 productos no se puede armar página por página. Uva, país y región aparecen solos.",
-      },
-    },
-  ],
   changes: {
     title: { en: "What changed at Folkways", es: "Qué cambió en Folkways" },
     rows: [
@@ -105,10 +76,20 @@ export const folkways: StandardCase = {
       },
       text: [
         {
-          en: "The cart, upsell and pop-ups relied on separate apps. I coded them in Liquid, with help from AI, as part of the store. They can be edited in Shopify like any other section, and the pages load less outside code.",
-          es: "El carrito, el upsell y los pop-ups dependían de apps separadas. Los programé en Liquid, con ayuda de IA, como parte de la tienda. Ahora se editan desde Shopify como cualquier otra sección, y las páginas cargan menos código externo.",
+          en: "I coded the cart, the upsell and the pop-ups in Liquid, with help from AI. They used to be separate apps, and now they are part of the store.",
+          es: "Programé en Liquid, con ayuda de IA, el carrito, el upsell y los pop-ups. Antes eran apps separadas y ahora son parte de la tienda.",
         },
       ],
+      decision: {
+        title: {
+          en: "Build sections instead of adding apps",
+          es: "Programar secciones en vez de sumar apps",
+        },
+        why: {
+          en: "The team edits them in Shopify like any other part of the page, and the pages load less outside code.",
+          es: "El equipo las edita desde Shopify como cualquier otra parte de la página, y las páginas cargan menos código externo.",
+        },
+      },
       layout: "one",
       figures: [
         {
@@ -136,6 +117,16 @@ export const folkways: StandardCase = {
           es: "Quien elige un vino quiere saber de dónde viene y con qué uva está hecho. Ahora lo ve sin salir de la página. Y si le gusta, ahí mismo se suscribe y ahorra hasta 15%.",
         },
       ],
+      decision: {
+        title: {
+          en: "Enter each wine’s details only once",
+          es: "Cargar los datos de cada vino una sola vez",
+        },
+        why: {
+          en: "With 2,000+ products, nobody can lay out page by page. The team enters grape, country and region in Shopify, and every page shows them on its own.",
+          es: "Con más de 2.000 productos no se puede armar página por página. El equipo carga uva, país y región en Shopify, y cada página los muestra sola.",
+        },
+      },
       layout: "three",
       special: true,
     },
@@ -150,6 +141,16 @@ export const folkways: StandardCase = {
           es: "Cada email tiene un objetivo: que el cliente vuelva a comprar, que se sume al club de vinos o que llegue a tiempo con un regalo. Los diseñé con el estilo de la tienda y con un paso claro para seguir en cada uno.",
         },
       ],
+      decision: {
+        title: {
+          en: "Offer credit instead of one more discount",
+          es: "Dar plata a favor en vez de otro descuento",
+        },
+        why: {
+          en: "People let a discount go by. Credit already feels like theirs, so leaving it there feels like losing money.",
+          es: "Un descuento se puede dejar pasar. La plata a favor ya se siente propia, y no usarla es como perderla.",
+        },
+      },
       closeUp: {
         title: {
           en: "How the cashback email is planned",
@@ -243,8 +244,8 @@ export const folkways: StandardCase = {
 export const details = {
   title: { en: "Grape, country and region, at a glance", es: "Uva, país y región, a la vista" },
   text: {
-    en: "The team enters them once in Shopify and the page shows them on its own.",
-    es: "El equipo los carga una sola vez en Shopify y la página los muestra sola.",
+    en: "They sit next to the bottle, so nobody has to look for them in the description.",
+    es: "Están al lado de la botella, así nadie tiene que buscarlos en la descripción.",
   },
   note: {
     en: "My page design, recreated here with a wine from the catalog. Price not shown.",

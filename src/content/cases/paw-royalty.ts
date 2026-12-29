@@ -6,8 +6,8 @@ export const pawRoyalty: StandardCase = {
     es: "Paw Royalty, identidad y e-commerce",
   },
   intro: {
-    en: "Paw Royalty is a pet supplement brand that was getting ready to launch in the US. It already had a logo, colors and a typeface. I built the rest of the identity while I built the store.",
-    es: "Paw Royalty es una marca de suplementos para mascotas que se preparaba para salir en Estados Unidos. Ya tenía logo, colores y tipografía. Armé el resto de la identidad mientras construía la tienda.",
+    en: "Paw Royalty was about to launch its pet supplements in the US with a logo, colors and a typeface, but no store and no rules for using the brand. It also had two kinds of customers: pet owners and retailers. I built the identity and the store at the same time.",
+    es: "Paw Royalty estaba por lanzar sus suplementos para mascotas en Estados Unidos con un logo, colores y una tipografía, pero sin tienda ni reglas para usar la marca. Además les vende a dos públicos: dueños de mascotas y comercios. Armé la identidad y la tienda al mismo tiempo.",
   },
   role: {
     en: "Brand identity, UI design and Shopify development",
@@ -39,38 +39,6 @@ export const pawRoyalty: StandardCase = {
       es: "Quien compra para su mascota se puede suscribir con 15% de descuento. Los comercios entran con su cuenta y ven precios mayoristas.",
     },
   },
-  decisions: [
-    {
-      title: {
-        en: "Define the identity inside the store",
-        es: "Definir la identidad en la misma tienda",
-      },
-      why: {
-        en: "The brand was about to launch in the US. I settled titles, buttons and photos on the real pages.",
-        es: "La marca se preparaba para salir en Estados Unidos. Resolví títulos, botones y fotos en las páginas reales.",
-      },
-    },
-    {
-      title: {
-        en: "Put the subscription next to the price",
-        es: "Poner la suscripción al lado del precio",
-      },
-      why: {
-        en: "People choose it at the moment they decide to buy, without leaving the page.",
-        es: "Se elige en el momento de decidir la compra, sin salir de la página.",
-      },
-    },
-    {
-      title: {
-        en: "One store for pet owners and retailers",
-        es: "Una sola tienda para el público y los comercios",
-      },
-      why: {
-        en: "Retailers log in and see wholesale prices, so Paw Royalty looks after a single site.",
-        es: "Los comercios entran con su cuenta y ven precios mayoristas, así Paw Royalty mantiene un solo sitio.",
-      },
-    },
-  ],
   changes: {
     title: { en: "What changed at Paw Royalty", es: "Qué cambió en Paw Royalty" },
     rows: [
@@ -111,10 +79,20 @@ export const pawRoyalty: StandardCase = {
       },
       text: [
         {
-          en: "I worked out the identity in the store itself: heading sizes, buttons, photos on light blue and where the certification badges go. I coded the theme in Shopify Liquid, with help from AI.",
-          es: "Fui definiendo la identidad en la misma tienda: el tamaño de los títulos, los botones, las fotos sobre fondo celeste y dónde van los sellos de certificación. Programé el theme en Shopify Liquid, con ayuda de IA.",
+          en: "I coded the theme in Shopify Liquid, with help from AI. Heading sizes, buttons, photos on light blue and the place of the certification badges were all settled there.",
+          es: "Programé el theme en Shopify Liquid, con ayuda de IA. Ahí definí el tamaño de los títulos, los botones, las fotos sobre fondo celeste y dónde van los sellos de certificación.",
         },
       ],
+      decision: {
+        title: {
+          en: "Define the identity inside the store",
+          es: "Definir la identidad en la misma tienda",
+        },
+        why: {
+          en: "The launch was close. On a real page you can tell right away whether a title, a button or a photo works.",
+          es: "El lanzamiento estaba cerca. En una página real se ve enseguida si un título, un botón o una foto funciona.",
+        },
+      },
       layout: "one",
       figures: [
         {
@@ -138,10 +116,20 @@ export const pawRoyalty: StandardCase = {
       },
       text: [
         {
-          en: "Ingredients, certifications and FAQs are all on the same page. The subscription option sits next to the price and has its own page, which explains it in three steps.",
-          es: "En la misma página están los ingredientes, las certificaciones y las preguntas frecuentes. La suscripción aparece al lado del precio y tiene su propia página, que la explica en tres pasos.",
+          en: "Ingredients, certifications and FAQs are all on the same page. The subscription also has its own page, which explains it in three steps.",
+          es: "En la misma página están los ingredientes, las certificaciones y las preguntas frecuentes. La suscripción tiene además su propia página, que la explica en tres pasos.",
         },
       ],
+      decision: {
+        title: {
+          en: "Put the subscription next to the price",
+          es: "Poner la suscripción al lado del precio",
+        },
+        why: {
+          en: "People choose it at the moment they decide to buy, without leaving the page.",
+          es: "Se elige en el momento de decidir la compra, sin salir de la página.",
+        },
+      },
       layout: "one",
       figures: [
         {
@@ -232,10 +220,20 @@ export const pawRoyalty: StandardCase = {
       },
       text: [
         {
-          en: "Each retailer signs in, sees wholesale prices and orders from a quick list. Everyone else sees the regular store. Paw Royalty doesn’t have to maintain a second site.",
-          es: "Cada comercio entra con su cuenta, ve los precios mayoristas y arma el pedido desde una lista rápida. El resto de la gente ve la tienda normal. Paw Royalty no necesita mantener otro sitio.",
+          en: "Each retailer signs in, sees wholesale prices and orders from a quick list. Everyone else sees the regular store.",
+          es: "Cada comercio entra con su cuenta, ve los precios mayoristas y arma el pedido desde una lista rápida. El resto de la gente ve la tienda normal.",
         },
       ],
+      decision: {
+        title: {
+          en: "One store for pet owners and retailers",
+          es: "Una sola tienda para el público y los comercios",
+        },
+        why: {
+          en: "Paw Royalty looks after a single site, and retailers find the same brand they sell.",
+          es: "Paw Royalty mantiene un solo sitio, y los comercios encuentran la misma marca que venden.",
+        },
+      },
       layout: "one",
       figures: [
         {
@@ -325,7 +323,7 @@ export const pawRoyalty: StandardCase = {
             es: "Para conseguir la primera compra. Presenta los más vendidos y da un código para probarlos.",
           },
           ratio: "9/16",
-          label: "Email · HubSpot",
+          label: { en: "Email · First order", es: "Email · Primera compra" },
         },
         {
           kind: "screenshot",
@@ -337,7 +335,7 @@ export const pawRoyalty: StandardCase = {
             es: "Para sumar suscripciones. Cada fórmula tiene su botón y lleva directo a la que se necesita.",
           },
           ratio: "9/16",
-          label: "Email · HubSpot",
+          label: { en: "Email · Subscription", es: "Email · Suscripción" },
         },
         {
           kind: "screenshot",
@@ -349,7 +347,7 @@ export const pawRoyalty: StandardCase = {
             es: "Para dar la bienvenida con una fórmula, Calming. Da un descuento en la primera compra, explica los ingredientes y muestra reseñas.",
           },
           ratio: "9/16",
-          label: "Email · HubSpot",
+          label: "Email · Calming",
         },
       ],
     },

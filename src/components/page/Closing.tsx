@@ -1,22 +1,26 @@
 import { ArrowRight } from "lucide-react";
 import { LocalLink } from "@/components/LocalLink";
+import type { Need } from "@/components/site/ContactForm";
 import { SectionLink } from "@/components/site/SectionLink";
 import { focusRing } from "@/components/site/styles";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { pickNeed } from "@/lib/contactNeed";
 import { getService } from "@/lib/services";
 
 /** Services a case can lead to, with their price */
 export type ClosingService = "brand-identity" | "shopify-stores" | "packaging-design";
 
 type Props = ({ kind: "case"; service: ClosingService } | { kind: "service" | "about" }) & {
-  /** Runs when the visitor goes to the contact form */
-  onContact?: () => void;
+  /** What the contact form starts with */
+  need?: Need;
 };
 
 /** The last block of every page: what to do next */
 export function Closing(props: Props) {
   const { lang, t } = useLanguage();
   const c = t.closing;
+  const need = props.need ?? (props.kind === "case" ? getService(props.service)!.need : undefined);
+  const onContact = need ? () => pickNeed(need) : undefined;
   const about = props.kind === "about";
   const inline = `brand-link text-foreground ${focusRing}`;
   return (
@@ -44,13 +48,13 @@ export function Closing(props: Props) {
         </p>
       </div>
       <div className="flex flex-col items-start gap-4">
-        <SectionLink to="/#contact" onClick={props.onContact} className={`brand-cta ${focusRing}`}>
+        <SectionLink to="/#contact" onClick={onContact} className={`brand-cta ${focusRing}`}>
           {about ? c.aboutCta : t.cta}
           <ArrowRight aria-hidden className="h-5 w-5" />
         </SectionLink>
         <SectionLink
           to="/#contact"
-          onClick={props.onContact}
+          onClick={onContact}
           className={`brand-link text-lg ${focusRing}`}
         >
           {c.call}
