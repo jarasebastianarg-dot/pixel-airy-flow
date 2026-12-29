@@ -7,6 +7,7 @@ import { focusRing, sectionTitle } from "@/components/site/styles";
 import { about } from "@/content/about";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useLocalized } from "@/i18n/text";
+import { caseStudies } from "@/lib/caseStudies";
 import { CV } from "@/lib/cv";
 import { LINKEDIN } from "@/lib/seo";
 
@@ -52,49 +53,91 @@ export function AboutPage() {
         </div>
       </section>
 
-      <dl className="mt-6 grid gap-x-8 gap-y-[18px] px-2 sm:grid-cols-2 sm:gap-y-6 lg:grid-cols-4">
-        {c.facts.map((f) => (
-          <div key={f.label}>
-            <dt className="text-[15px] text-muted-foreground">{f.label}</dt>
-            <dd className="mt-1.5 text-[19px] font-medium leading-[1.35]">{f.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <section className="path">
+        <ol>
+          {c.path.map((step) => (
+            <li key={step.when}>
+              <p className="path-when">
+                <span aria-hidden className="slant h-[0.8em] w-[0.32em]" />
+                {step.when}
+              </p>
+              <h2>{step.role}</h2>
+              <p className="path-where">
+                <NoBreak>{step.where}</NoBreak>
+              </p>
+              <p className="path-text">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <dl>
+          {c.facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="flex flex-col gap-7 pt-14 md:pt-20">
+        <h2 className={`px-2 ${sectionTitle}`}>{c.start.title}</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {c.start.list.map((s) => (
+            <LocalLink
+              key={s.to}
+              to={s.to}
+              className={`group flex overflow-hidden rounded-[28px] bg-card max-md:items-stretch md:flex-col ${focusRing}`}
+            >
+              <img
+                src={caseStudies.find((study) => study.href === s.to)!.cover}
+                alt=""
+                width={1600}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+                className="m-4 mr-0 aspect-[4/3] w-[36%] shrink-0 self-start rounded-xl object-cover md:m-0 md:w-full md:rounded-none"
+              />
+              <div className="flex flex-col gap-1.5 p-5 md:p-7">
+                <p className="text-[15px] text-muted-foreground">{s.need}</p>
+                <h3 className="brand-display text-[26px] leading-[1.12] tracking-[-0.03em] transition-colors group-hover:text-accent-1">
+                  {s.client}
+                  <Arrow />
+                </h3>
+                <p className="text-[17px] leading-[1.5] text-muted-foreground">{s.text}</p>
+              </div>
+            </LocalLink>
+          ))}
+        </div>
+      </section>
 
       <section className="flex flex-col gap-9 pt-16 md:pt-[88px]">
         <h2 className={`px-2 ${sectionTitle}`}>{c.skills.title}</h2>
-        <div>
+        <ul className="skills">
           {c.skills.list.map((s) => (
-            <div
-              key={s.name}
-              className="grid items-baseline gap-x-12 gap-y-2 border-t border-border px-2 py-7 md:grid-cols-[1fr_2.1fr]"
-            >
-              <h3 className="brand-display text-[clamp(24px,2.2vw,30px)] leading-[1.15] tracking-[-0.03em]">
-                {s.name}
-              </h3>
-              <p className="text-[19px] leading-[1.6]">{s.text}</p>
-            </div>
+            <li key={s.name}>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+              <ul aria-label={c.skills.tools}>
+                {s.tools.map((tool) => (
+                  <li key={tool}>{tool}</li>
+                ))}
+              </ul>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="flex flex-col gap-9 pt-16 md:pt-[72px]">
         <h2 className={`px-2 ${sectionTitle}`}>{c.experience.title}</h2>
         <ol>
           {c.experience.jobs.map((job) => (
-            <li
-              key={job.period}
-              className="grid gap-x-12 gap-y-2 border-t border-border px-2 py-7 md:grid-cols-[200px_1fr]"
-            >
-              <p className="text-base text-muted-foreground md:pt-2">{job.period}</p>
-              <div className="flex flex-col gap-3">
-                <div className="flex flex-col gap-x-4 gap-y-1.5 lg:flex-row lg:items-baseline">
-                  <h3 className="brand-display text-balance text-[28px] leading-[1.15] tracking-[-0.03em]">
-                    {job.role}
-                  </h3>
-                  <p className="text-base text-muted-foreground">{job.company}</p>
-                </div>
-                <ul className="flex max-w-[820px] list-disc flex-col gap-2 pl-5 text-[17px] leading-[1.55] text-muted-foreground">
+            <li key={job.period} className="job">
+              <p className="job-period">{job.period}</p>
+              <div className="flex flex-col items-start gap-3">
+                <h3>{job.role}</h3>
+                <p className="text-lg font-medium">{job.company}</p>
+                {/* The first point is what mattered most in that job */}
+                <ul>
                   {job.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
@@ -116,9 +159,9 @@ export function AboutPage() {
 
       <section className="flex flex-col gap-8 pt-16 md:pt-[64px]">
         <h2 className={`px-2 ${sectionTitle}`}>{c.team.title}</h2>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-x-8 gap-y-9 lg:grid-cols-3">
           {c.team.list.map((h) => (
-            <div key={h.title} className="flex flex-col gap-3.5 rounded-[28px] bg-card p-8">
+            <div key={h.title} className="flex flex-col gap-3 border-t border-input px-2 pt-6">
               <h3 className="brand-display text-[clamp(24px,2vw,28px)] leading-[1.12] tracking-[-0.03em]">
                 {h.title}
               </h3>
@@ -163,7 +206,7 @@ export function AboutPage() {
       </section>
 
       <div className="mt-12">
-        <Closing kind="about" />
+        <Closing kind="about" need="role" />
       </div>
     </PageLayout>
   );

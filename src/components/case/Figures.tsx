@@ -4,11 +4,13 @@ import { Screenshot } from "./Screenshot";
 
 const columns: Record<Chapter["layout"], string> = {
   one: "",
+  beside: "",
   two: "md:grid-cols-2",
   three: "md:grid-cols-3",
   gallery: "grid-cols-2 md:grid-cols-3",
   logos: "sm:grid-cols-2 lg:grid-cols-4",
   swatches: "grid-cols-2 md:grid-cols-4",
+  text: "",
 };
 
 /** The pictures of one chapter, in the grid it asks for */
@@ -75,7 +77,8 @@ function Media({ figure: f }: { figure: Localized<FigureContent> }) {
         width={f.width}
         height={f.height}
         label={f.label}
-        style={style}
+        ratio={f.ratio}
+        phone={f.whole?.phone}
       />
     );
   }

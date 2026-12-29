@@ -16,6 +16,10 @@ export type CaseStudy = {
     | "/projects/elevate-local"
     | "/projects/build";
   cover: string;
+  /** Width in pixels of the cover. It also has an 800 px version (see src/lib/images.ts). */
+  coverWidth: number;
+  /** For frames that are almost square, when the cover would lose its edges */
+  squareCover?: { src: string; width: number };
   year: string;
 };
 
@@ -29,6 +33,7 @@ export const caseStudies: CaseStudy[] = [
     },
     href: "/projects/xtendo-global",
     cover: "/work/xtendo/xtendo-cover-grid.webp",
+    coverWidth: 1600,
     year: "2026",
   },
   {
@@ -40,6 +45,7 @@ export const caseStudies: CaseStudy[] = [
     },
     href: "/projects/build",
     cover: "/work/build/identity-1.webp",
+    coverWidth: 1920,
     year: "2026",
   },
   {
@@ -51,6 +57,7 @@ export const caseStudies: CaseStudy[] = [
     },
     href: "/projects/paw-royalty",
     cover: "/media/paw-royalty/thumbnail.webp",
+    coverWidth: 1600,
     year: "2025",
   },
   {
@@ -62,6 +69,7 @@ export const caseStudies: CaseStudy[] = [
     },
     href: "/projects/folkways",
     cover: "/media/folkways/thumbnail.webp",
+    coverWidth: 1600,
     year: "2025",
   },
   {
@@ -73,6 +81,7 @@ export const caseStudies: CaseStudy[] = [
     },
     href: "/projects/b-way",
     cover: "/media/bway/bway-brand-thumb.webp",
+    coverWidth: 1600,
     year: "2023–2025",
   },
   {
@@ -84,11 +93,16 @@ export const caseStudies: CaseStudy[] = [
     },
     href: "/projects/elevate-local",
     cover: "/work/elevate/elevate-logo-reveal-poster.webp",
+    coverWidth: 1600,
+    squareCover: { src: "/work/home/elevate-local.webp", width: 1200 },
     year: "2025",
   },
 ];
 
 export const getCase = (slug: CaseStudy["slug"]) => caseStudies.find((c) => c.slug === slug)!;
+
+/** The picture of a case for an almost square frame */
+export const squareCover = (c: CaseStudy) => c.squareCover ?? { src: c.cover, width: c.coverWidth };
 
 export function nextCase(slug: CaseStudy["slug"]): CaseStudy {
   const i = caseStudies.findIndex((c) => c.slug === slug);

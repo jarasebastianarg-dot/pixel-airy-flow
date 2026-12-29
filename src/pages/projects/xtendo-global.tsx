@@ -1,12 +1,13 @@
-import { useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { CaseLayout } from "@/components/case/CaseLayout";
+import { Comparison } from "@/components/case/Comparison";
+import { PhoneRow } from "@/components/case/PhoneRow";
 import { Screenshot } from "@/components/case/Screenshot";
 import { SectionIntro } from "@/components/case/SectionIntro";
 import { Logo } from "@/components/site/Logo";
-import { focusRing, sectionTitle } from "@/components/site/styles";
+import { sectionTitle } from "@/components/site/styles";
 import { xtendoGlobal } from "@/content/cases/xtendo-global";
 import { useLocalized, type Localized } from "@/i18n/text";
-import { swapImage } from "@/motion/swap";
 
 type Content = Localized<typeof xtendoGlobal>;
 
@@ -19,8 +20,10 @@ export function XtendoGlobalProject() {
       slug="xtendo-global"
       content={xtendoGlobal}
       service="brand-identity"
-      coverSrcSet="/work/xtendo/xtendo-cover-grid.webp 1600w, /work/xtendo/cover-2400.webp 2400w"
+      largeCover="/work/xtendo/cover-2400.webp 2400w"
     >
+      <Comparison content={c.comparison} />
+
       <section className={section}>
         <SectionIntro title={c.manual.title} text={c.manual.text} />
         <div className="grid items-start gap-5 md:grid-cols-[1.12fr_1fr]">
@@ -34,8 +37,8 @@ export function XtendoGlobalProject() {
       </section>
 
       <Templates content={c.templates} />
-      <Comparison content={c.comparison} />
-      <Videos content={c.videos} />
+
+      <Webinars content={c.webinars} />
 
       <section className="grid items-center gap-6 px-2 pt-[60px] md:grid-cols-[1fr_2.3fr] md:gap-8 md:pt-[88px]">
         <div className="flex flex-col gap-5">
@@ -51,15 +54,15 @@ export function XtendoGlobalProject() {
         </div>
       </section>
 
-      <Webinars content={c.webinars} />
+      <Videos content={c.videos} />
 
       <section className={section}>
         <SectionIntro title={c.infographics.title} text={c.infographics.text} />
-        <div className="phone-row md:grid md:grid-cols-4 md:gap-5">
+        <PhoneRow label={c.infographics.title} className="md:grid md:grid-cols-4 md:gap-5">
           {c.infographics.list.map((p) => (
             <Piece key={p.src} picture={p} ratio="4/5" />
           ))}
-        </div>
+        </PhoneRow>
       </section>
     </CaseLayout>
   );
@@ -95,7 +98,7 @@ function Piece({
 function Templates({ content: c }: { content: Content["templates"] }) {
   return (
     <section className={section}>
-      <SectionIntro title={c.title} text={c.text} />
+      <SectionIntro title={c.title} text={c.text} decision={c.decision} />
       <div className="grid gap-5 md:grid-cols-[2.05fr_1fr]">
         <div className="grid grid-cols-2 gap-3.5 md:gap-5">
           {c.documents.map((p) => (
@@ -103,7 +106,7 @@ function Templates({ content: c }: { content: Content["templates"] }) {
           ))}
         </div>
         <div className="flex flex-col justify-between gap-8 rounded-[28px] bg-foreground p-8 text-background">
-          <Logo className="h-12 w-[70.5px]" />
+          <Logo className="h-12 w-[70.4px]" />
           <div className="flex flex-col gap-3.5">
             <h3 className="brand-display text-balance text-[clamp(26px,2.3vw,34px)] leading-[1.08]">
               {c.aiTitle}
@@ -112,75 +115,11 @@ function Templates({ content: c }: { content: Content["templates"] }) {
           </div>
         </div>
       </div>
-      <div className="phone-row md:grid md:grid-cols-3 md:gap-5">
+      <PhoneRow label={c.title} className="md:grid md:grid-cols-3 md:gap-5">
         {c.posts.map((p) => (
           <Piece key={p.src} picture={p} ratio="4/5" />
         ))}
-      </div>
-    </section>
-  );
-}
-
-/** The old brand next to the new one, one piece at a time */
-function Comparison({ content: c }: { content: Content["comparison"] }) {
-  const [chosen, setChosen] = useState(0);
-  const pair = c.pairs[chosen];
-  const images = useRef<HTMLDivElement>(null);
-  const choose = (i: number) => {
-    if (i === chosen) return;
-    images.current?.querySelectorAll("img").forEach((img) => swapImage(img, i < chosen));
-    setChosen(i);
-  };
-  return (
-    <section className={section}>
-      <SectionIntro title={c.title} text={c.text} />
-      <div className="flex flex-col gap-6">
-        <div role="group" aria-label={c.choose} className="flex flex-wrap gap-2">
-          {c.pairs.map((p, i) => (
-            <button
-              key={p.name}
-              type="button"
-              aria-pressed={i === chosen}
-              onClick={() => choose(i)}
-              className={`compare-tab min-h-11 cursor-pointer rounded-full border px-3.5 text-sm md:px-[18px] md:text-[15px] ${focusRing} ${
-                i === chosen
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-input hover:border-foreground"
-              }`}
-            >
-              {p.name}
-            </button>
-          ))}
-        </div>
-        <div ref={images} className="grid gap-5 md:grid-cols-2">
-          {[
-            { label: c.before, src: pair.before, tag: "bg-card" },
-            { label: c.after, src: pair.after, tag: "bg-foreground text-background" },
-          ].map((side) => (
-            <figure key={side.label} className="flex flex-col items-start gap-3">
-              <figcaption
-                className={`rounded-full px-3 py-[5px] text-[13px] md:px-3.5 md:py-[7px] md:text-sm ${side.tag}`}
-              >
-                {side.label}
-              </figcaption>
-              <div className="relative w-full overflow-hidden rounded-[14px] md:rounded-[20px]">
-                <img
-                  src={side.src}
-                  alt={`${side.label}: ${pair.name}`}
-                  width={1600}
-                  height={900}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-video w-full rounded-[inherit] border border-border object-cover"
-                />
-              </div>
-            </figure>
-          ))}
-        </div>
-        <p aria-live="polite" className="max-w-[760px] text-xl leading-[1.4] tracking-[-0.015em]">
-          {pair.note}
-        </p>
-      </div>
+      </PhoneRow>
     </section>
   );
 }
@@ -224,7 +163,7 @@ function Webinars({ content: c }: { content: Content["webinars"] }) {
       id="webinars"
       className="mt-14 flex scroll-mt-24 flex-col gap-9 rounded-[36px] bg-card p-[clamp(24px,4.5vw,64px)]"
     >
-      <SectionIntro title={c.title} text={c.text} />
+      <SectionIntro title={c.title} text={c.text} decision={c.decision} />
       <div className="flex flex-col gap-2.5 border-t border-border pt-8">
         <h3 className="brand-display text-[30px] leading-[1.1] tracking-[-0.03em]">{c.campaign}</h3>
         <p className="max-w-[820px] text-base leading-[1.6] text-muted-foreground">

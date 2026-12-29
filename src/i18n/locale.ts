@@ -7,6 +7,9 @@ import { landingByPath } from "@/lib/landings";
  */
 export const ES_PREFIX = "/es";
 
+/** Pages with a different name in each language, besides the keyword landing pages */
+const named: Record<Lang, string>[] = [{ en: "/for-agencies", es: "/es/para-agencias" }];
+
 export function langFromPath(pathname: string): Lang {
   return pathname === ES_PREFIX || pathname.startsWith(`${ES_PREFIX}/`) ? "es" : "en";
 }
@@ -21,9 +24,11 @@ export function basePath(pathname: string): string {
 /** The same page in the given language ("/projects/x" + es -> "/es/projects/x") */
 export function localizePath(path: string, lang: Lang): string {
   const [pathOnly, hash] = path.split("#");
-  // Keyword landing pages have their own address in each language
-  const landing = landingByPath(pathOnly || "/");
-  if (landing) return hash !== undefined ? `${landing[lang].path}#${hash}` : landing[lang].path;
+  // Some pages have their own address in each language
+  const own =
+    landingByPath(pathOnly || "/")?.[lang].path ??
+    named.find((page) => page.en === pathOnly || page.es === pathOnly)?.[lang];
+  if (own) return hash !== undefined ? `${own}#${hash}` : own;
   const base = basePath(pathOnly || "/");
   const localized = lang === "es" ? (base === "/" ? ES_PREFIX : `${ES_PREFIX}${base}`) : base;
   return hash !== undefined ? `${localized}#${hash}` : localized;

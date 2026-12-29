@@ -1,3 +1,5 @@
+import type { Need } from "@/components/site/ContactForm";
+import type { Picture } from "@/content/pictures";
 import type { CaseStudy } from "@/lib/caseStudies";
 
 /**
@@ -36,8 +38,12 @@ export type Service = {
   featured: CaseStudy["slug"];
   /** Photo for the featured case, when it is not the cover of the case */
   featuredImage?: string;
-  /** Image for shared links, when it is not the one of the home */
-  ogImage?: string;
+  /** Real work at the top of the page */
+  picture: Picture;
+  /** Image for shared links */
+  ogImage: string;
+  /** What the contact form starts with when the visitor comes from this page */
+  need?: Need;
   /** Other cases, under the featured one */
   related: CaseStudy["slug"][];
   tools: string[];
@@ -52,6 +58,9 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "brand-identity",
+    picture: "logos",
+    ogImage: "/og/build.jpg",
+    need: "identity",
     featured: "build",
     related: ["xtendo-global", "elevate-local"],
     tools: ["Illustrator", "Photoshop", "InDesign", "Figma", "After Effects"],
@@ -146,6 +155,9 @@ export const services: Service[] = [
   },
   {
     slug: "shopify-stores",
+    picture: "shopify",
+    ogImage: "/og/paw-royalty.jpg",
+    need: "website",
     featured: "paw-royalty",
     related: ["folkways", "b-way"],
     tools: ["Shopify", "Liquid", "HTML / CSS", "HubSpot"],
@@ -168,7 +180,7 @@ export const services: Service[] = [
         "Store design: home, collection, product, cart and landing pages.",
         "Theme coded in Liquid with native sections your team can edit.",
         "Store redesigns and rebuilds, including large catalogs.",
-        "Subscribe & Save, product quizzes and B2B pricing for tagged customer accounts.",
+        "Subscribe & Save, product quizzes and wholesale prices for the retailers you approve.",
         "Email flows and campaigns in HubSpot (or the platform you already use), designed and built.",
       ],
       featured: {
@@ -181,7 +193,7 @@ export const services: Service[] = [
       faq: [
         {
           q: "Do you use ready-made Shopify themes?",
-          a: "No. I code the theme in Liquid so the store matches the design and doesn't depend on extra apps for basic features.",
+          a: "No. I code the theme in Liquid so the store matches the design and doesn’t depend on extra apps for basic features.",
         },
         {
           q: "Can you redesign the Shopify store I already have?",
@@ -193,7 +205,7 @@ export const services: Service[] = [
         },
         {
           q: "Can you set up wholesale prices for B2B customers?",
-          a: "Yes. For Paw Royalty I built a B2B section where customers with a b2b tag see wholesale prices with their discounts and a price guide, while everyone else sees the regular store.",
+          a: "Yes. For Paw Royalty I built a B2B section where customers with a b2b tag see wholesale prices with their discounts and a price guide, while everyone else sees the regular store. Since April 2026, Shopify also includes its own wholesale features in every plan, so first I check whether those are enough for you.",
         },
       ],
     },
@@ -215,7 +227,7 @@ export const services: Service[] = [
         "Diseño de la tienda: home, colecciones, producto, carrito y landing pages.",
         "Tema programado en Liquid con secciones nativas que tu equipo puede editar.",
         "Rediseño y rearmado de tiendas, incluso con catálogos grandes.",
-        "Subscribe & Save, quizzes de producto y precios B2B para cuentas con tag.",
+        "Subscribe & Save, quizzes de producto y precios mayoristas para los comercios que apruebes.",
         "Flujos y campañas de email en HubSpot (o la plataforma que ya uses), diseñados y armados.",
       ],
       featured: {
@@ -240,13 +252,16 @@ export const services: Service[] = [
         },
         {
           q: "¿Podés armar precios mayoristas para clientes B2B?",
-          a: "Sí. Para Paw Royalty armé una sección B2B donde los clientes con el tag b2b ven precios mayoristas con sus descuentos y una tabla guía, y el resto ve la tienda normal.",
+          a: "Sí. Para Paw Royalty armé una sección B2B donde los clientes con el tag b2b ven precios mayoristas con sus descuentos y una tabla guía, y el resto ve la tienda normal. Desde abril de 2026, Shopify también incluye funciones mayoristas propias en todos los planes, así que primero reviso si con eso te alcanza.",
         },
       ],
     },
   },
   {
     slug: "landing-pages-email",
+    picture: "campaigns",
+    ogImage: "/og/xtendo-global.jpg",
+    need: "website",
     featured: "xtendo-global",
     featuredImage: "/work/xtendo/webinar-landing-page.webp",
     related: ["paw-royalty", "folkways"],
@@ -343,6 +358,8 @@ export const services: Service[] = [
   },
   {
     slug: "ai-design-workflows",
+    picture: "ai",
+    ogImage: "/og/xtendo-global.jpg",
     featured: "xtendo-global",
     related: [],
     tools: ["Claude", "Canva", "Figma"],
@@ -444,6 +461,7 @@ export const services: Service[] = [
   },
   {
     slug: "packaging-design",
+    picture: "packaging",
     ogImage: "/og/packaging.jpg",
     featured: "b-way",
     related: ["elevate-local", "build"],

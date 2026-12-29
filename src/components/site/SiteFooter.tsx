@@ -21,6 +21,9 @@ export function SiteFooter() {
       </nav>
       <nav aria-label={t.footer.topics} className="flex flex-col">
         <p className="pb-2.5 text-[13px] text-subtle">{t.footer.topics}</p>
+        <LocalLink to="/for-agencies" className={link}>
+          {t.footer.agencies}
+        </LocalLink>
         {landings.map((l) => (
           <LocalLink key={l.id} to={l.en.path} className={link}>
             {l[lang].keyword.charAt(0).toUpperCase() + l[lang].keyword.slice(1)}
@@ -28,7 +31,7 @@ export function SiteFooter() {
         ))}
       </nav>
       <div className="flex flex-col justify-end gap-2.5 text-subtle">
-        <Logo className="h-12 w-[70.5px]" />
+        <Logo className="h-12 w-[70.4px]" />
         <p>
           © {new Date().getFullYear()} {t.footer.legal}
         </p>

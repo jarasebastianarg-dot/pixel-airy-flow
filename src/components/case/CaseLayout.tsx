@@ -9,6 +9,7 @@ import { focusRing } from "@/components/site/styles";
 import type { CaseContent } from "@/content/cases/types";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useLocalized, type Localized } from "@/i18n/text";
+import { withPhoneVersion } from "@/lib/images";
 import { getCase, nextCase, type CaseStudy } from "@/lib/caseStudies";
 
 type Props = {
@@ -16,8 +17,8 @@ type Props = {
   content: CaseContent;
   /** Service the closing block leads to */
   service: ClosingService;
-  /** Larger version of the cover for sharp screens */
-  coverSrcSet?: string;
+  /** Larger version of the cover for sharp screens, with its width: "/cover.webp 2400w" */
+  largeCover?: string;
   coverClassName?: string;
   /** Replaces the photo on top (Build has its logo drawn over it) */
   cover?: ReactNode;
@@ -29,8 +30,8 @@ export function CaseLayout({
   slug,
   content,
   service,
-  coverSrcSet,
-  coverClassName = "max-h-[660px]",
+  largeCover,
+  coverClassName = "max-h-[700px]",
   cover,
   children,
 }: Props) {
@@ -44,7 +45,9 @@ export function CaseLayout({
         {cover ?? (
           <img
             src={work.cover}
-            srcSet={coverSrcSet}
+            srcSet={[withPhoneVersion(work.cover, work.coverWidth), largeCover]
+              .filter(Boolean)
+              .join(", ")}
             sizes="(min-width: 1408px) 1360px, 100vw"
             alt={c.coverAlt}
             width={1600}
@@ -185,6 +188,8 @@ function NextCase({ slug }: { slug: CaseStudy["slug"] }) {
       </div>
       <img
         src={next.cover}
+        srcSet={withPhoneVersion(next.cover, next.coverWidth)}
+        sizes="(min-width: 768px) 50vw, 100vw"
         alt={next.client}
         width={1600}
         height={1000}

@@ -1,8 +1,9 @@
+import type { Picture } from "@/content/pictures";
 import type { CaseStudy } from "@/lib/caseStudies";
 import type { FeaturedCopy, Service } from "@/lib/services";
 
 /**
- * Short landing pages, each built around ONE real search (from Google's
+ * Short landing pages, each built around ONE real search (from Google’s
  * suggestions), for people close to hiring. Every topic exists in English and
  * Spanish with its own URL; the two are linked as translations (hreflang).
  */
@@ -16,15 +17,25 @@ type LandingCopy = {
   description: string;
   headline: string;
   answer: string;
+  /** Title of the list, when it is not "What I do" */
+  pointsTitle?: string;
   points: string[];
   featured: FeaturedCopy;
   faq: { q: string; a: string }[];
 };
 
 export type Landing = {
-  id: "b2b-branding" | "brand-guidelines" | "ai-brand-guidelines";
+  id:
+    | "b2b-branding"
+    | "brand-guidelines"
+    | "branding-cost"
+    | "ai-brand-guidelines"
+    | "shopify-redesign"
+    | "shopify-wholesale";
   service: Service["slug"];
   featured: CaseStudy["slug"];
+  /** Real work at the top of the page */
+  picture: Picture;
   /** Other cases, under the featured one */
   related: CaseStudy["slug"][];
   en: LandingCopy;
@@ -34,6 +45,7 @@ export type Landing = {
 export const landings: Landing[] = [
   {
     id: "b2b-branding",
+    picture: "b2b",
     service: "brand-identity",
     featured: "xtendo-global",
     related: ["build", "elevate-local"],
@@ -62,11 +74,11 @@ export const landings: Landing[] = [
       faq: [
         {
           q: "How is B2B branding different from B2C branding?",
-          a: "In B2B, the brand mostly shows up in sales material, proposals and events, and the people making those pieces aren't designers. So the templates and rules have to be easy to use.",
+          a: "In B2B, the brand mostly shows up in sales material, proposals and events, and the people making those pieces aren’t designers. So the templates and rules have to be easy to use.",
         },
         {
           q: "Do you work with B2B companies outside Argentina?",
-          a: "Yes. I've worked remotely with companies in the US, Europe and Latin America, in English and Spanish.",
+          a: "Yes. I’ve worked remotely with companies in the US, Europe and Latin America, in English and Spanish.",
         },
         {
           q: "Can you also build our HubSpot landing pages?",
@@ -115,6 +127,7 @@ export const landings: Landing[] = [
   },
   {
     id: "brand-guidelines",
+    picture: "manual",
     service: "brand-identity",
     featured: "xtendo-global",
     related: ["elevate-local", "build"],
@@ -144,8 +157,8 @@ export const landings: Landing[] = [
       },
       faq: [
         {
-          q: "What's the difference between brand guidelines and a brand manual?",
-          a: "They're usually the same thing: the document with the rules for using the brand. Some companies call the short version guidelines and the full version a manual.",
+          q: "What’s the difference between brand guidelines and a brand manual?",
+          a: "They’re usually the same thing: the document with the rules for using the brand. Some companies call the short version guidelines and the full version a manual.",
         },
         {
           q: "Can you write guidelines for a logo we already have?",
@@ -199,6 +212,7 @@ export const landings: Landing[] = [
   },
   {
     id: "ai-brand-guidelines",
+    picture: "ai",
     service: "ai-design-workflows",
     featured: "xtendo-global",
     related: [],
@@ -274,6 +288,281 @@ export const landings: Landing[] = [
         {
           q: "¿Necesitamos tener un manual de marca antes?",
           a: "Ayuda mucho. Si no tienen uno, lo escribo primero y armo el sistema sobre esa base.",
+        },
+      ],
+    },
+  },
+  {
+    id: "branding-cost",
+    picture: "logos",
+    service: "brand-identity",
+    featured: "elevate-local",
+    related: ["build", "paw-royalty"],
+    en: {
+      path: "/brand-identity-cost",
+      keyword: "brand identity cost",
+      title: "How Much Does a Brand Identity Cost? | Sebastián Jara",
+      description:
+        "My real prices: brand identity from USD 600, Shopify store or website from USD 900, complete brand from USD 4,500. What each one includes and what changes it.",
+      headline: "How much a brand identity costs, and what changes the price.",
+      answer:
+        "My brand identities start at USD 600: logo, colors, type, a short manual and 5 social media templates, in 2 to 4 weeks. A website or Shopify store starts at USD 900. The complete brand, with store and emails, starts at USD 4,500. You get the final price in writing before we start.",
+      pointsTitle: "What changes the price",
+      points: [
+        "Where you start: from zero, or with a logo we can keep.",
+        "The manual: a few pages for a small team, or a long one that several departments will use.",
+        "How many pieces you need: templates, decks, packaging, a video.",
+        "The store: the size of the catalog, and whether it needs subscriptions, a quiz or wholesale prices.",
+        "The packaging: the number of products and the proofs with the printer or factory.",
+      ],
+      featured: {
+        title: "Elevate Local’s identity, from zero",
+        start: "One person opening an agency, with no brand yet.",
+        contribution:
+          "A logo in four versions, colors, a typeface, a usage guide and a video, all done remotely.",
+        result: "The agency has a brand ready for its website, decks and ads.",
+      },
+      faq: [
+        {
+          q: "Why do quotes for the same thing vary so much?",
+          a: "Because they rarely include the same things. Before comparing, check whether the price covers the manual, the final files, the templates and the revision rounds.",
+        },
+        {
+          q: "Can I start small and add the rest later?",
+          a: "Yes. You can start with the identity and leave the store, the emails or the packaging for a second stage, each with its own price.",
+        },
+        {
+          q: "How much does a Shopify store cost?",
+          a: "From USD 900, in 3 to 5 weeks and with 3 revision rounds. Shopify’s monthly plan is separate, and you pay it directly to Shopify.",
+        },
+        {
+          q: "How do I pay?",
+          a: "In US dollars: 50% to start and 50% on delivery, with a signed contract.",
+        },
+      ],
+    },
+    es: {
+      path: "/es/cuanto-cuesta-una-identidad-de-marca",
+      keyword: "cuánto cuesta una identidad de marca",
+      title: "¿Cuánto cuesta una identidad de marca? | Sebastián Jara",
+      description:
+        "Mis precios reales: identidad de marca desde USD 600, web o tienda Shopify desde USD 900 y marca completa desde USD 4.500. Qué incluye cada una y qué la cambia.",
+      headline: "Cuánto cuesta una identidad de marca y de qué depende.",
+      answer:
+        "Mis identidades arrancan en USD 600: logo, colores, tipografías, un manual corto y 5 plantillas para redes, en 2 a 4 semanas. Una web o tienda Shopify arranca en USD 900. La marca completa, con tienda y emails, en USD 4.500. El precio final te lo paso por escrito antes de empezar.",
+      pointsTitle: "De qué depende el precio",
+      points: [
+        "De dónde partís: de cero, o con un logo que podemos conservar.",
+        "El manual: unas pocas páginas para un equipo chico, o uno largo que van a usar varias áreas.",
+        "Cuántas piezas necesitás: plantillas, presentaciones, packaging, un video.",
+        "La tienda: el tamaño del catálogo, y si lleva suscripción, un quiz o precios mayoristas.",
+        "El packaging: la cantidad de productos y las pruebas con la imprenta o la fábrica.",
+      ],
+      featured: {
+        title: "La identidad de Elevate Local, desde cero",
+        start: "Una persona abriendo su agencia, todavía sin marca.",
+        contribution:
+          "El logo en cuatro versiones, los colores, la tipografía, una guía de uso y un video, todo a distancia.",
+        result: "La agencia tiene su marca lista para la web, las presentaciones y los anuncios.",
+      },
+      faq: [
+        {
+          q: "¿Por qué hay presupuestos tan distintos para lo mismo?",
+          a: "Porque casi nunca incluyen lo mismo. Antes de comparar, fijate si el precio cubre el manual, los archivos finales, las plantillas y las rondas de cambios.",
+        },
+        {
+          q: "¿Puedo empezar con poco y sumar el resto después?",
+          a: "Sí. Podés empezar por la identidad y dejar la tienda, los emails o el packaging para una segunda etapa, cada uno con su precio.",
+        },
+        {
+          q: "¿Cuánto cuesta una tienda en Shopify?",
+          a: "Desde USD 900, en 3 a 5 semanas y con 3 rondas de cambios. El plan mensual de Shopify va aparte y se lo pagás directo a Shopify.",
+        },
+        {
+          q: "¿Cómo se paga?",
+          a: "En dólares: 50% para empezar y 50% al entregar, con contrato firmado.",
+        },
+      ],
+    },
+  },
+  {
+    id: "shopify-redesign",
+    picture: "redesign",
+    service: "shopify-stores",
+    featured: "folkways",
+    related: ["paw-royalty", "b-way"],
+    en: {
+      path: "/shopify-store-redesign",
+      keyword: "Shopify store redesign",
+      title: "Shopify Store Redesign, With Fewer Apps | Sebastián Jara",
+      description:
+        "I redesign Shopify stores and replace apps with sections your team can edit. See how I rebuilt Folkways, a wine store with 2,000+ products. From USD 900.",
+      headline: "I redesign your Shopify store and leave it with fewer apps.",
+      answer:
+        "It’s time for a redesign when every feature depends on another app, when your team can’t edit a page without help, or when product pages don’t answer what shoppers want to know. I review what you have, keep what works and code the rest as sections you can edit in Shopify.",
+      points: [
+        "A review of your apps: which ones the store can do on its own and which are worth keeping.",
+        "New design for the home, collections, product page and cart, on phones first.",
+        "Sections coded in Liquid that your team edits in Shopify.",
+        "Product pages that show their details on their own, entered once per product.",
+        "If your brand already works, I leave it as it is.",
+      ],
+      featured: {
+        title: "Folkways, a wine store with 2,000+ products",
+        start: "The cart, upsell and pop-ups relied on separate apps.",
+        contribution:
+          "I rebuilt the store with its own sections, redesigned the product page and rebuilt the emails in HubSpot.",
+        result: "Fewer apps, and every wine shows its grape, country and region.",
+      },
+      faq: [
+        {
+          q: "Do I have to change my brand?",
+          a: "No. Folkways already had an established identity, so I kept it and worked on how the store runs. If your brand needs work too, we can do both.",
+        },
+        {
+          q: "Which apps can I drop?",
+          a: "It depends on the store. At Folkways it was the cart, the upsell and the pop-ups. Before we start I tell you which ones are worth replacing and which aren’t.",
+        },
+        {
+          q: "What happens with a very large catalog?",
+          a: "Pages aren’t laid out one by one. Your team fills in the details of each product once, and the design shows them. That is how Folkways handles 2,000+ products.",
+        },
+        {
+          q: "How much does it cost and how long does it take?",
+          a: "It starts at USD 900 and takes 3 to 5 weeks, with 3 revision rounds. The final price and date depend on the store, and go in writing before we start.",
+        },
+      ],
+    },
+    es: {
+      path: "/es/rediseno-tienda-shopify",
+      keyword: "rediseño de tienda Shopify",
+      title: "Rediseño de tienda Shopify con menos apps | Sebastián Jara",
+      description:
+        "Rediseño tiendas Shopify y cambio apps por secciones que tu equipo puede editar. Mirá cómo rehíce Folkways, con más de 2.000 productos. Desde USD 900.",
+      headline: "Rediseño tu tienda Shopify y la dejo con menos apps.",
+      answer:
+        "Conviene rediseñar cuando cada función depende de otra app, cuando tu equipo no puede editar una página sin ayuda o cuando la página de producto no responde lo que la gente quiere saber. Reviso lo que tenés, dejo lo que funciona y programo el resto como secciones que se editan en Shopify.",
+      points: [
+        "Revisión de tus apps: cuáles puede reemplazar la tienda y cuáles conviene dejar.",
+        "Diseño nuevo de la home, las colecciones, la página de producto y el carrito, primero en el celular.",
+        "Secciones programadas en Liquid que tu equipo edita desde Shopify.",
+        "Páginas de producto que muestran sus datos solas, cargados una vez por producto.",
+        "Si tu marca ya funciona, la dejo como está.",
+      ],
+      featured: {
+        title: "Folkways, una tienda de vinos con más de 2.000 productos",
+        start: "El carrito, el upsell y los pop-ups dependían de apps separadas.",
+        contribution:
+          "Rehíce la tienda con secciones propias, rediseñé la página de producto y rearmé los emails en HubSpot.",
+        result: "Menos apps, y cada vino muestra su uva, país y región.",
+      },
+      faq: [
+        {
+          q: "¿Tengo que cambiar mi marca?",
+          a: "No. Folkways ya tenía una identidad armada, así que la conservé y trabajé en cómo funcionaba la tienda. Si tu marca también necesita cambios, podemos hacer las dos cosas.",
+        },
+        {
+          q: "¿Qué apps puedo sacar?",
+          a: "Depende de la tienda. En Folkways fueron el carrito, el upsell y los pop-ups. Antes de empezar te digo cuáles conviene reemplazar y cuáles no.",
+        },
+        {
+          q: "¿Qué pasa si tengo un catálogo muy grande?",
+          a: "Las páginas no se arman una por una. Tu equipo carga los datos de cada producto una sola vez y el diseño los muestra. Así funciona Folkways, con más de 2.000 productos.",
+        },
+        {
+          q: "¿Cuánto cuesta y cuánto tarda?",
+          a: "Arranca en USD 900 y lleva de 3 a 5 semanas, con 3 rondas de cambios. El precio y la fecha finales dependen de la tienda, y van por escrito antes de empezar.",
+        },
+      ],
+    },
+  },
+  {
+    id: "shopify-wholesale",
+    picture: "wholesale",
+    service: "shopify-stores",
+    featured: "paw-royalty",
+    related: ["folkways", "b-way"],
+    en: {
+      path: "/shopify-wholesale-store",
+      keyword: "Shopify wholesale store",
+      title: "Shopify Wholesale & B2B Store Designer | Sebastián Jara",
+      description:
+        "Sell to retailers and shoppers from one Shopify store. I design and code the wholesale section: prices by account, quantity discounts and quick ordering.",
+      headline: "Sell wholesale and retail from the same Shopify store.",
+      answer:
+        "You don’t need a second store to sell wholesale on Shopify. Retailers sign in to their account and see their own prices, and everyone else shops as usual. I design and code that section so it looks like your brand and placing an order is quick.",
+      points: [
+        "Wholesale prices that only the retailers you approve can see.",
+        "Prices by quantity, in view before they order.",
+        "A quick order list, to add several products without opening each page.",
+        "The same design as the rest of the store, in sections your team can edit.",
+        "Advice on what your Shopify plan already includes and what needs custom code.",
+      ],
+      featured: {
+        title: "Paw Royalty sells to pet owners and retailers from one store",
+        start: "Retailers had nowhere to place their orders.",
+        contribution:
+          "I designed and coded a section with wholesale prices, a price guide by quantity and an order list.",
+        result: "Each retailer signs in and orders from the same store as everyone else.",
+      },
+      faq: [
+        {
+          q: "Do I need Shopify Plus to sell wholesale?",
+          a: "Not anymore. Since April 2026, the Basic, Grow and Advanced plans include Shopify’s B2B features: company profiles, up to three catalogs with their own prices, and volume discounts. Plus is for those who need unlimited catalogs, deposits or partial payments.",
+        },
+        {
+          q: "Then what do I need a designer for?",
+          a: "Shopify handles the prices and the accounts. The design makes the section look like your brand, explains the discounts and lets a retailer order in a few steps.",
+        },
+        {
+          q: "How did you do it at Paw Royalty?",
+          a: "I marked retailers’ accounts with a tag. Whoever has it sees wholesale prices, a price guide by quantity and a list to order from. I built it in 2025, before those features came to every plan. Today I’d compare both options with you first.",
+        },
+        {
+          q: "How much does it cost?",
+          a: "A Shopify store starts at USD 900. The wholesale section depends on how many price levels and products you have, and the final price goes in writing before we start.",
+        },
+      ],
+    },
+    es: {
+      path: "/es/tienda-shopify-mayorista",
+      keyword: "tienda Shopify mayorista",
+      title: "Tienda Shopify mayorista y B2B | Sebastián Jara",
+      description:
+        "Vendé a comercios y al público desde una sola tienda Shopify. Diseño y programo la sección mayorista: precios por cuenta, por cantidad y pedido rápido.",
+      headline: "Vendé por mayor y por menor desde la misma tienda Shopify.",
+      answer:
+        "Para vender por mayor en Shopify no necesitás otra tienda. Los comercios entran con su cuenta y ven sus precios, y el resto compra como siempre. Diseño y programo esa sección para que se vea como tu marca y hacer un pedido sea rápido.",
+      points: [
+        "Precios mayoristas que solo ven los comercios que apruebes.",
+        "Precios por cantidad, a la vista antes de pedir.",
+        "Una lista de pedido rápido, para sumar varios productos sin abrir cada página.",
+        "El mismo diseño que el resto de la tienda, en secciones que tu equipo puede editar.",
+        "Te digo qué incluye tu plan de Shopify y qué hay que programar.",
+      ],
+      featured: {
+        title: "Paw Royalty vende al público y a comercios desde una sola tienda",
+        start: "Los comercios no tenían dónde hacer sus pedidos.",
+        contribution:
+          "Diseñé y programé una sección con precios mayoristas, una guía de precios por cantidad y una lista de pedido.",
+        result: "Cada comercio entra con su cuenta y pide en la misma tienda que el resto.",
+      },
+      faq: [
+        {
+          q: "¿Necesito Shopify Plus para vender por mayor?",
+          a: "Ya no. Desde abril de 2026, los planes Basic, Grow y Advanced incluyen las funciones B2B de Shopify: perfiles de empresa, hasta tres catálogos con precios propios y descuentos por volumen. Plus queda para quien necesita catálogos ilimitados, señas o pagos parciales.",
+        },
+        {
+          q: "¿Entonces para qué necesito un diseñador?",
+          a: "Shopify resuelve los precios y las cuentas. El diseño hace que la sección se vea como tu marca, que se entiendan los descuentos y que un comercio pueda pedir en pocos pasos.",
+        },
+        {
+          q: "¿Cómo lo hiciste en Paw Royalty?",
+          a: "Marqué las cuentas de los comercios con un tag. Quien lo tiene ve los precios mayoristas, una guía por cantidad y una lista para pedir. Lo armé en 2025, antes de que esas funciones llegaran a todos los planes. Hoy primero compararía con vos las dos opciones.",
+        },
+        {
+          q: "¿Cuánto cuesta?",
+          a: "Una tienda Shopify arranca en USD 900. La sección mayorista depende de cuántos niveles de precio y productos tengas, y el precio final va por escrito antes de empezar.",
         },
       ],
     },

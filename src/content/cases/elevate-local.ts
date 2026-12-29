@@ -3,8 +3,8 @@ import type { StandardCase } from "./types";
 export const elevateLocal: StandardCase = {
   eyebrow: { en: "Elevate Local, brand identity", es: "Elevate Local, identidad de marca" },
   intro: {
-    en: "One person was opening a marketing agency for medical clinics in Europe. We worked remotely, and I sent each round with a video explaining my decisions.",
-    es: "Una persona estaba abriendo una agencia de marketing para clínicas médicas en Europa. Trabajamos a distancia, y le mandé cada ronda con un video donde explicaba mis decisiones.",
+    en: "One person was opening a marketing agency for medical clinics in Europe and had no brand yet. They needed one that worked on a website, in decks and in ads. We did the whole project remotely.",
+    es: "Una persona estaba abriendo una agencia de marketing para clínicas médicas en Europa y todavía no tenía marca. Necesitaba una que funcionara en la web, en presentaciones y en anuncios. Hicimos todo el proyecto a distancia.",
   },
   role: { en: "Brand identity designer", es: "Diseñador de identidad de marca" },
   scope: {
@@ -70,14 +70,21 @@ export const elevateLocal: StandardCase = {
       },
       text: [
         {
-          en: "I sketched several ideas with clinic directors in mind, and we picked one together. A dot separates the two words, and the wider E also works on its own.",
-          es: "Hice varios bocetos pensando en quienes dirigen las clínicas y elegimos uno juntos. Tiene un punto que separa las dos palabras y una E más ancha, que también funciona sola.",
+          en: "I sketched several ideas with clinic directors in mind, and we picked one together. A dot separates the two words, and the E is wider than the other letters.",
+          es: "Hice varios bocetos pensando en quienes dirigen las clínicas y elegimos uno juntos. Tiene un punto que separa las dos palabras y una E más ancha que las otras letras.",
         },
         {
           en: "The versions are horizontal, stacked, monogram and symbol. Each one comes in dark and light, so there’s always one that fits the space.",
           es: "Las versiones son horizontal, apilada, monograma e isotipo. Cada una está en oscuro y en claro, así siempre hay una que entra en el espacio disponible.",
         },
       ],
+      decision: {
+        title: { en: "An E that works on its own", es: "Una E que funciona sola" },
+        why: {
+          en: "It stands in for the full name in small spaces, such as a profile picture.",
+          es: "Reemplaza al nombre completo cuando no hay lugar, como en una foto de perfil.",
+        },
+      },
       layout: "logos",
       figures: [
         {
@@ -152,14 +159,24 @@ export const elevateLocal: StandardCase = {
       },
       text: [
         {
-          en: "The four colors come from stone and heavy paper. I wanted something clean and calm, because the agency works with clinics.",
-          es: "Los cuatro colores salen de la piedra y del papel grueso. Buscaba algo limpio y tranquilo, porque la agencia trabaja con clínicas.",
+          en: "The four colors come from stone and heavy paper.",
+          es: "Los cuatro colores salen de la piedra y del papel grueso.",
         },
         {
           en: "The typeface is Geomanist: Ultra for headlines and Medium for everything else.",
           es: "La tipografía es Geomanist: Ultra para los títulos y Medium para el resto de los textos.",
         },
       ],
+      decision: {
+        title: {
+          en: "Neutral colors, with no bright accent",
+          es: "Colores neutros, sin un color fuerte",
+        },
+        why: {
+          en: "The agency works with clinics, so I looked for something clean and calm.",
+          es: "La agencia trabaja con clínicas, así que busqué algo limpio y tranquilo.",
+        },
+      },
       layout: "swatches",
       swatches: [
         {
@@ -196,6 +213,13 @@ export const elevateLocal: StandardCase = {
           es: "Muestra cómo se arma el logo, sus versiones y la tipografía. Lo usé para presentar la marca terminada.",
         },
       ],
+      decision: {
+        title: { en: "Explain every round on video", es: "Explicar cada ronda en video" },
+        why: {
+          en: "We worked remotely. The client could see the design and hear why I had made each choice.",
+          es: "Trabajamos a distancia. El cliente podía ver el diseño y escuchar por qué había tomado cada decisión.",
+        },
+      },
       layout: "one",
       figures: [
         {

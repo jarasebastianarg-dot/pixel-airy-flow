@@ -1,9 +1,11 @@
 import { BuildLogo } from "@/components/case/BuildLogo";
 import { CaseLayout } from "@/components/case/CaseLayout";
+import { Comparison } from "@/components/case/Comparison";
 import { Deck } from "@/components/case/Deck";
 import { SectionIntro } from "@/components/case/SectionIntro";
 import { build } from "@/content/cases/build";
 import { useLocalized } from "@/i18n/text";
+import { withPhoneVersion } from "@/lib/images";
 
 /** The colors of Build's own brand */
 const CARBON = "#1F2226";
@@ -32,6 +34,8 @@ export function BuildProject() {
         <div className="build-brand grid aspect-video max-h-[600px] min-h-[420px] w-full place-items-center">
           <img
             src="/work/build/welder.webp"
+            srcSet={withPhoneVersion("/work/build/welder.webp", 1800)}
+            sizes="(min-width: 768px) 1360px, 170vw"
             alt={c.coverAlt}
             width={1800}
             height={1200}
@@ -45,22 +49,11 @@ export function BuildProject() {
         </div>
       }
     >
-      <section className="flex flex-col gap-7 px-2 pb-6 pt-[72px]">
-        <SectionIntro title={c.video.title} text={c.video.text} />
-        <video
-          src="/work/build/brand-video.mp4"
-          poster="/work/build/brand-video-poster.webp"
-          controls
-          playsInline
-          preload="none"
-          aria-label={c.video.title}
-          className="mx-auto aspect-video w-full max-w-[960px] rounded-[28px] bg-[#1F2226] object-cover"
-        />
-      </section>
+      <Comparison content={c.comparison} />
 
-      <div className="build-brand flex flex-col gap-16 px-2 pt-10">
-        <section>
-          <h2 className={subtitle}>{c.logo}</h2>
+      <div className="build-brand flex flex-col gap-16 px-2 pt-[72px]">
+        <section className="flex flex-col gap-8">
+          <SectionIntro {...c.logo} />
           <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-3">
             <div className="build-tile bone build-pieces grid min-h-[280px] place-items-center sm:col-span-2 md:row-span-2 md:min-h-[312px]">
               <BuildLogo color={CARBON} dot={CORAL} label="Build" className="w-[86%]" />
@@ -99,7 +92,12 @@ export function BuildProject() {
         </section>
 
         <section>
-          <h2 className={subtitle}>{c.type.title}</h2>
+          <div className="flex flex-wrap items-end justify-between gap-x-14 pb-1">
+            <h2 className={subtitle}>{c.type.title}</h2>
+            <p className="max-w-[620px] pb-4 text-[17px] leading-[1.55] text-muted-foreground md:pb-[18px]">
+              {c.type.why}
+            </p>
+          </div>
           <div className="urbanist grid gap-2 md:grid-cols-3">
             <div className="build-tile carbon flex flex-col justify-between gap-6">
               <p className={typeLabel}>{c.type.main}</p>
@@ -195,6 +193,19 @@ export function BuildProject() {
       <section className="flex flex-col gap-6 px-2 pt-[72px]">
         <SectionIntro title={c.deck.title} text={c.deck.text} />
         <Deck {...c.deck} />
+      </section>
+
+      <section className="flex flex-col gap-7 px-2 pt-[72px]">
+        <SectionIntro title={c.video.title} text={c.video.text} />
+        <video
+          src="/work/build/brand-video.mp4"
+          poster="/work/build/brand-video-poster.webp"
+          controls
+          playsInline
+          preload="none"
+          aria-label={c.video.title}
+          className="mx-auto aspect-video w-full max-w-[960px] rounded-[28px] bg-[#1F2226] object-cover"
+        />
       </section>
     </CaseLayout>
   );

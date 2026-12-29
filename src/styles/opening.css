@@ -1,0 +1,223 @@
+/*
+ * The opening of the home (src/components/home/Opening.tsx). It plays once per visit, when the
+ * script in <head> marks <html data-intro>, and any key, click or scroll ends it.
+ *   0.0 s   the guides and the outline are drawn
+ *   0.5 s   "I design": the first cap fills in
+ *   0.9 s   "I build": the bar goes up from the ground
+ *   1.2 s   "I automate": the second cap slides down its guide and closes the mark
+ *   2.1 s   the bar opens the page and the mark goes to the menu
+ */
+.opening {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-intro] {
+    /* The movement of the first screen waits for this one (motion.css) */
+    --wait: 2.1s;
+    --settle: cubic-bezier(0.16, 1, 0.3, 1);
+    --cross: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  html[data-intro] .opening {
+    /* The mark is drawn at a whole number of times its size in the menu, and ends exactly on it */
+    --times: 5;
+    /* One pixel, in units of the drawing */
+    --thin: 0.7;
+    --small-height: 30px;
+    --small-width: 44px;
+    --menu-x: 38px;
+    --menu-y: 35px;
+    --mark-x: 50cqw;
+    --mark-y: 36cqh;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: block;
+    overflow: clip;
+    container-type: size;
+    animation: opening-end 3.05s step-end both;
+  }
+  html[data-intro="skip"] {
+    --wait: 0s;
+  }
+  html[data-intro="skip"] .opening {
+    pointer-events: none;
+    animation: opening-skip 0.24s ease-out both;
+  }
+
+  /* The dark ground leaves with the orange bar on its edge */
+  .opening-ground {
+    position: absolute;
+    inset: 0 calc(-28cqh - 20cqw);
+    border-left: max(56px, 13cqw) solid var(--brand);
+    background: var(--ink);
+    animation: photo-cut 0.95s var(--cross) 2.1s both;
+  }
+
+  .opening-mark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--small-width) * var(--times));
+    height: calc(var(--small-height) * var(--times));
+    overflow: visible;
+    translate: calc(var(--mark-x) - 50%) calc(var(--mark-y) - 50%);
+    animation: opening-to-menu 0.9s var(--cross) 2.1s both;
+  }
+  .opening-guides line {
+    stroke: rgb(242 240 235 / 0.2);
+    stroke-width: var(--thin);
+    stroke-dasharray: 1;
+    animation:
+      opening-draw 0.8s var(--cross) backwards,
+      change-out 0.3s ease-out 1.9s forwards;
+  }
+  .opening-guides line:nth-child(even) {
+    animation-delay: 0.08s, 1.9s;
+  }
+  .opening-outline {
+    fill: none;
+    stroke: var(--brand);
+    stroke-width: calc(var(--thin) * 1.5);
+    stroke-dasharray: 1;
+    animation:
+      opening-draw 0.6s ease-in-out 0.2s backwards,
+      change-out 0.2s ease-out 1.7s forwards;
+  }
+  .opening-piece {
+    fill: var(--brand);
+  }
+  .opening-low {
+    animation: opening-fill 0.5s var(--cross) 0.45s backwards;
+  }
+  .opening-bar {
+    animation: opening-build 0.6s var(--cross) 0.75s backwards;
+  }
+  .opening-high {
+    animation: opening-land 0.7s var(--settle) 1.15s backwards;
+  }
+
+  .opening-words {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    color: #f2f0eb;
+    font-size: clamp(32px, 9.4cqw, 44px);
+    line-height: 1.12;
+    white-space: nowrap;
+    translate: -50% 0;
+    animation: change-out 0.22s ease-in 1.93s forwards;
+  }
+  .opening-words p {
+    overflow: clip;
+    overflow-clip-margin: 0.1em;
+    padding-bottom: 0.1em;
+  }
+  .opening-words span {
+    display: block;
+    transform-origin: 0 100%;
+    animation: opening-word 0.62s var(--settle) var(--at) backwards;
+  }
+  .opening-words p:nth-child(1) {
+    --at: 0.5s;
+  }
+  .opening-words p:nth-child(2) {
+    --at: 0.88s;
+  }
+  .opening-words p:nth-child(3) {
+    --at: 1.3s;
+  }
+
+  /* The mark of the menu waits for the one that is on its way */
+  html[data-intro=""] .logo-link svg {
+    animation: opening-hold 3s step-end;
+  }
+  html[data-intro=""] .logo-link span {
+    animation: change-in 0.3s ease-out 2.75s backwards;
+  }
+
+  @media (width >= 48rem) {
+    html[data-intro] .opening {
+      --times: 7;
+      --thin: 0.4;
+      --small-height: 40px;
+      --small-width: 58.7px;
+      --menu-x: calc(max(0px, (100cqw - 1408px) / 2) + 61.35px);
+      --mark-x: 31cqw;
+      --mark-y: 50cqh;
+    }
+    .opening-words {
+      top: 50%;
+      left: 50%;
+      font-size: clamp(40px, 4.8cqw, 76px);
+      translate: 0 -50%;
+    }
+  }
+  @media (width >= 48rem) and (width < 64rem) {
+    html[data-intro] .opening {
+      --times: 5;
+      --mark-x: 26cqw;
+    }
+    .opening-words {
+      left: 46%;
+    }
+  }
+}
+@keyframes opening-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes opening-fill {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes opening-build {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+/* It comes from above, at the slant of the mark */
+@keyframes opening-land {
+  from {
+    opacity: 0;
+    transform: translate(42.667px, -80px);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes opening-word {
+  from {
+    opacity: 0;
+    transform: translateY(105%) skewX(-10deg);
+  }
+}
+@keyframes opening-to-menu {
+  to {
+    translate: calc(var(--menu-x) - 50%) calc(var(--menu-y) - 50%);
+    scale: calc(1 / var(--times));
+  }
+}
+@keyframes opening-hold {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes opening-end {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes opening-skip {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
